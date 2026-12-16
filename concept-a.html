@@ -45,7 +45,31 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .industry-grid{align-items:stretch}.industry{height:100%;box-sizing:border-box;min-height:112px}.industry>div:last-child{min-width:0}
 
 .site-footer{background:#17182f;color:#d7d8e5;padding:54px max(6vw,24px) 24px;margin-top:70px}.footer-main{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.6fr 1fr 1.2fr 1fr;gap:34px}.site-footer .logo{color:#fff;font-size:25px;font-weight:900;letter-spacing:-1px}.site-footer .logo span{color:#8e83ff}.footer-brand p{max-width:310px;color:#aeb0c5;font-size:12px;line-height:1.9}.footer-brand .footer-contact{margin-top:18px;color:#c4c5d4}.footer-col h3{font-size:12px;color:#fff;margin:5px 0 16px}.footer-col a{display:block;color:#aeb0c5;font-size:11px;margin:11px 0}.footer-col a:hover{color:#fff}.footer-bottom{max-width:1100px;margin:35px auto 0;padding-top:19px;border-top:1px solid #34354b;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#9295ac;font-size:10px;line-height:1.8}.footer-bottom a{color:#c4c5d4}.social-links{display:flex;gap:13px;flex-wrap:wrap}@media(max-width:760px){.footer-main{grid-template-columns:1fr 1fr;gap:25px}.footer-brand{grid-column:1/-1}}
-.site-footer{display:block;border:0;align-items:stretch;justify-content:initial;flex-direction:initial;font-size:initial;color:#d7d8e5}</style>
+.site-footer{display:block;border:0;align-items:stretch;justify-content:initial;flex-direction:initial;font-size:initial;color:#d7d8e5}
+/* Main-page announcement popup */
+.notice-backdrop{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(17,18,43,.62);backdrop-filter:blur(4px)}
+.notice-backdrop.is-open{display:flex}
+.notice-popup{position:relative;width:min(520px,100%);overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 28px 90px #090a2580;animation:notice-in .24s ease-out}
+@keyframes notice-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.notice-visual{min-height:155px;padding:25px 28px;display:flex;align-items:flex-end;justify-content:space-between;color:#fff;background:radial-gradient(circle at 82% 20%,#aaa2ff 0,transparent 32%),linear-gradient(125deg,#25234f,#6558e8 68%,#9189ff)}
+.notice-visual small{display:block;font-size:10px;font-weight:800;letter-spacing:.17em;color:#dcd9ff}
+.notice-visual strong{display:block;margin-top:12px;font-size:24px;letter-spacing:-.05em}
+.notice-symbol{font-size:52px;line-height:1;opacity:.9}
+.notice-content{padding:25px 28px 22px}
+.notice-content h2{margin:0 0 10px;font-size:21px;letter-spacing:-.045em;color:var(--ink)}
+.notice-content p{margin:0;color:var(--muted);font-size:13px;line-height:1.85}
+.notice-link{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:12px 16px;border-radius:9px;background:var(--purple);color:#fff;font-size:12px;font-weight:800}
+.notice-link:hover{background:var(--purple-dark)}
+.notice-close{position:absolute;top:13px;right:14px;width:34px;height:34px;border:1px solid #ffffff55;border-radius:50%;background:#17182f33;color:#fff;font-size:21px;line-height:1;cursor:pointer}
+.notice-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-top:1px solid var(--line);background:#fafaff}
+.notice-today{display:flex;align-items:center;gap:8px;color:#73798c;font-size:11px;cursor:pointer}
+.notice-today input{accent-color:var(--purple)}
+.notice-dismiss{border:0;background:transparent;color:#555b70;font-size:11px;font-weight:750;cursor:pointer}
+.notice-dismiss:hover{color:var(--purple)}
+@media(max-width:480px){.notice-visual{min-height:135px;padding:22px}.notice-visual strong{font-size:21px}.notice-content{padding:22px}.notice-content h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.notice-popup{animation:none}}
+
+</style>
 </head>
 <body>
 <nav class="nav"><a class="logo" href="#top">nexora<span>.</span></a><div class="links"><a href="concept-a.html" class="active" aria-current="page">홈</a><a href="services.html">서비스</a><a href="cases.html">프로젝트 사례</a><a href="about.html">회사 소개</a><a href="contact.html">문의</a></div><a class="pill" href="contact.html">프로젝트 문의 ↗</a></nav>
@@ -85,6 +109,23 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 <div class="footer-col"><h3>서비스 및 소식</h3><a href="services.html">전체 서비스</a><a href="cases.html">프로젝트 사례</a><a href="insights.html">인사이트·공개자료</a><a href="events.html">행사 및 소식</a><a href="contact.html">프로젝트 문의</a></div>
 <div class="footer-col"><h3>정책</h3><a href="privacy.html">개인정보 처리방침</a><a href="terms.html">이용약관</a><a href="legal.html">법적 고지</a></div>
 </div><div class="footer-bottom"><span>© 2026 Nexora Consulting. All rights reserved.</span><span>대구 본사 · 방문 전 사전 문의</span></div></footer>
+
+<div class="notice-backdrop" id="notice-popup" role="dialog" aria-modal="true" aria-labelledby="notice-heading" aria-describedby="notice-description">
+  <section class="notice-popup">
+    <div class="notice-visual"><div><small>NEXORA CONSULTING · INFORMATION</small><strong>새로운 관점,<br>명확한 실행.</strong></div><div class="notice-symbol" aria-hidden="true">✳</div></div>
+    <button class="notice-close" type="button" aria-label="팝업 닫기">×</button>
+    <div class="notice-content">
+      <h2 id="notice-heading">Nexora의 컨설팅 서비스를 소개합니다.</h2>
+      <p id="notice-description">경영 전략부터 운영 혁신, 데이터 기반 경영과 디지털 전환까지. 기업이 마주한 과제에 맞춰 필요한 서비스와 접근 방식을 확인해 보세요.</p>
+      <a class="notice-link" href="services.html">서비스 살펴보기 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="notice-footer">
+      <label class="notice-today"><input type="checkbox" id="notice-hide-today"> 오늘 하루 보지 않기</label>
+      <button class="notice-dismiss" type="button">닫기</button>
+    </div>
+  </section>
+</div>
+
 <div class="modal-backdrop" id="cookie-modal" role="dialog" aria-modal="true" aria-labelledby="cookie-title"><div class="settings-modal"><h2 id="cookie-title">쿠키 설정</h2><p>Nexora 웹사이트는 서비스 제공과 이용 환경 개선에 필요한 쿠키 설정을 관리합니다. 브라우저 설정에서 쿠키 저장을 제한할 수 있습니다.</p><div class="settings-row"><span><b>필수 저장 항목</b><small>필수 쿠키 설정</small></span><input type="checkbox" checked disabled></div><div class="settings-row"><span><b>분석 쿠키</b><small>현재 미사용</small></span><input type="checkbox" disabled></div><div class="settings-row"><span><b>마케팅 쿠키</b><small>현재 미사용</small></span><input type="checkbox" disabled></div><div class="settings-actions"><button data-close-modal>닫기</button><button class="primary" data-close-modal>확인</button></div></div></div>
 <div class="modal-backdrop" id="popup-modal" role="dialog" aria-modal="true" aria-labelledby="popup-title"><div class="settings-modal"><h2 id="popup-title">팝업 설정</h2><p>새로운 리포트와 행사 안내 등 주요 소식을 확인할 수 있습니다.</p><div class="popup-preview"><b>팝업 노출 현황</b><br>현재 표시 중인 공지 팝업이 없습니다.</div><div class="settings-row"><span><b>공지 팝업</b><small>공지 팝업 설정</small></span><input type="checkbox" checked disabled></div><div class="settings-row"><span><b>이벤트 팝업</b><small>현재 미운영</small></span><input type="checkbox" disabled></div><div class="settings-actions"><button data-close-modal>닫기</button></div></div></div>
 <div class="scroll-progress" id="scroll-progress"></div>
@@ -93,6 +134,17 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 const targets=document.querySelectorAll('main > section,.service,.industry,.principle,.process-item,.faq-list details');
 targets.forEach((el,i)=>{el.classList.add('reveal');if(el.matches('.service,.industry,.principle,.process-item'))el.dataset.delay=String(i%4)});
 if(!reduced&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});targets.forEach(el=>io.observe(el))}else targets.forEach(el=>el.classList.add('is-visible'));
+
+const notice=document.getElementById('notice-popup');
+const closeNotice=()=>{notice.classList.remove('is-open');document.body.style.overflow=''};
+const showNotice=()=>{let hidden=false;try{hidden=localStorage.getItem('nexora-notice-hidden-date')===new Date().toDateString()}catch(e){}if(!hidden){notice.classList.add('is-open');document.body.style.overflow='hidden';notice.querySelector('.notice-close').focus()}};
+notice.querySelectorAll('.notice-close,.notice-dismiss').forEach(b=>b.addEventListener('click',closeNotice));
+notice.addEventListener('click',e=>{if(e.target===notice)closeNotice()});
+document.getElementById('notice-hide-today').addEventListener('change',e=>{if(e.target.checked){try{localStorage.setItem('nexora-notice-hidden-date',new Date().toDateString())}catch(err){}closeNotice()}});
+notice.querySelector('.notice-link').addEventListener('click',closeNotice);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&notice.classList.contains('is-open'))closeNotice()});
+if(!reduced){setTimeout(showNotice,650)}else{showNotice()}
+
 const bar=document.getElementById('scroll-progress');const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',update,{passive:true});update();
 document.querySelectorAll('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.openModal)?.classList.add('open')));
 document.querySelectorAll('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>b.closest('.modal-backdrop')?.classList.remove('open')));
