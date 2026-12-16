@@ -76,7 +76,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 @media(max-width:480px){.notice-visual{min-height:135px;padding:22px}.notice-visual strong{font-size:21px}.notice-content{padding:22px}.notice-content h2{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.notice-popup{animation:none}}
 
-</style>
+.process-item{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}.process-item.is-visible{opacity:1;transform:translateY(0)}.process-item:nth-child(2){transition-delay:.08s}.process-item:nth-child(3){transition-delay:.16s}.process-item:nth-child(4){transition-delay:.24s}@media(prefers-reduced-motion:reduce){.process-item{opacity:1;transform:none;transition:none}}</style>
 </head>
 <body>
 <nav class="nav"><a class="logo" href="#top">nexora<span>.</span></a><div class="links"><a href="concept-a.html" class="active" aria-current="page">홈</a><a href="services.html">서비스</a><a href="cases.html">프로젝트 사례</a><a href="diagnosis.html">경영 진단</a><a href="roi.html">ROI 계산기</a><a href="about.html">회사 소개</a><a href="contact.html">문의</a></div><a class="pill" href="contact.html">프로젝트 문의 ↗</a></nav>
@@ -163,4 +163,4 @@ document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('clic
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-backdrop.open').forEach(m=>m.classList.remove('open'))});
 
 })();
-</script></body></html>
+</script><script>(()=>{const items=document.querySelectorAll("#process .process-item");if(!("IntersectionObserver" in window)){items.forEach(el=>el.classList.add("is-visible"));return;}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}});},{threshold:.18});items.forEach(el=>observer.observe(el));})();</script></body></html>
