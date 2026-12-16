@@ -6,14 +6,14 @@ style.textContent=`
 #nx-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.5s;background:linear-gradient(180deg,#10152f,#24204b 58%,#40294f)}
 body.nx-night #nx-sky,body.nx-dusk #nx-sky,body.nx-dawn #nx-sky{opacity:1}
 #nx-sky canvas{width:100%;height:100%}
-html:has(body.nx-night){background:#0b1024}html:has(body.nx-dusk){background:#fff7f4}body.nx-night{background:transparent!important;color:#f2f0ff!important;color-scheme:dark}
+html:has(body.nx-night){background:#0b1024}html:has(body.nx-dusk){background:#fff7f4}html:has(body.nx-dawn){background:#f6f5ff}body.nx-night,body.nx-dusk,body.nx-dawn{background:transparent!important;}body.nx-night{color:#f2f0ff!important;color-scheme:dark}
 body.nx-night .nav,body.nx-night header,body.nx-night footer{background:rgba(13,17,39,.95)!important;color:#f2f0ff!important;border-color:#343957!important}
-body.nx-night .hero,body.nx-night .section,body.nx-night main{background-color:transparent!important;color:#f2f0ff}
+body.nx-night .hero,body.nx-night .section,body.nx-night main{background:transparent!important;color:#f2f0ff}
 body.nx-night .card,body.nx-night .box,body.nx-night .panel{background:rgba(25,30,62,.92)!important;color:#f2f0ff!important;border-color:#41466b!important}
 body.nx-night h1,body.nx-night h2,body.nx-night h3,body.nx-night h4,body.nx-night .logo{color:#f5f2ff!important}
 body.nx-night p,body.nx-night li,body.nx-night .sub,body.nx-night .note{color:#c4c5dc!important}
 body.nx-night input,body.nx-night textarea,body.nx-night select{background:#171d3b!important;color:#f5f2ff!important;border-color:#42486c!important}
-body.nx-dusk{background:#fff7f4!important}body.nx-dusk .nav,body.nx-dusk header{background:rgba(255,247,244,.94)!important}
+body.nx-dusk #nx-sky{background:linear-gradient(180deg,#f4a77e,#f3c1b1 58%,#d7a7c9)}body.nx-dawn #nx-sky{background:linear-gradient(180deg,#b8c6ee,#f4c4c4 58%,#f9e5c9)}body.nx-dawn .hero,body.nx-dawn .section{background:transparent!important}body.nx-dusk .nav,body.nx-dusk header{background:rgba(255,247,244,.94)!important}
 body.nx-dusk .hero{background:linear-gradient(120deg,#fff0e9,#f6e7fa)!important}
 #nx-weather-root{position:fixed;right:18px;bottom:18px;z-index:10050;font-family:Inter,Pretendard,"Noto Sans KR",sans-serif;color:#22233d}
 #nx-weather-toggle{border:1px solid #ffffffa8;border-radius:999px;background:#ffffffdf;box-shadow:0 8px 30px #19164630;backdrop-filter:blur(15px);padding:10px 15px;display:flex;gap:9px;align-items:center;cursor:pointer;font-size:12px;font-weight:850;color:#252544}
