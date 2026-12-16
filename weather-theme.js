@@ -3,10 +3,10 @@ if(window.__nexoraWeatherThemeLoaded)return;window.__nexoraWeatherThemeLoaded=tr
 let place={lat:35.816,lon:128.532,name:"대구 본사 기준"},weather=null,sunrise=null,sunset=null,phase="day",preview="auto",last=0;
 const style=document.createElement("style");
 style.textContent=\`
-#nx-sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.5s;background:linear-gradient(180deg,#10152f,#24204b 58%,#40294f)}
+#nx-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.5s;background:linear-gradient(180deg,#10152f,#24204b 58%,#40294f)}
 body.nx-night #nx-sky,body.nx-dusk #nx-sky,body.nx-dawn #nx-sky{opacity:1}
 #nx-sky canvas{width:100%;height:100%}
-body.nx-night{background:#0b1024!important;color:#f2f0ff!important;color-scheme:dark}
+html:has(body.nx-night){background:#0b1024}html:has(body.nx-dusk){background:#fff7f4}body.nx-night{background:transparent!important;color:#f2f0ff!important;color-scheme:dark}
 body.nx-night .nav,body.nx-night header,body.nx-night footer{background:rgba(13,17,39,.95)!important;color:#f2f0ff!important;border-color:#343957!important}
 body.nx-night .hero,body.nx-night .section,body.nx-night main{background-color:transparent!important;color:#f2f0ff}
 body.nx-night .card,body.nx-night .box,body.nx-night .panel{background:rgba(25,30,62,.92)!important;color:#f2f0ff!important;border-color:#41466b!important}
