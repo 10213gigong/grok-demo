@@ -24,5 +24,6 @@
 (()=>{const ids=['people','hours','reduction','days','wage','cost'];const el=id=>document.getElementById(id);const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';const num=id=>Math.max(0,Number(el(id).value)||0);
 function calculate(){const p=num('people'),h=num('hours'),r=num('reduction')/100,d=num('days'),w=num('wage'),c=num('cost');const saved=p*h*r*d,monthly=saved*w,annual=monthly*12;el('people-out').textContent=p.toLocaleString('ko-KR')+'명';el('hours-out').textContent=h+'시간/일';el('reduction-out').textContent=(r*100)+'%';el('days-out').textContent=d+'일';el('wage-out').textContent=won(w);el('cost-out').textContent=won(c);el('saved-hours').textContent=saved.toLocaleString('ko-KR',{maximumFractionDigits:1})+'시간';el('monthly').textContent=won(monthly);el('annual').textContent=won(annual);el('payback').textContent=monthly>0?(c/monthly).toFixed(1)+'개월':(c===0?'0개월':'산출 불가');}
 ids.forEach(id=>el(id).addEventListener('input',calculate));el('reset').addEventListener('click',()=>{['30','2','40','20','20000','10000000'].forEach((v,i)=>el(ids[i]).value=v);calculate();});calculate();})();
-</script><script src="weather-theme.js" defer></script>
+</script><script src="playful-effects.js" defer></script>
+<script src="weather-theme.js" defer></script>
 </body></html>
