@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="기업 운영 현황을 간단히 점검하고 개선이 필요한 영역을 확인하는 Nexora 경영 진단 도구.">
+<title>경영 진단 | Nexora Consulting</title>
+<style>
+:root{--ink:#191b35;--muted:#697087;--purple:#6558e8;--line:#e9e9f2;--lav:#f2f1ff;--soft:#fafaff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Inter,Pretendard,"Noto Sans KR",sans-serif;background:#fff}a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:100;min-height:76px;display:flex;align-items:center;justify-content:space-between;padding:12px max(6vw,24px);border-bottom:1px solid #eff0f5;background:#fff}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1.2px}.logo span{color:var(--purple)}.links{display:flex;gap:23px;color:#62687e;font-size:13px;font-weight:650}.links a:hover,.links a.active{color:var(--purple)}.links a.active{font-weight:850}
+.pill{display:inline-flex;align-items:center;justify-content:center;background:var(--purple);color:white;padding:13px 19px;border-radius:9px;font-size:13px;font-weight:750}
+.hero{padding:70px 24px;background:linear-gradient(120deg,#fafaff,#f0efff)}.wrap{width:min(900px,calc(100% - 40px));margin:auto}.kicker{color:var(--purple);font-size:11px;font-weight:850;letter-spacing:.16em}.hero h1{font-size:clamp(36px,5vw,54px);letter-spacing:-.06em;line-height:1.18;margin:15px 0}.hero p{font-size:15px;line-height:1.9;color:#626981;max-width:680px}
+.notice{margin:24px 0 0;padding:14px 16px;border:1px solid #e5e2ff;border-radius:10px;background:#fff;color:#686d83;font-size:12px;line-height:1.8}
+.section{padding:55px 0 80px}.progress-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin-bottom:10px}.progress{height:6px;border-radius:20px;background:#ededf4;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--purple);transition:width .2s}
+.question{padding:24px 0;border-bottom:1px solid var(--line)}.question h2{font-size:17px;line-height:1.6;margin:0 0 15px}.qnum{color:var(--purple);font-size:11px;font-weight:850;letter-spacing:.1em;margin-bottom:6px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.choice{position:relative}.choice input{position:absolute;opacity:0;pointer-events:none}.choice label{display:flex;min-height:58px;align-items:center;justify-content:center;text-align:center;padding:10px;border:1px solid var(--line);border-radius:10px;color:#626981;font-size:12px;line-height:1.5;cursor:pointer;transition:.15s}.choice input:checked+label{border-color:var(--purple);background:var(--lav);color:#5146ce;font-weight:800;box-shadow:0 0 0 1px var(--purple) inset}.choice input:focus-visible+label{outline:3px solid #b9b3ff;outline-offset:2px}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px}.btn{border:0;border-radius:9px;padding:14px 20px;font-size:13px;font-weight:800;cursor:pointer}.btn-primary{background:var(--purple);color:white}.btn-ghost{background:#f1f1f6;color:#555b70}.btn:disabled{opacity:.45;cursor:not-allowed}
+.result{display:none;margin-top:28px;padding:28px;border:1px solid #dedbff;border-radius:16px;background:linear-gradient(135deg,#fff,#f8f7ff)}.result.show{display:block}.result h2{font-size:25px;margin:8px 0 12px}.result p{font-size:13px;line-height:1.9;color:#626981}.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.score{padding:14px;background:#fff;border:1px solid var(--line);border-radius:10px}.score strong{display:block;font-size:20px;color:var(--purple)}.score span{font-size:11px;color:var(--muted)}.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{padding:28px 6vw;background:#17182f;color:#aeb0c5;font-size:11px;line-height:1.9}.footer-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-inner a{color:#fff}
+@media(max-width:700px){.nav{padding:12px 16px;flex-wrap:wrap;gap:10px}.links{order:3;width:100%;overflow:auto;white-space:nowrap;padding:8px 0}.hero{padding:52px 20px}.choices{grid-template-columns:repeat(2,1fr)}.result-grid{grid-template-columns:repeat(2,1fr)}.actions{align-items:stretch}.btn{flex:1}.section{padding:40px 0 60px}}
+</style></head><body>
+<nav class="nav"><a class="logo" href="concept-a.html">nexora<span>.</span></a><div class="links"><a href="concept-a.html">홈</a><a href="services.html">서비스</a><a href="cases.html">프로젝트 사례</a><a href="diagnosis.html" class="active" aria-current="page">경영 진단</a><a href="about.html">회사 소개</a><a href="contact.html">문의</a></div><a class="pill" href="contact.html">프로젝트 문의 ↗</a></nav>
+<header class="hero"><div class="wrap"><div class="kicker">BUSINESS HEALTH CHECK</div><h1>우리 조직의 운영 상태,<br>간단히 점검해 보세요.</h1><p>8개 질문에 답하면 경영 전략, 운영 효율, 데이터 활용, 디지털 전환의 네 영역을 간단히 살펴볼 수 있습니다. 결과는 입력하신 응답을 기준으로 한 참고용 자가 진단입니다.</p><div class="notice">진단 소요 시간 약 2~3분 · 회원가입 불필요 · 응답은 이 페이지에서만 계산되며 서버로 전송되지 않습니다. 전문적인 경영 진단이나 성과 보장을 대체하지 않습니다.</div></div></header>
+<main class="section"><div class="wrap"><div class="progress-head"><span id="progress-label">응답 완료 0 / 8</span><span>SELF ASSESSMENT</span></div><div class="progress"><span id="progress-bar"></span></div>
+<form id="diagnosis-form">
+<div class="question"><div class="qnum">01 / STRATEGY</div><h2>우리 조직은 중장기 경영 목표와 우선순위를 명확하게 공유하고 있습니까?</h2><div class="choices">
+<div class="choice"><input id="q1a" type="radio" name="q1" value="1"><label for="q1a">거의 정해져 있지 않음</label></div><div class="choice"><input id="q1b" type="radio" name="q1" value="2"><label for="q1b">일부 부서만 알고 있음</label></div><div class="choice"><input id="q1c" type="radio" name="q1" value="3"><label for="q1c">목표는 있으나 공유가 부족함</label></div><div class="choice"><input id="q1d" type="radio" name="q1" value="4"><label for="q1d">명확하고 정기적으로 공유함</label></div></div></div>
+<div class="question"><div class="qnum">02 / STRATEGY</div><h2>중요한 사업 의사결정은 시장·고객·경쟁 환경에 대한 분석을 바탕으로 이루어집니까?</h2><div class="choices">
+<div class="choice"><input id="q2a" type="radio" name="q2" value="1"><label for="q2a">경험과 직관에 주로 의존</label></div><div class="choice"><input id="q2b" type="radio" name="q2" value="2"><label for="q2b">필요할 때만 자료 확인</label></div><div class="choice"><input id="q2c" type="radio" name="q2" value="3"><label for="q2c">일부 의사결정에 분석 활용</label></div><div class="choice"><input id="q2d" type="radio" name="q2" value="4"><label for="q2d">정기 분석을 의사결정에 반영</label></div></div></div>
+<div class="question"><div class="qnum">03 / OPERATIONS</div><h2>반복 업무와 생산 공정의 절차 및 담당 역할이 표준화되어 있습니까?</h2><div class="choices">
+<div class="choice"><input id="q3a" type="radio" name="q3" value="1"><label for="q3a">담당자 경험에 크게 의존</label></div><div class="choice"><input id="q3b" type="radio" name="q3" value="2"><label for="q3b">일부 업무만 문서화</label></div><div class="choice"><input id="q3c" type="radio" name="q3" value="3"><label for="q3c">주요 업무 절차가 정리됨</label></div><div class="choice"><input id="q3d" type="radio" name="q3" value="4"><label for="q3d">표준화하고 지속적으로 개선</label></div></div></div>
+<div class="question"><div class="qnum">04 / OPERATIONS</div><h2>업무 지연, 불량, 재작업 등 운영상의 문제를 정기적으로 측정하고 원인을 관리합니까?</h2><div class="choices">
+<div class="choice"><input id="q4a" type="radio" name="q4" value="1"><label for="q4a">문제가 생긴 뒤 대응</label></div><div class="choice"><input id="q4b" type="radio" name="q4" value="2"><label for="q4b">일부 문제만 기록</label></div><div class="choice"><input id="q4c" type="radio" name="q4" value="3"><label for="q4c">주요 지표를 정기 확인</label></div><div class="choice"><input id="q4d" type="radio" name="q4" value="4"><label for="q4d">원인 분석과 개선까지 관리</label></div></div></div>
+<div class="question"><div class="qnum">05 / DATA</div><h2>경영·생산·품질 관련 핵심 데이터를 필요한 시점에 확인할 수 있습니까?</h2><div class="choices">
+<div class="choice"><input id="q5a" type="radio" name="q5" value="1"><label for="q5a">데이터가 흩어져 있거나 없음</label></div><div class="choice"><input id="q5b" type="radio" name="q5" value="2"><label for="q5b">수작업으로 모아야 확인 가능</label></div><div class="choice"><input id="q5c" type="radio" name="q5" value="3"><label for="q5c">주요 데이터는 정리되어 있음</label></div><div class="choice"><input id="q5d" type="radio" name="q5" value="4"><label for="q5d">통합된 자료를 정기적으로 활용</label></div></div></div>
+<div class="question"><div class="qnum">06 / DATA</div><h2>주요 성과 지표(KPI)를 정하고 목표 대비 실적을 정기적으로 검토합니까?</h2><div class="choices">
+<div class="choice"><input id="q6a" type="radio" name="q6" value="1"><label for="q6a">별도 지표를 관리하지 않음</label></div><div class="choice"><input id="q6b" type="radio" name="q6" value="2"><label for="q6b">매출 등 일부 수치만 확인</label></div><div class="choice"><input id="q6c" type="radio" name="q6" value="3"><label for="q6c">부서별 지표를 정기 확인</label></div><div class="choice"><input id="q6d" type="radio" name="q6" value="4"><label for="q6d">목표·실적·개선 과정을 연계</label></div></div></div>
+<div class="question"><div class="qnum">07 / DIGITAL</div><h2>반복적인 수작업이나 단순 업무에 디지털 도구·자동화를 활용하고 있습니까?</h2><div class="choices">
+<div class="choice"><input id="q7a" type="radio" name="q7" value="1"><label for="q7a">대부분 수작업으로 처리</label></div><div class="choice"><input id="q7b" type="radio" name="q7" value="2"><label for="q7b">개인별 도구 사용에 그침</label></div><div class="choice"><input id="q7c" type="radio" name="q7" value="3"><label for="q7c">일부 업무에 자동화 적용</label></div><div class="choice"><input id="q7d" type="radio" name="q7" value="4"><label for="q7d">업무 흐름에 맞춰 체계적으로 적용</label></div></div></div>
+<div class="question"><div class="qnum">08 / DIGITAL</div><h2>새로운 디지털 기술이나 AI를 도입할 때 목표·데이터·보안·운영 방안을 함께 검토합니까?</h2><div class="choices">
+<div class="choice"><input id="q8a" type="radio" name="q8" value="1"><label for="q8a">도입 계획이 없음</label></div><div class="choice"><input id="q8b" type="radio" name="q8" value="2"><label for="q8b">기술 가능성만 검토</label></div><div class="choice"><input id="q8c" type="radio" name="q8" value="3"><label for="q8c">목표와 적용 업무를 검토</label></div><div class="choice"><input id="q8d" type="radio" name="q8" value="4"><label for="q8d">보안·운영까지 포함해 계획 수립</label></div></div></div>
+<div class="actions"><button class="btn btn-ghost" type="reset">응답 초기화</button><button class="btn btn-primary" type="submit" id="submit-btn" disabled>진단 결과 확인하기 →</button></div>
+</form>
+<section class="result" id="result" aria-live="polite"><div class="kicker">YOUR CHECKUP RESULT</div><h2 id="result-title">진단 결과</h2><p id="result-description"></p><div class="result-grid" id="score-grid"></div><p id="result-advice"></p><div class="result-actions"><a class="pill" id="service-link" href="services.html">관련 서비스 살펴보기 ↗</a><a class="pill" href="contact.html" style="background:#242642">프로젝트 문의 ↗</a><button class="btn btn-ghost" type="button" id="retry">다시 진단하기</button></div></section>
+</div></main>
+<footer><div class="footer-inner"><span>© 2026 Nexora Consulting. All rights reserved.<br>대구광역시 달서구 월곡로 260, 7층 · 053-247-2017 · 10213gigong@dge.go.kr</span><span><a href="privacy.html">개인정보 처리방침</a> · <a href="terms.html">이용약관</a> · <a href="legal.html">법적 고지</a></span></div></footer>
+<script>
+(function(){
+const form=document.getElementById('diagnosis-form'),bar=document.getElementById('progress-bar'),label=document.getElementById('progress-label'),submit=document.getElementById('submit-btn'),result=document.getElementById('result');
+const groups=[
+{key:'strategy',name:'경영 전략',questions:['q1','q2'],url:'strategy.html',advice:'목표와 우선순위를 명확히 하고 시장·경쟁 환경 분석을 의사결정에 연결하는 것이 중요합니다.'},
+{key:'operations',name:'운영 효율',questions:['q3','q4'],url:'operations.html',advice:'업무 절차를 표준화하고 지연·불량·재작업의 원인을 지표로 관리하는 것부터 시작할 수 있습니다.'},
+{key:'data',name:'데이터 활용',questions:['q5','q6'],url:'data.html',advice:'핵심 데이터를 정리하고 KPI를 정의해 목표와 실적을 정기적으로 비교하는 체계를 검토해 보세요.'},
+{key:'digital',name:'디지털 전환',questions:['q7','q8'],url:'digital.html',advice:'반복 업무를 파악한 뒤 적용 효과, 데이터 준비 수준, 보안과 운영 책임을 함께 검토하는 것이 좋습니다.'}
+];
+function update(){const count=Array.from({length:8},(_,i)=>form.querySelector('input[name="q'+(i+1)+'"]:checked')).filter(Boolean).length;label.textContent='응답 완료 '+count+' / 8';bar.style.width=(count/8*100)+'%';submit.disabled=count!==8;}
+form.addEventListener('change',update);
+form.addEventListener('reset',()=>{setTimeout(()=>{update();result.classList.remove('show');},0);});
+form.addEventListener('submit',e=>{e.preventDefault();if(submit.disabled)return;
+const scores=groups.map(g=>({...g,score:g.questions.reduce((sum,q)=>sum+Number(form.querySelector('input[name="'+q+'"]:checked').value),0)}));
+scores.sort((a,b)=>a.score-b.score);const weakest=scores[0],strongest=scores[3];
+const labels=['개선 우선 검토','기초 정비 필요','관리 체계 발전 중','비교적 안정적'];
+document.getElementById('result-title').textContent='우선 살펴볼 영역은 '+weakest.name+'입니다.';
+document.getElementById('result-description').textContent='네 영역의 응답을 비교했을 때 '+weakest.name+' 영역의 점수가 상대적으로 낮게 나타났습니다. 이는 선택하신 응답을 단순 합산한 참고 결과이며, 조직의 실제 성과나 경쟁력을 측정한 값은 아닙니다.';
+document.getElementById('score-grid').innerHTML=scores.slice().reverse().map(s=>'<div class="score"><strong>'+s.score+'/8</strong><span>'+s.name+'</span><br><span>'+labels[Math.max(0,Math.min(3,Math.floor((s.score-2)/2)))]+'</span></div>').join('');
+document.getElementById('result-advice').textContent=weakest.advice+' 상대적으로 점수가 높은 영역은 '+strongest.name+'입니다.';
+document.getElementById('service-link').href=weakest.url;document.getElementById('service-link').textContent=weakest.name+' 서비스 살펴보기 ↗';
+result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('retry').addEventListener('click',()=>{form.reset();result.classList.remove('show');document.querySelector('.progress-head').scrollIntoView({behavior:'smooth'});});
+update();
+})();
+</script></body></html>
