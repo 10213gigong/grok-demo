@@ -2,7 +2,7 @@
 if(window.__nexoraWeatherThemeLoaded)return;window.__nexoraWeatherThemeLoaded=true;
 let place={lat:35.816,lon:128.532,name:"대구 본사 기준"},weather=null,sunrise=null,sunset=null,phase="day",preview="auto",last=0;
 const style=document.createElement("style");
-style.textContent=\`
+style.textContent=`
 #nx-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.5s;background:linear-gradient(180deg,#10152f,#24204b 58%,#40294f)}
 body.nx-night #nx-sky,body.nx-dusk #nx-sky,body.nx-dawn #nx-sky{opacity:1}
 #nx-sky canvas{width:100%;height:100%}
@@ -32,7 +32,7 @@ body.nx-night .nxw-desc,body.nx-night .nxw-place,body.nx-night .nxw-label,body.n
 body.nx-night .nxw-time,body.nx-night .nxw-modes button,body.nx-night .nxw-location{background:#202747;color:#eeeaff;border-color:#454b70}
 @media(max-width:600px){#nx-weather-root{right:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){#nx-sky{transition:none}}
-\`;
+`;
 document.head.appendChild(style);
 const sky=document.createElement("div");sky.id="nx-sky";const canvas=document.createElement("canvas");sky.appendChild(canvas);document.body.appendChild(sky);
 const ctx=canvas.getContext("2d");let w=0,h=0,stars=[],drops=[];
@@ -40,7 +40,7 @@ function resize(){let d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeig
 function draw(){ctx.clearRect(0,0,w,h);if(["night","dusk","dawn"].includes(phase)){stars.forEach(s=>{s.p+=.012;ctx.globalAlpha=s.a*(.65+.35*Math.sin(s.p));ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();s.y-=.2;if(s.y<0)s.y=h;});}if(phase==="rain"){drops.forEach(d=>{ctx.globalAlpha=.22;ctx.strokeStyle="#8cbcff";ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-3,d.y+d.l);ctx.stroke();d.y+=d.v;if(d.y>h){d.y=-20;d.x=Math.random()*w;}});}ctx.globalAlpha=1;requestAnimationFrame(draw);}
 addEventListener("resize",resize);resize();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)draw();
 const root=document.createElement("div");root.id="nx-weather-root";
-root.innerHTML=\`<section id="nx-weather-panel"><div class="nxw-head"><span class="nxw-title">NEXORA · SKY & TIME</span><button class="nxw-close">×</button></div><div class="nxw-now"><span class="nxw-emoji" id="nxw-emoji">☀️</span><div><div class="nxw-temp" id="nxw-temp">--°</div><div class="nxw-desc" id="nxw-desc">날씨 정보를 불러오는 중</div></div></div><div class="nxw-times"><div class="nxw-time"><small>일출</small><b id="nxw-rise">--:--</b></div><div class="nxw-time"><small>일몰</small><b id="nxw-set">--:--</b></div></div><div class="nxw-place" id="nxw-place">대구 본사 기준 · 한국 표준시</div><div class="nxw-label">테마 미리보기</div><div class="nxw-modes"><button data-mode="auto" class="active">자동</button><button data-mode="day">낮</button><button data-mode="dusk">노을</button><button data-mode="night">밤</button><button data-mode="rain">비</button></div><div class="nxw-actions"><button class="nxw-location" id="nxw-locate">내 위치로 보기</button><button class="nxw-location" id="nxw-reset">대구 기준</button></div><div class="nxw-foot">일출·일몰과 현재 날씨를 기준으로 화면 효과를 전환합니다. 미리보기는 이 브라우저에서만 적용됩니다.</div></section><button id="nx-weather-toggle"><span id="nxw-mini-icon">🌤️</span><span id="nxw-mini-text">날씨 · 시간</span></button>\`;
+root.innerHTML=`<section id="nx-weather-panel"><div class="nxw-head"><span class="nxw-title">NEXORA · SKY & TIME</span><button class="nxw-close">×</button></div><div class="nxw-now"><span class="nxw-emoji" id="nxw-emoji">☀️</span><div><div class="nxw-temp" id="nxw-temp">--°</div><div class="nxw-desc" id="nxw-desc">날씨 정보를 불러오는 중</div></div></div><div class="nxw-times"><div class="nxw-time"><small>일출</small><b id="nxw-rise">--:--</b></div><div class="nxw-time"><small>일몰</small><b id="nxw-set">--:--</b></div></div><div class="nxw-place" id="nxw-place">대구 본사 기준 · 한국 표준시</div><div class="nxw-label">테마 미리보기</div><div class="nxw-modes"><button data-mode="auto" class="active">자동</button><button data-mode="day">낮</button><button data-mode="dusk">노을</button><button data-mode="night">밤</button><button data-mode="rain">비</button></div><div class="nxw-actions"><button class="nxw-location" id="nxw-locate">내 위치로 보기</button><button class="nxw-location" id="nxw-reset">대구 기준</button></div><div class="nxw-foot">일출·일몰과 현재 날씨를 기준으로 화면 효과를 전환합니다. 미리보기는 이 브라우저에서만 적용됩니다.</div></section><button id="nx-weather-toggle"><span id="nxw-mini-icon">🌤️</span><span id="nxw-mini-text">날씨 · 시간</span></button>`;
 document.body.appendChild(root);
 const $=s=>root.querySelector(s),panel=$("#nx-weather-panel"),toggle=$("#nx-weather-toggle");
 toggle.addEventListener("click",()=>panel.classList.toggle("open"));$(".nxw-close").addEventListener("click",()=>panel.classList.remove("open"));
