@@ -66,6 +66,13 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .notice-today input{accent-color:var(--purple)}
 .notice-dismiss{border:0;background:transparent;color:#555b70;font-size:11px;font-weight:750;cursor:pointer}
 .notice-dismiss:hover{color:var(--purple)}
+.notice-items{display:grid;gap:10px;margin-top:18px}
+.notice-item{display:block;padding:14px 15px;border:1px solid var(--line);border-radius:11px;background:#fafaff;transition:.18s}
+.notice-item:hover{border-color:#c9c4ff;transform:translateY(-1px)}
+.notice-item-label{display:block;color:var(--purple);font-size:9px;font-weight:850;letter-spacing:.1em}
+.notice-item strong{display:block;margin:7px 0 5px;font-size:13px;color:var(--ink)}
+.notice-item-more{display:block;color:var(--muted);font-size:10px}
+.notice-content>.notice-link{margin-top:15px}
 @media(max-width:480px){.notice-visual{min-height:135px;padding:22px}.notice-visual strong{font-size:21px}.notice-content{padding:22px}.notice-content h2{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.notice-popup{animation:none}}
 
@@ -115,9 +122,13 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
     <div class="notice-visual"><div><small>NEXORA CONSULTING · INFORMATION</small><strong>새로운 관점,<br>명확한 실행.</strong></div><div class="notice-symbol" aria-hidden="true">✳</div></div>
     <button class="notice-close" type="button" aria-label="팝업 닫기">×</button>
     <div class="notice-content">
-      <h2 id="notice-heading">Nexora의 컨설팅 서비스를 소개합니다.</h2>
-      <p id="notice-description">경영 전략부터 운영 혁신, 데이터 기반 경영과 디지털 전환까지. 기업이 마주한 과제에 맞춰 필요한 서비스와 접근 방식을 확인해 보세요.</p>
-      <a class="notice-link" href="services.html">서비스 살펴보기 <span aria-hidden="true">↗</span></a>
+      <h2 id="notice-heading">Nexora 소식과 행사 안내</h2>
+      <p id="notice-description">새로운 공지사항과 산업 세미나·웨비나 정보를 확인해 보세요.</p>
+      <div class="notice-items">
+        <a class="notice-item" href="events.html#news"><span class="notice-item-label">NOTICE · 공지사항</span><strong>홈페이지 소식 및 콘텐츠 안내</strong><span class="notice-item-more">공지사항 확인 ↗</span></a>
+        <a class="notice-item" href="events.html#events"><span class="notice-item-label">EVENT · 행사 안내</span><strong>제조 데이터 활용 세미나</strong><span class="notice-item-more">프로그램 안내 · 일정 추후 공지 ↗</span></a>
+      </div>
+      <a class="notice-link" href="events.html">전체 소식 보기 <span aria-hidden="true">↗</span></a>
     </div>
     <div class="notice-footer">
       <label class="notice-today"><input type="checkbox" id="notice-hide-today"> 오늘 하루 보지 않기</label>
