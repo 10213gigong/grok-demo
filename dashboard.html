@@ -9,4 +9,5 @@
 <footer><div class="foot"><span>© 2026 Nexora Consulting. All rights reserved.<br>대구광역시 달서구 월곡로 260, 7층 · 053-247-2017 · 10213gigong@dge.go.kr</span><span><a href="privacy.html">개인정보 처리방침</a> · <a href="terms.html">이용약관</a> · <a href="legal.html">법적 고지</a></span></div></footer>
 <script>
 (()=>{const full=[['7월',91.4],['8월',93.1],['9월',92.7],['10월',95.2],['11월',94.6],['12월',96.2],['1월',95.5],['2월',96.8],['3월',97.1],['4월',96.4],['5월',97.6],['6월',96.2]];const select=document.getElementById('period'),host=document.getElementById('production-bars');function render(){const n=Number(select.value),data=full.slice(-n);document.getElementById('period-label').textContent='표시 기간: 최근 '+n+'개월 예시';host.innerHTML=data.map(([m,v])=>'<div class="bar-wrap"><span class="bar-value">'+v.toFixed(1)+'</span><div class="bar" style="height:'+Math.max(5,(v-80)*5)+'%"></div><span class="bar-label">'+m+'</span></div>').join('');}select.addEventListener('change',render);render();})();
-</script></body></html>
+</script><script src="weather-theme.js" defer></script>
+</body></html>
