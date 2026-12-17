@@ -18,4 +18,5 @@
 const buttons=[...document.querySelectorAll('[data-region]')];function select(key){const d=data[key];if(!d)return;document.getElementById('region-code').textContent=d.code;document.getElementById('region-title').textContent=d.title;document.getElementById('region-desc').textContent=d.desc;document.getElementById('industry-tags').innerHTML=d.industries.map(x=>'<span class="tag">'+x+'</span>').join('');document.getElementById('region-challenges').textContent=d.challenges;buttons.forEach(b=>{const on=b.dataset.region===key;b.classList.toggle('active',on);if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(on));});}buttons.forEach(b=>{b.addEventListener('click',()=>select(b.dataset.region));if(b.tagName==='G')b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(b.dataset.region);}});});select('korea');})();
 </script><script src="playful-effects.js" defer></script>
 <script src="weather-theme.js" defer></script>
+<script src="site-tools.js" defer></script>
 </body></html>
