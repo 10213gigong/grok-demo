@@ -8,4 +8,5 @@
 const messages=document.getElementById('messages');document.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{const d=answers[btn.dataset.topic];if(!d)return;const user=document.createElement('div');user.className='bubble user';user.textContent=d.title;messages.appendChild(user);const bot=document.createElement('div');bot.className='bubble bot';bot.textContent=d.text+'\n';const a=document.createElement('a');a.href=d.link;a.textContent=d.label+' ↗';bot.appendChild(a);messages.appendChild(bot);messages.scrollTop=messages.scrollHeight;}));document.getElementById('reset').addEventListener('click',()=>{messages.innerHTML='<div class="bubble bot">안녕하세요. Nexora 안내 도우미입니다. 어떤 정보를 찾고 계신가요? 아래 항목을 선택해 주세요.</div>';});})();
 </script><script src="playful-effects.js" defer></script>
 <script src="weather-theme.js" defer></script>
+<script src="site-tools.js" defer></script>
 </body></html>
