@@ -134,4 +134,103 @@
       settings.classList.remove("nx-open");
     }
   });
+
+  // 마우스 반응형 배경: 포인터 주변 입자가 밀려나고 가까운 입자끼리 연결됩니다.
+  const initializeReactiveBackground = () => {
+    if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
+    const canvas = document.createElement("canvas");
+    canvas.id = "nx-reactive-background";
+    canvas.setAttribute("aria-hidden", "true");
+    Object.assign(canvas.style, {
+      position: "fixed", inset: "0", width: "100%", height: "100%",
+      pointerEvents: "none", zIndex: "3", opacity: ".48",
+      mixBlendMode: "multiply"
+    });
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) { canvas.remove(); return; }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let width = 0, height = 0, dpr = 1, particles = [], pointer = { x: -1000, y: -1000 };
+    let frame = 0, running = true;
+    const makeParticles = () => {
+      const count = Math.max(28, Math.min(76, Math.round(width * height / 19000)));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width, y: Math.random() * height,
+        vx: (Math.random() - .5) * .24, vy: (Math.random() - .5) * .24,
+        r: 1.1 + Math.random() * 1.5
+      }));
+    };
+    const resize = () => {
+      width = window.innerWidth; height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      makeParticles();
+    };
+    const draw = () => {
+      if (!running) return;
+      ctx.clearRect(0, 0, width, height);
+      const active = !reduced.matches && !document.documentElement.classList.contains("nx-reduce-motion");
+      particles.forEach(p => {
+        if (active) {
+          const dx = p.x - pointer.x, dy = p.y - pointer.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < 145 && distance > 0.1) {
+            const force = (145 - distance) / 145 * .12;
+            p.vx += dx / distance * force;
+            p.vy += dy / distance * force;
+          }
+          p.x += p.vx; p.y += p.vy;
+          p.vx *= .992; p.vy *= .992;
+          if (p.x < -8) p.x = width + 8;
+          if (p.x > width + 8) p.x = -8;
+          if (p.y < -8) p.y = height + 8;
+          if (p.y > height + 8) p.y = -8;
+        }
+      });
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(105,91,220,.55)";
+        ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j], distance = Math.hypot(a.x - b.x, a.y - b.y);
+          if (distance < 112) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = "rgba(125,112,225," + ((1 - distance / 112) * .15) + ")";
+            ctx.lineWidth = .8; ctx.stroke();
+          }
+        }
+      }
+      if (active) frame = window.requestAnimationFrame(draw);
+    };
+    const start = () => {
+      if (running && !frame) frame = window.requestAnimationFrame(draw);
+    };
+    const stop = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    window.addEventListener("pointermove", e => {
+      pointer.x = e.clientX; pointer.y = e.clientY;
+      if (!reduced.matches && !document.documentElement.classList.contains("nx-reduce-motion")) start();
+    }, { passive: true });
+    window.addEventListener("resize", resize, { passive: true });
+    reduced.addEventListener?.("change", () => {
+      if (reduced.matches || document.documentElement.classList.contains("nx-reduce-motion")) stop();
+      else start();
+    });
+    resize();
+    if (!reduced.matches && !document.documentElement.classList.contains("nx-reduce-motion")) start();
+    else draw();
+    const observer = new MutationObserver(() => {
+      const shouldMove = !reduced.matches && !document.documentElement.classList.contains("nx-reduce-motion");
+      if (shouldMove) start(); else stop();
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  };
+  initializeReactiveBackground();
 })();
