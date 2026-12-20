@@ -236,16 +236,21 @@
 
   // 읽기 진행률과 맨 위로 이동 버튼
   const initializeReadingControls = () => {
-    const progress = document.createElement("div");
-    progress.id = "nx-reading-progress";
-    Object.assign(progress.style, {
-      position: "fixed", top: "0", left: "0", height: "3px", width: "0%",
-      zIndex: "10070", pointerEvents: "none",
-      background: "linear-gradient(90deg,#7569e8,#b3a9ff)",
-      boxShadow: "0 0 8px rgba(117,105,232,.35)",
-      transition: "width .08s linear"
-    });
-    document.body.appendChild(progress);
+    // 기존 페이지에 스크롤 진행 표시가 있으면 중복 생성하지 않습니다.
+    const hasProgress = document.querySelector("#scroll-progress, .scroll-progress");
+    let progress = null;
+    if (!hasProgress) {
+      progress = document.createElement("div");
+      progress.id = "nx-reading-progress";
+      Object.assign(progress.style, {
+        position: "fixed", top: "0", left: "0", height: "3px", width: "0%",
+        zIndex: "10070", pointerEvents: "none",
+        background: "linear-gradient(90deg,#7569e8,#b3a9ff)",
+        boxShadow: "0 0 8px rgba(117,105,232,.35)",
+        transition: "width .08s linear"
+      });
+      document.body.appendChild(progress);
+    }
     const topButton = document.createElement("button");
     topButton.id = "nx-back-to-top";
     topButton.type = "button";
@@ -267,7 +272,7 @@
       const root = document.documentElement;
       const max = root.scrollHeight - window.innerHeight;
       const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      progress.style.width = (ratio * 100).toFixed(2) + "%";
+      if (progress) progress.style.width = (ratio * 100).toFixed(2) + "%";
       const visible = window.scrollY > 420;
       topButton.style.opacity = visible ? "1" : "0";
       topButton.style.visibility = visible ? "visible" : "hidden";
