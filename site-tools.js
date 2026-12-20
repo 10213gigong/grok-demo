@@ -233,4 +233,61 @@
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   };
   initializeReactiveBackground();
+
+  // 읽기 진행률과 맨 위로 이동 버튼
+  const initializeReadingControls = () => {
+    const progress = document.createElement("div");
+    progress.id = "nx-reading-progress";
+    Object.assign(progress.style, {
+      position: "fixed", top: "0", left: "0", height: "3px", width: "0%",
+      zIndex: "10070", pointerEvents: "none",
+      background: "linear-gradient(90deg,#7569e8,#b3a9ff)",
+      boxShadow: "0 0 8px rgba(117,105,232,.35)",
+      transition: "width .08s linear"
+    });
+    document.body.appendChild(progress);
+    const topButton = document.createElement("button");
+    topButton.id = "nx-back-to-top";
+    topButton.type = "button";
+    topButton.textContent = "↑";
+    topButton.setAttribute("aria-label", "페이지 맨 위로 이동");
+    topButton.title = "맨 위로";
+    Object.assign(topButton.style, {
+      position: "fixed", left: "22px", bottom: "22px", zIndex: "10030",
+      width: "44px", height: "44px", borderRadius: "50%",
+      border: "1px solid rgba(111,99,220,.25)",
+      background: "rgba(255,255,255,.94)", color: "#5145d5",
+      boxShadow: "0 6px 22px rgba(31,27,78,.14)",
+      fontSize: "21px", fontWeight: "700", cursor: "pointer",
+      opacity: "0", visibility: "hidden", transform: "translateY(8px)",
+      transition: "opacity .2s ease, transform .2s ease, visibility .2s"
+    });
+    document.body.appendChild(topButton);
+    const update = () => {
+      const root = document.documentElement;
+      const max = root.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progress.style.width = (ratio * 100).toFixed(2) + "%";
+      const visible = window.scrollY > 420;
+      topButton.style.opacity = visible ? "1" : "0";
+      topButton.style.visibility = visible ? "visible" : "hidden";
+      topButton.style.transform = visible ? "translateY(0)" : "translateY(8px)";
+    };
+    let scheduled = false;
+    window.addEventListener("scroll", () => {
+      if (scheduled) return;
+      scheduled = true;
+      window.requestAnimationFrame(() => { update(); scheduled = false; });
+    }, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    topButton.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: document.documentElement.classList.contains("nx-reduce-motion") ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+    });
+    update();
+  };
+  initializeReadingControls();
 })();
