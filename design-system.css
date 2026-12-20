@@ -1,0 +1,118 @@
+/* Nexora Consulting — shared visual system */
+:root{
+  --nx-ink:#191b35;
+  --nx-muted:#687087;
+  --nx-purple:#6558e8;
+  --nx-purple-dark:#5145d5;
+  --nx-lavender:#f2f1ff;
+  --nx-line:#e8e8f1;
+  --nx-surface:#ffffff;
+  --nx-radius:16px;
+  --nx-shadow:0 12px 34px rgba(34,31,82,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  color:var(--nx-ink);
+  background:var(--nx-surface);
+  font-family:Inter,Pretendard,"Noto Sans KR",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg,video,canvas{max-width:100%}
+a{transition:color .18s ease}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent }
+:focus-visible{outline:3px solid rgba(101,88,232,.48);outline-offset:3px}
+::selection{background:rgba(101,88,232,.18);color:var(--nx-ink)}
+.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.nav{
+  min-height:72px;height:auto;padding:12px clamp(20px,5vw,64px);
+  gap:18px;background:rgba(255,255,255,.94);
+  border-bottom:1px solid rgba(232,232,241,.9);
+  box-shadow:0 3px 18px rgba(30,28,70,.025);
+  backdrop-filter:blur(14px);
+}
+.logo{flex:0 0 auto;font-size:23px;letter-spacing:-1.1px;color:var(--nx-ink)}
+.links{
+  align-items:center;gap:clamp(10px,1.25vw,20px);
+  min-width:0;max-width:100%;overflow-x:auto;
+  scrollbar-width:none;white-space:nowrap;
+}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:0 0 auto;font-size:12px;letter-spacing:-.02em}
+.links a.active:after{bottom:-8px}
+.pill{
+  flex:0 0 auto;border:1px solid var(--nx-purple);
+  border-radius:10px;padding:12px 17px;
+  background:var(--nx-purple);color:#fff;
+  box-shadow:0 5px 14px rgba(101,88,232,.15);
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.pill:hover{background:var(--nx-purple-dark);box-shadow:0 8px 20px rgba(101,88,232,.22);transform:translateY(-1px)}
+.hero{
+  position:relative;isolation:isolate;
+  border-bottom:1px solid rgba(232,232,241,.65);
+}
+.hero h1,.hero h2{color:var(--nx-ink);letter-spacing:-.055em}
+.hero p{color:var(--nx-muted)}
+.kicker,.tag{letter-spacing:.12em}
+.section{scroll-margin-top:88px}
+.section h2{letter-spacing:-.045em;color:var(--nx-ink)}
+.sub,.note{color:var(--nx-muted)}
+.card,.service-card,.case-card,.feature-card,.metric-card,.panel,.executive-card{
+  border-color:var(--nx-line);
+  border-radius:var(--nx-radius);
+  box-shadow:0 5px 20px rgba(35,32,83,.035);
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.card:hover,.service-card:hover,.case-card:hover,.feature-card:hover,.metric-card:hover,.executive-card:hover{
+  border-color:rgba(101,88,232,.28);
+  box-shadow:var(--nx-shadow);
+}
+button,.button,.btn{
+  border-radius:10px;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+input,select,textarea{
+  border-color:#dfe0eb;
+  border-radius:10px;
+}
+input:focus,select:focus,textarea:focus{
+  outline:0;border-color:var(--nx-purple);
+  box-shadow:0 0 0 3px rgba(101,88,232,.12);
+}
+table{border-collapse:collapse}
+th{color:#454966}
+td,th{border-color:var(--nx-line)}
+footer{
+  background:#17182f;color:#fff;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+footer a{color:inherit}
+footer a:hover{color:#c7c1ff}
+@media(max-width:900px){
+  .nav{display:flex;flex-wrap:wrap;gap:10px 16px;padding:12px 20px}
+  .nav .links{order:3;flex:1 0 100%;width:100%;max-width:100%;padding:5px 1px 7px}
+  .nav>.pill{margin-left:auto}
+}
+@media(max-width:640px){
+  html{scroll-padding-top:112px}
+  .wrap{width:min(100% - 32px,1120px)}
+  .nav{padding:10px 16px;gap:8px 12px}
+  .nav .logo{font-size:21px}
+  .nav .pill{padding:10px 12px;font-size:11px}
+  .nav .links{gap:17px}
+  .nav .links a{font-size:12px}
+  .hero{padding-top:54px!important;padding-bottom:54px!important}
+  .hero h1{font-size:clamp(34px,9vw,46px)!important}
+  .section{padding-top:48px!important;padding-bottom:48px!important}
+  .section h2{font-size:26px!important}
+  .grid,.three{grid-template-columns:1fr!important}
+  .card,.executive-card{padding:20px}
+  footer{padding-left:20px!important;padding-right:20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
