@@ -28,8 +28,8 @@ footer{background:#17182f;color:#aeb0c5;padding:28px 6vw;font-size:11px}footer a
 <nav class="nav"><a class="logo" href="concept-a.html">nexora<span>.</span></a><div class="links"><a href="concept-a.html">홈</a><a href="services.html">서비스</a><a href="diagnosis.html">경영 진단</a><a href="process-designer.html">프로세스 설계</a><a href="report-builder.html" class="active" aria-current="page">보고서 생성</a><a href="roi.html">ROI 계산기</a><a href="contact.html">문의</a></div><a class="pill" href="contact.html">프로젝트 문의 ↗</a></nav>
 <header class="hero"><div class="wrap"><div class="kicker">REPORT BUILDER</div><h1>분석 내용을 실행 가능한<br>보고서 초안으로 정리합니다.</h1><p>기업 현황과 문제, 근거 자료, 개선안 및 실행 계획을 입력해 보고서 초안을 작성합니다. 작성한 내용은 직접 검토한 뒤 PDF로 저장할 수 있습니다.</p><div class="notice">이 도구는 입력 내용을 편집 가능한 보고서 형식으로 구성하는 기능입니다. 외부 자료를 자동 조사하거나 사실 여부를 검증하지 않습니다. 입력한 정보와 제안은 반드시 담당자가 확인해야 하며, 데이터는 이 브라우저에만 저장됩니다.</div></div></header>
 <main><div class="wrap">
-<div class="toolbar"><h2>보고서 작성</h2><div class="actions"><button class="btn" id="sampleBtn" type="button">예시 입력</button><button class="btn" id="resetBtn" type="button">초기화</button><button class="btn" id="exportBtn" type="button">JSON 내보내기</button><button class="btn" id="importBtn" type="button">JSON 가져오기</button><button class="btn primary" id="printBtn" type="button">PDF로 저장 / 인쇄</button></div></div>
-<div class="layout"><section class="editor"><div class="panel-head"><strong>보고서 정보 및 내용</strong><span>입력 즉시 미리보기 반영</span></div><div class="form-body">
+<div class="toolbar"><h2>보고서 작성</h2><div class="actions"><button class="btn" id="sampleBtn" type="button">예시 입력</button><button class="btn" id="resetBtn" type="button">초기화</button><button class="btn" id="copyBtn" type="button">보고서 내용 복사</button><button class="btn" id="markdownBtn" type="button">Markdown 내보내기</button><button class="btn" id="exportBtn" type="button">JSON 내보내기</button><button class="btn" id="importBtn" type="button">JSON 가져오기</button><button class="btn primary" id="printBtn" type="button">PDF로 저장 / 인쇄</button></div></div>
+<div class="layout"><section class="editor"><div class="panel-head"><strong>보고서 정보 및 내용</strong><span>입력 즉시 미리보기 반영</span></div><div class="form-body"><div id="completionStatus" role="status" aria-live="polite" style="padding:11px 12px;border-radius:9px;background:#f5f4ff;color:#5145d5;font-size:11px;line-height:1.7;margin-bottom:14px">필수 항목 작성 현황을 확인하고 있습니다.</div>
 <div class="group-title">01 / 기본 정보</div>
 <div class="field"><label for="title">보고서 제목</label><input id="title" data-field="title" value="경영 현황 및 개선 제안 보고서"></div>
 <div class="two"><div class="field"><label for="company">기업명 / 조직명</label><input id="company" data-field="company" placeholder="예: 넥소라 제조사업부"></div><div class="field"><label for="author">작성 부서 / 작성자</label><input id="author" data-field="author" placeholder="예: 경영혁신팀"></div></div>
@@ -38,7 +38,7 @@ footer{background:#17182f;color:#aeb0c5;padding:28px 6vw;font-size:11px}footer a
 <div class="field"><label for="objective">분석 목적</label><textarea id="objective" data-field="objective" placeholder="이번 분석을 통해 확인하려는 목표와 범위를 입력하십시오."></textarea></div>
 <div class="field"><label for="current">기업 및 업무 현황</label><textarea id="current" data-field="current" placeholder="조직, 업무 방식, 운영 현황 등 확인된 사실을 입력하십시오."></textarea></div>
 <div class="field"><label for="issue">핵심 문제 및 개선 과제</label><textarea id="issue" data-field="issue" placeholder="관찰된 문제와 업무에 미치는 영향을 구분해 입력하십시오."></textarea></div>
-<div class="field"><label for="evidence">확인된 근거 / 데이터</label><textarea id="evidence" data-field="evidence" placeholder="수치, 관찰 기록, 인터뷰, 자료 출처 등 확인 가능한 근거를 입력하십시오."></textarea><small>근거가 없는 추정은 사실처럼 작성하지 마십시오.</small></div>
+<div class="field"><label for="evidence">확인된 근거 / 데이터</label><textarea id="evidence" data-field="evidence" placeholder="수치, 관찰 기록, 인터뷰, 자료 출처 등 확인 가능한 근거를 입력하십시오."></textarea><small>근거가 없는 추정은 사실처럼 작성하지 마십시오.</small></div><div class="field"><label for="sources">자료 출처 및 검증 상태</label><textarea id="sources" data-field="sources" placeholder="자료명, 작성 기관, 기준일, URL 또는 내부 자료 위치와 검증 여부를 기록하십시오."></textarea><small>출처를 확인하지 못한 정보는 미확인으로 표시하십시오.</small></div>
 <div class="group-title">03 / 개선 제안</div>
 <div class="field"><label for="recommendation">개선 방향 및 제안</label><textarea id="recommendation" data-field="recommendation" placeholder="문제별 개선 방향, 기대 효과, 적용 조건을 입력하십시오."></textarea></div>
 <div class="field"><label for="action">실행 계획</label><textarea id="action" data-field="action" placeholder="1단계: 담당 부서 및 일정&#10;2단계: 실행 항목&#10;3단계: 결과 점검"></textarea></div>
@@ -53,10 +53,10 @@ footer{background:#17182f;color:#aeb0c5;padding:28px 6vw;font-size:11px}footer a
 <div class="report-section"><h3>2. 기업 및 업무 현황</h3><p id="pv-current"></p></div>
 <div class="report-section"><h3>3. 핵심 문제 및 개선 과제</h3><p id="pv-issue"></p></div>
 <div class="report-section"><h3>4. 확인된 근거 및 데이터</h3><p id="pv-evidence"></p></div>
-<div class="report-section"><h3>5. 개선 방향 및 제안</h3><p id="pv-recommendation"></p></div>
-<div class="report-section"><h3>6. 실행 계획</h3><p id="pv-action"></p></div>
-<div class="report-section"><h3>7. 위험 요소 및 추가 확인 사항</h3><p id="pv-risk"></p></div>
-<div class="report-section"><h3>8. 종합 의견</h3><p id="pv-conclusion"></p></div>
+<div class="report-section"><h3>5. 자료 출처 및 검증 상태</h3><p id="pv-sources"></p></div><div class="report-section"><h3>6. 개선 방향 및 제안</h3><p id="pv-recommendation"></p></div>
+<div class="report-section"><h3>7. 실행 계획</h3><p id="pv-action"></p></div>
+<div class="report-section"><h3>8. 위험 요소 및 추가 확인 사항</h3><p id="pv-risk"></p></div>
+<div class="report-section"><h3>9. 종합 의견</h3><p id="pv-conclusion"></p></div>
 <div class="report-footer"><span>NEXORA CONSULTING · INTERNAL DRAFT</span><span>입력 내용 검토 후 활용</span></div>
 </article></section></div>
 <p class="help no-print">PDF 저장 방법: ‘PDF로 저장 / 인쇄’를 누른 뒤 인쇄 대상에서 ‘PDF로 저장’을 선택하십시오. 브라우저와 운영체제에 따라 메뉴 명칭이 다를 수 있습니다.</p>
