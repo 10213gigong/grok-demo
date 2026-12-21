@@ -4,11 +4,14 @@
     const current = (location.pathname.split("/").pop() || "concept-a.html").toLowerCase();
     const groups = {
       home: ["index.html","concept-a.html","concept-b.html","concept-c.html"],
-      services: ["services.html","strategy.html","operations.html","data.html","digital.html","process-designer.html","report-builder.html","factory-3d.html","project-board.html","recommend.html"],
+      services: ["services.html","strategy.html","operations.html","data.html","digital.html","process-designer.html","report-builder.html","factory-3d.html","project-board.html"],
       cases: ["cases.html","case-manufacturing.html","case-digital.html","case-supplychain.html","case-ai.html"],
-      diagnosis: ["diagnosis.html","roi.html"],
+      diagnosis: ["diagnosis.html"],
+      roi: ["roi.html"],
+      process: ["process-designer.html"],
       industry: ["industry-map.html"],
       insights: ["dashboard.html","insights.html","events.html"],
+      recommend: ["recommend.html"],
       company: ["about.html","people.html","careers.html","location.html","privacy.html","terms.html","legal.html"],
       contact: ["contact.html"],
       lab: ["innovation-hub.html","pet-settings.html"]
@@ -19,8 +22,11 @@
       ["services","서비스","services.html"],
       ["cases","프로젝트 사례","cases.html"],
       ["diagnosis","경영 진단","diagnosis.html"],
+      ["roi","ROI 계산기","roi.html"],
+      ["process","프로세스 설계","process-designer.html"],
       ["industry","산업 지도","industry-map.html"],
       ["insights","인사이트","dashboard.html"],
+      ["recommend","서비스 추천","recommend.html"],
       ["company","회사 소개","about.html"],
       ["contact","문의","contact.html"],
       ["lab","Nexora Lab","innovation-hub.html"]
@@ -35,7 +41,7 @@
       const a = document.createElement("a");
       a.href = url;
       a.textContent = label;
-      if (key === active) {
+      if (key === active || (key === "services" && active === "process")) {
         a.className = "active";
         a.setAttribute("aria-current", "page");
       }
