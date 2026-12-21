@@ -12,7 +12,9 @@
       bubble:$("pet-bubble").checked,
       speed:$("pet-speed").value,
       size:$("pet-size").value,
-      species:$("pet-species").value
+      species:$("pet-species").value,
+      personality:$("pet-personality").value,
+      frequency:$("pet-frequency").value
     };
   }
   function render() {
@@ -21,7 +23,9 @@
     const animal = animals[settings.species] || animals.cat;
     $("pet-preview-cat").textContent = animal[0];
     $("pet-preview-cat").setAttribute("aria-label", animal[1]);
-    const speedNames = {slow:"느리게",normal:"보통",fast:"빠르게"};\n    const personalityNames = {auto:"동물별 기본",energetic:"활발함",curious:"호기심 많음",calm:"차분함",social:"사교적",shy:"소심함"};\n    const frequencyNames = {low:"낮음",normal:"보통",high:"높음"};
+    const speedNames = {slow:"느리게",normal:"보통",fast:"빠르게"};
+    const personalityNames = {auto:"동물별 기본",energetic:"활발함",curious:"호기심 많음",calm:"차분함",social:"사교적",shy:"소심함"};
+    const frequencyNames = {low:"낮음",normal:"보통",high:"높음"};
     $("pet-preview-cat").style.fontSize = ({small:"68px",normal:"90px",large:"112px"})[settings.size];
     $("pet-preview-cat").style.opacity = settings.enabled ? "1" : ".25";
     $("pet-preview-label").textContent = settings.enabled
