@@ -18,8 +18,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  const clickable=[];
  const mat=(color,roughness=.75,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
  const materials={floor:mat("#cbd2d8"),wall:mat("#e7ebef"),dark:mat("#3d4754"),blue:mat("#537da8"),blue2:mat("#83a8c9"),orange:mat("#e4a04c"),yellow:mat("#e5c45d"),green:mat("#5b9a82"),white:mat("#f4f5f6"),belt:mat("#343c47"),glass: new THREE.MeshStandardMaterial({color:"#8fb8cb",transparent:true,opacity:.38,roughness:.2})};
- function box(parent,name,pos,size,material,opts={}){const mesh=new THREE.Mesh(new THREE.BoxGeometry(...size),material);mesh.position.set(...pos);mesh.castShadow=true;mesh.receiveShadow=true;mesh.name=name;parent.add(mesh);return mesh;}
- function cylinder(parent,pos,rTop,rBottom,height,material,segments=16){const m=new THREE.Mesh(new THREE.CylinderGeometry(rTop,rBottom,height,segments),material);m.position.set(...pos);m.castShadow=true;parent.add(m);return m;}
+ function box(parent,name,pos,size,material,opts={}){const mesh=new THREE.Mesh(new THREE.BoxGeometry(...size),material.clone());mesh.position.set(...pos);mesh.castShadow=true;mesh.receiveShadow=true;mesh.name=name;parent.add(mesh);return mesh;}
+ function cylinder(parent,pos,rTop,rBottom,height,material,segments=16){const m=new THREE.Mesh(new THREE.CylinderGeometry(rTop,rBottom,height,segments),material.clone());m.position.set(...pos);m.castShadow=true;parent.add(m);return m;}
  function addClickable(id,group){group.userData.equipmentId=id;clickable.push(group);root.add(group);}
  function buildFactory(){
   root=new THREE.Group();scene.add(root);
@@ -74,7 +74,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   // Storage rack
   const storage=new THREE.Group();storage.position.set(-5.9,0,3.6);
   for(let x of [-1.1,1.1])for(let z of [-.45,.45])box(storage,"rack post",[x,1.35,z],[.12,2.7,.12],materials.blue);
-  for(let y of [.55,1.4,2.25]){box(storage,"rack shelf",[0,y,0],[2.35,.12,1.1],materials.dark);for(let x of [-.68,0,.68]){const crate=box(storage,"stored bin",[x,y+.26,0],[.54,.42,.72],materials.orange);crate.material=materials.orange;}}
+  for(let y of [.55,1.4,2.25]){box(storage,"rack shelf",[0,y,0],[2.35,.12,1.1],materials.dark);for(let x of [-.68,0,.68]){const crate=box(storage,"stored bin",[x,y+.26,0],[.54,.42,.72],materials.orange);}}
   addClickable("storage",storage);
   // Control panel
   const control=new THREE.Group();control.position.set(5.7,0,3.6);
@@ -131,3 +131,4 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  document.getElementById("rotateToggle").addEventListener("click",e=>{autoRotate=!autoRotate;e.currentTarget.textContent=autoRotate?"자동 회전 끄기":"자동 회전 켜기";e.currentTarget.setAttribute("aria-pressed",String(autoRotate));});
  select("robot");
 })();
+}).catch(error=>{const loading=document.getElementById("loading");if(loading){loading.textContent="3D 모델을 불러오지 못했습니다. 네트워크 연결 또는 WebGL 지원을 확인하십시오.";loading.style.pointerEvents="auto";}console.error(error);});
