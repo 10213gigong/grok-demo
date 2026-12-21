@@ -264,5 +264,7 @@
   }
 
   initializeCursor();
-  initializeCat();
+  const pageName = (window.location.pathname.split("/").pop() || "concept-a.html").toLowerCase();
+  const quietPages = new Set(["privacy.html", "terms.html", "legal.html"]);
+  if (!quietPages.has(pageName)) initializeCat();
 })();
