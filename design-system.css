@@ -116,3 +116,36 @@ footer a:hover{color:#c7c1ff}
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* Accessibility and small-screen usability improvements */
+#nx-skip-link{
+  position:fixed;top:10px;left:10px;z-index:11000;
+  padding:12px 16px;border-radius:10px;
+  background:#191b35;color:#fff;font-weight:700;
+  text-decoration:none;transform:translateY(-160%);
+  box-shadow:0 6px 24px rgba(0,0,0,.2);
+}
+#nx-skip-link:focus{transform:translateY(0);outline:3px solid #a9a2ff;outline-offset:3px}
+:where(button,a,input,select,textarea,[role="button"]):focus-visible{
+  outline:3px solid rgba(101,88,232,.62);outline-offset:3px;
+}
+input,select,textarea{max-width:100%}
+p,li{overflow-wrap:anywhere}
+@media(max-width:640px){
+  html,body{max-width:100%;overflow-x:clip}
+  .nav .links{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+  .nav .links a{min-height:40px;display:inline-flex;align-items:center;scroll-snap-align:start}
+  .nav>.pill{min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+  table{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}
+  th,td{padding:10px 12px}
+  input,select,textarea{font-size:16px!important}
+  button,.button,.btn{min-height:44px}
+  .section{scroll-margin-top:116px}
+  .wrap{overflow-wrap:anywhere}
+  img,video,iframe{max-width:100%}
+}
+@media(hover:none){
+  .card:hover,.service-card:hover,.case-card:hover,.feature-card:hover,.metric-card:hover,.executive-card:hover,
+  .pill:hover{transform:none}
+}
