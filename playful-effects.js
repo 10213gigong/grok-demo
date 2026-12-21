@@ -79,7 +79,7 @@
     const glyph = animalGlyphs[species];
     cat.innerHTML =
       '<div id="nx-cat-bubble" role="status">꾹 누른 뒤 끌어 올려 보세요.</div>' +
-      '<div id="nx-cat-character" aria-hidden="true">' + (glyph ? '<div class="nx-pet-glyph" style="font-size:78px;line-height:1;filter:drop-shadow(0 7px 5px #24213f22)">' + glyph + '</div>' : '<svg viewBox="0 0 112 112' role="img" aria-label="회색 고양이">' +
+      '<div id="nx-cat-character" aria-hidden="true">' + (glyph ? '<div class="nx-pet-glyph" style="font-size:78px;line-height:1;filter:drop-shadow(0 7px 5px #24213f22)">' + glyph + '</div>' : '<svg viewBox="0 0 112 112" role="img" aria-label="회색 고양이">' +
       '<defs><linearGradient id="nx-fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2d9d1"/><stop offset=".55" stop-color="#b9aea6"/><stop offset="1" stop-color="#918780"/></linearGradient><linearGradient id="nx-face" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f1e9e0"/><stop offset="1" stop-color="#c9beb5"/></linearGradient><linearGradient id="nx-belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ee"/><stop offset="1" stop-color="#e8dcd0"/></linearGradient><filter id="nx-soft"><feGaussianBlur stdDeviation="1.8"/></filter></defs>' +
       '<ellipse class="cat-shadow" cx="56" cy="101" rx="28" ry="5" fill="#24213f" opacity=".16" filter="url(#nx-soft)"/>' +
       '<path class="cat-tail" d="M34 78C17 84 11 72 16 61C20 52 31 53 31 61C31 66 25 68 23 63" fill="none" stroke="#9c9189" stroke-width="10" stroke-linecap="round"/>' +
