@@ -25,6 +25,35 @@ footer{padding:26px 5vw;color:#85899a;font-size:11px;border-top:1px solid var(--
 #nx-context button{display:block;width:100%;text-align:left;background:white;border:0;padding:10px;border-radius:6px;font-size:12px;cursor:pointer}#nx-context button:hover{background:var(--lav)}
 @media(max-width:760px){.nav{flex-wrap:wrap;gap:10px}.links{order:3;width:100%;overflow:auto;white-space:nowrap}.grid{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.org-branches{grid-template-columns:1fr 1fr}.resources{grid-template-columns:1fr}.panel{padding:17px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Consulting-firm organization chart */
+.org-chart{display:grid;gap:0;margin:22px 0 8px}
+.org-leadership{max-width:850px;width:100%;margin:0 auto}
+.org-level-label{font-size:10px;font-weight:900;letter-spacing:.14em;color:#6558e8;text-align:center;margin:0 0 12px}
+.org-leaders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.org-leader{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 14px;background:linear-gradient(145deg,#24234c,#35336b);border:1px solid #514d91;border-radius:14px;color:#fff;min-height:132px;justify-content:center}
+.org-leader .org-role{font-size:10px;letter-spacing:.12em;color:#c9c5ff;font-weight:850;margin-bottom:8px}
+.org-leader strong{font-size:20px;letter-spacing:-.04em}
+.org-leader small{font-size:11px;line-height:1.6;color:#dedcff;margin-top:8px}
+.org-stem{height:28px;width:1px;background:#c8c4e7;margin:0 auto;position:relative}
+.org-stem:after{content:"";position:absolute;bottom:0;left:0;width:min(850px,80vw);height:1px;background:#c8c4e7;transform:translateX(-50%)}
+.org-groups{display:grid;gap:15px}
+.org-group{border:1px solid #e7e6f0;border-radius:15px;background:#fff;padding:18px}
+.org-group>header{margin-bottom:13px}
+.org-group>header>span{font-size:9px;font-weight:900;letter-spacing:.13em;color:#6558e8}
+.org-group>header h3{font-size:18px;margin:5px 0 4px;color:#20213c}
+.org-group>header p{font-size:11px;line-height:1.65;color:#74798d;margin:0}
+.org-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.org-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.org-unit{border:1px solid #e9e8f2;border-radius:11px;padding:14px;background:#fbfbff;min-width:0}
+.org-unit>span{display:block;font-size:9px;letter-spacing:.08em;color:#7771b5;font-weight:850;margin-bottom:8px;overflow-wrap:anywhere}
+.org-unit h4{font-size:13px;margin:0 0 7px;color:#262744}
+.org-unit p{font-size:11px;line-height:1.7;color:#6c7287;margin:0}
+.org-footnote{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:15px 17px;background:#f2f1ff;border:1px solid #e1defe;border-radius:11px;margin-top:14px;font-size:11px;line-height:1.75;color:#575b75}
+.org-footnote strong{color:#5145d5}
+@media(max-width:850px){.org-units{grid-template-columns:repeat(2,minmax(0,1fr))}.org-leaders{gap:8px}.org-leader{padding:15px 9px}.org-leader strong{font-size:17px}}
+@media(max-width:560px){.org-leaders{grid-template-columns:1fr}.org-leader{min-height:0;padding:13px}.org-leader small{margin-top:5px}.org-stem{height:20px}.org-units,.org-two{grid-template-columns:1fr}.org-group{padding:15px}.org-footnote{grid-template-columns:1fr;gap:5px}}
+
 </style></head><body>
 <nav class="nav"><a class="logo" href="concept-a.html">nexora<span>.</span></a><div class="links"><a href="concept-a.html">홈</a><a href="services.html">서비스</a><a href="cases.html">사례</a><a href="about.html">회사 소개</a><a href="innovation-hub.html">Nexora Lab</a><a href="contact.html">문의</a></div><a class="pill" href="contact.html">프로젝트 문의</a></nav>
 <main class="wrap">
@@ -35,7 +64,48 @@ footer{padding:26px 5vw;color:#85899a;font-size:11px;border-top:1px solid var(--
 <section class="panel active" id="panel-timeline"><h2>프로젝트 타임라인</h2><p class="lead">프로젝트 진행 단계를 시간순으로 확인합니다. 일정과 설명은 필요에 따라 수정할 수 있습니다.</p><div class="timeline" id="timeline-items">
 <div class="milestone"><b>01 · 진단</b><strong>현황 파악</strong><p>업무 자료와 현장 의견을 수집합니다.</p></div><div class="milestone"><b>02 · 분석</b><strong>원인 분석</strong><p>문제의 영향과 우선순위를 정리합니다.</p></div><div class="milestone"><b>03 · 설계</b><strong>개선안 수립</strong><p>실행 과제와 담당 체계를 설계합니다.</p></div><div class="milestone"><b>04 · 적용</b><strong>시범 운영</strong><p>작은 범위에서 개선안을 검증합니다.</p></div><div class="milestone"><b>05 · 점검</b><strong>성과 확인</strong><p>지표를 비교하고 후속 과제를 정합니다.</p></div></div><div class="controls"><input id="milestone-title" maxlength="60" placeholder="새 단계 이름"><input id="milestone-detail" maxlength="140" placeholder="단계 설명"><button class="btn" id="add-milestone">단계 추가</button></div></section>
 <section class="panel" id="panel-industry"><h2>산업 분석 대시보드</h2><p class="lead">예시 데이터로 산업별 운영 지표를 비교합니다. 실제 기업 통계나 실시간 시장 데이터가 아닙니다.</p><div class="metrics"><div class="metric"><small>제조 공정 가동률 · 예시</small><strong>86.4%</strong></div><div class="metric"><small>납기 준수율 · 예시</small><strong>93.1%</strong></div><div class="metric"><small>품질 합격률 · 예시</small><strong>97.8%</strong></div><div class="metric"><small>에너지 원단위 · 지수</small><strong>102</strong></div></div><div class="bars"><div class="barrow"><span>제조</span><div class="bar"><i style="width:86%"></i></div><b>86</b></div><div class="barrow"><span>물류</span><div class="bar"><i style="width:73%"></i></div><b>73</b></div><div class="barrow"><span>에너지</span><div class="bar"><i style="width:68%"></i></div><b>68</b></div><div class="barrow"><span>서비스</span><div class="bar"><i style="width:91%"></i></div><b>91</b></div></div><p class="notice">표시 수치는 화면 구성 확인을 위한 임의 예시입니다. 산업 통계나 Nexora의 실제 고객 성과로 인용하지 마십시오.</p></section>
-<section class="panel" id="panel-org"><h2>조직도 및 인물 소개</h2><p class="lead">조직별 담당 분야를 확인할 수 있습니다. 현재 표시는 홈페이지 설정에 따른 소개용 조직 구조입니다.</p><div class="org"><div class="org-node"><strong>CEO · 김건우</strong><small>최고경영자</small></div><div class="org-node"><strong>대표이사 · 소나기</strong><small>경영 운영</small></div><div class="org-branches"><div class="org-node"><strong>CCO · 손가람</strong><small>전략 및 고객 과제</small></div><div class="org-node"><strong>전략 컨설팅</strong><small>시장·사업 전략</small></div><div class="org-node"><strong>운영 혁신</strong><small>공정·품질·공급망</small></div><div class="org-node"><strong>데이터·디지털</strong><small>분석·자동화·전환</small></div></div></div><p class="notice">조직과 직책은 사이트에 설정된 소개 정보이며, 실제 법인 등기나 공식 임원 현황을 의미하지 않습니다.</p></section>
+<section class="panel" id="panel-org">
+<h2>조직도 및 전문 조직</h2>
+<p class="lead">Nexora의 조직은 고객 문제를 해결하는 컨설팅 본부, 프로젝트 수행을 뒷받침하는 전문 지원 조직, 회사 운영을 담당하는 경영 지원 조직으로 구성합니다. 경영진 아래에 전문 분야별 조직을 두는 컨설팅 기업형 구조입니다.</p>
+<div class="org-chart">
+  <div class="org-leadership">
+    <div class="org-level-label">EXECUTIVE LEADERSHIP · 경영진</div>
+    <div class="org-leaders">
+      <article class="org-leader"><span class="org-role">CEO</span><strong>김건우</strong><small>기업 방향·중장기 전략·경영 의사결정</small></article>
+      <article class="org-leader"><span class="org-role">대표이사</span><strong>소나기</strong><small>사업 운영·조직 실행·경영 관리</small></article>
+      <article class="org-leader"><span class="org-role">CCO</span><strong>손가람</strong><small>사업개발·고객 전략·파트너십</small></article>
+    </div>
+  </div>
+  <div class="org-stem" aria-hidden="true"></div>
+  <div class="org-groups">
+    <section class="org-group org-client">
+      <header><span>01 · CLIENT DELIVERY</span><h3>컨설팅 본부</h3><p>고객사의 경영 과제를 진단하고 개선안을 설계·실행하는 핵심 조직</p></header>
+      <div class="org-units">
+        <article class="org-unit"><span>STRATEGY</span><h4>전략·경영 컨설팅</h4><p>사업 포트폴리오, 성장 전략, 시장·경쟁 분석, 경영 성과 개선</p></article>
+        <article class="org-unit"><span>OPERATIONS</span><h4>제조·운영 혁신</h4><p>생산성, 공정·품질, 설비 효율, 구매·공급망 및 현장 개선</p></article>
+        <article class="org-unit"><span>DATA & TECHNOLOGY</span><h4>디지털·데이터·AI</h4><p>데이터 분석, AI 적용, 업무 자동화, IT·디지털 전환 전략</p></article>
+        <article class="org-unit"><span>PEOPLE & CHANGE</span><h4>조직·변화관리</h4><p>조직 설계, 역할·책임 정립, 인재 역량, 변화관리·정착 지원</p></article>
+      </div>
+    </section>
+    <section class="org-group org-delivery">
+      <header><span>02 · PROJECT EXCELLENCE</span><h3>프로젝트 전문 지원</h3><p>컨설팅 품질과 분석 역량을 관리해 프로젝트의 일관성을 확보하는 조직</p></header>
+      <div class="org-units org-two">
+        <article class="org-unit"><span>PMO & QUALITY</span><h4>프로젝트 관리·품질</h4><p>일정·원가·성과 관리, 산출물 검토, 리스크·이슈 관리, 프로젝트 표준 운영</p></article>
+        <article class="org-unit"><span>RESEARCH & KNOWLEDGE</span><h4>산업 리서치·지식관리</h4><p>산업·시장 조사, 벤치마킹, 데이터·사례 축적, 방법론과 지식 자산 관리</p></article>
+      </div>
+    </section>
+    <section class="org-group org-corporate">
+      <header><span>03 · CORPORATE FUNCTIONS</span><h3>경영·사업 지원</h3><p>고객 발굴부터 인력·재무·보안까지 회사의 지속적인 운영을 담당하는 조직</p></header>
+      <div class="org-units org-two">
+        <article class="org-unit"><span>BUSINESS DEVELOPMENT</span><h4>사업개발·마케팅</h4><p>신규 고객 발굴, 제안·입찰, 브랜드·콘텐츠, 고객 관계 및 파트너 관리</p></article>
+        <article class="org-unit"><span>CORPORATE SERVICES</span><h4>경영지원·관리</h4><p>재무·회계, 인사·채용, 총무, 계약·법무, 정보보안 및 내부 IT 관리</p></article>
+      </div>
+    </section>
+  </div>
+  <div class="org-footnote"><strong>조직 운영 원칙</strong><span>프로젝트별로 전략·운영·디지털 등 여러 전문 조직이 함께 참여하는 매트릭스 방식으로 운영합니다. PMO는 프로젝트 진행과 품질을 관리하고, 각 컨설팅 본부는 전문 지식과 실행 인력을 제공합니다.</span></div>
+</div>
+<p class="notice">경영진의 이름과 직책은 기존 홈페이지 설정을 유지했습니다. 부서 구성은 공개된 주요 컨설팅사의 전문 분야와 지원 기능을 참고해 Nexora의 사업 영역에 맞게 설계한 조직 모델이며, 실제 임직원 명단이나 법인 등기상의 직위·조직을 의미하지 않습니다.</p>
+</section>
 <section class="panel" id="panel-library"><h2>자료실</h2><p class="lead">산업별 체크리스트와 실무 참고 자료를 분류해 제공합니다. 아래 자료는 새 창 대신 브라우저에서 내용을 확인하는 요약형 자료입니다.</p><div class="controls"><input id="resource-filter" placeholder="자료 제목 검색"><select id="resource-category"><option value="all">전체 분야</option><option>제조</option><option>데이터</option><option>전략</option><option>디지털</option></select></div><div class="resources" id="resource-list">
 <div class="resource" data-category="제조"><div><strong>제조 현장 진단 체크리스트</strong><small>제조 · 공정 흐름, 병목, 품질, 설비 점검 항목</small></div><button data-resource="제조 현장 진단 체크리스트">요약 보기</button></div>
 <div class="resource" data-category="데이터"><div><strong>KPI 정의 및 데이터 품질 가이드</strong><small>데이터 · 지표 산정 기준과 데이터 검증 항목</small></div><button data-resource="KPI 정의 및 데이터 품질 가이드">요약 보기</button></div>
