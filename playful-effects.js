@@ -1,11 +1,23 @@
 (() => {
   if (window.__nexoraPlayfulLoaded) return;
   window.__nexoraPlayfulLoaded = true;
-
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const style = document.createElement("style");
   style.id = "nexora-playful-effects";
-  style.textContent = "@media (hover:hover) and (pointer:fine){body,a,button{cursor:none!important}input,textarea,select,[contenteditable=\"true\"]{cursor:auto!important}#nx-cursor{position:fixed;left:0;top:0;width:32px;height:32px;border:1px solid rgba(101,88,232,.72);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(151,139,255,.25) 48%,rgba(101,88,232,.1));box-shadow:0 0 16px rgba(101,88,232,.18);pointer-events:none;z-index:10060;transform:translate3d(-100px,-100px,0) translate(-50%,-50%);will-change:transform;transition:width .12s,height .12s,border-radius .12s,background .12s}#nx-cursor:after{content:\"\";position:absolute;width:5px;height:5px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#6558e8}#nx-cursor.is-hover{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,rgba(130,117,255,.25),rgba(75,214,194,.2))}#nx-cursor.is-down{width:23px;height:23px}}#nx-dog-wrap{position:fixed;left:50vw;top:70vh;width:100px;height:84px;z-index:10055;pointer-events:none;transform:translate(-50%,-50%);transition-property:left,top;transition-timing-function:cubic-bezier(.35,.05,.25,1);will-change:left,top}#nx-dog-character{position:absolute;inset:0;display:grid;place-items:center;filter:drop-shadow(0 5px 5px rgba(25,27,53,.13));transform-origin:center;transition:transform .45s ease}#nx-dog-character svg{width:100px;height:78px;overflow:visible;animation:nx-dog-bob var(--bob,1s) ease-in-out infinite alternate}#nx-dog-button{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;pointer-events:auto;cursor:pointer}#nx-dog-bubble{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);min-width:150px;max-width:220px;padding:10px 13px;border-radius:13px 13px 13px 3px;background:#fff;border:1px solid #e7e4ff;box-shadow:0 8px 28px rgba(30,28,70,.13);font:700 11px/1.55 Inter,Pretendard,\"Noto Sans KR\",sans-serif;color:#34334f;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s;pointer-events:none}#nx-dog-wrap.talking #nx-dog-bubble{opacity:1;visibility:visible;transform:translateX(-50%) translateY(-5px)}#nx-dog-hide{position:absolute;right:-1px;top:-2px;width:19px;height:19px;border:0;border-radius:50%;background:#282747;color:#fff;font-size:12px;line-height:19px;padding:0;cursor:pointer;pointer-events:auto}@keyframes nx-dog-bob{from{translate:0 0}to{translate:0 -3px}}@media(max-width:700px){#nx-dog-wrap{width:82px;height:70px}#nx-dog-character svg{width:82px;height:66px}#nx-dog-bubble{min-width:130px}}@media(prefers-reduced-motion:reduce){#nx-dog-wrap{transition:none!important}#nx-dog-character svg{animation:none!important}#nx-cursor{display:none!important}body,a,button{cursor:auto!important}}";
+  style.textContent = [
+    '@media (hover:hover) and (pointer:fine){body,a,button{cursor:none!important}input,textarea,select,[contenteditable="true"]{cursor:auto!important}#nx-cursor{position:fixed;left:0;top:0;width:32px;height:32px;border:1px solid rgba(101,88,232,.72);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(151,139,255,.25) 48%,rgba(101,88,232,.1));box-shadow:0 0 16px rgba(101,88,232,.18);pointer-events:none;z-index:10060;transform:translate3d(-100px,-100px,0) translate(-50%,-50%);will-change:transform;transition:width .12s,height .12s,border-radius .12s,background .12s}#nx-cursor:after{content:"";position:absolute;width:5px;height:5px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#6558e8}#nx-cursor.is-hover{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,rgba(130,117,255,.25),rgba(75,214,194,.2))}#nx-cursor.is-down{width:23px;height:23px}}',
+    '#nx-cat-wrap{position:fixed;left:76vw;top:78vh;width:104px;height:104px;z-index:10055;pointer-events:none;transform:translate(-50%,-50%);will-change:left,top;user-select:none;-webkit-user-select:none}',
+    '#nx-cat-character{position:absolute;inset:0;display:grid;place-items:center;filter:drop-shadow(0 7px 6px rgba(25,27,53,.16));transform-origin:50% 78%;transition:transform .2s ease}',
+    '#nx-cat-character svg{width:104px;height:104px;overflow:visible}',
+    '#nx-cat-button{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;pointer-events:auto;cursor:grab!important;touch-action:none;user-select:none;-webkit-user-select:none}',
+    '#nx-cat-wrap.is-dragging{z-index:10070}#nx-cat-wrap.is-dragging #nx-cat-button{cursor:grabbing!important}#nx-cat-wrap.is-dragging #nx-cat-character{transform:translateY(-13px) rotate(-8deg) scale(1.08);filter:drop-shadow(0 17px 10px rgba(25,27,53,.22))}#nx-cat-wrap.is-dragging #nx-cat-character svg{animation:none}',
+    '#nx-cat-character .cat-tail{transform-origin:28px 70px;animation:nx-cat-tail 2.2s ease-in-out infinite}#nx-cat-character .cat-body{transform-origin:55px 69px;animation:nx-cat-breathe 2.8s ease-in-out infinite}#nx-cat-character .cat-blink{transform-origin:center;animation:nx-cat-blink 4.8s infinite}',
+    '#nx-cat-bubble{position:absolute;left:50%;bottom:94px;transform:translateX(-50%);min-width:148px;max-width:220px;padding:10px 13px;border-radius:13px 13px 13px 3px;background:#fff;border:1px solid #e7e4ff;box-shadow:0 8px 28px rgba(30,28,70,.13);font:700 11px/1.55 Inter,Pretendard,"Noto Sans KR",sans-serif;color:#34334f;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s;pointer-events:none;text-align:center}#nx-cat-wrap.talking #nx-cat-bubble{opacity:1;visibility:visible;transform:translateX(-50%) translateY(-5px)}',
+    '#nx-cat-hide{position:absolute;right:0;top:0;width:20px;height:20px;border:0;border-radius:50%;background:#282747;color:#fff;font-size:12px;line-height:20px;padding:0;cursor:pointer!important;pointer-events:auto}',
+    '@keyframes nx-cat-tail{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(13deg)}}@keyframes nx-cat-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8px)}}@keyframes nx-cat-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}',
+    '@media(max-width:700px){#nx-cat-wrap{width:82px;height:82px}#nx-cat-character svg{width:82px;height:82px}#nx-cat-bubble{min-width:130px}}',
+    '@media(prefers-reduced-motion:reduce){#nx-cat-wrap,#nx-cat-character,#nx-cat-character svg{transition:none!important;animation:none!important}#nx-cat-character .cat-tail,#nx-cat-character .cat-body,#nx-cat-character .cat-blink{animation:none!important}#nx-cursor{display:none!important}body,a,button{cursor:auto!important}}'
+  ].join("");
   document.head.appendChild(style);
 
   function initializeCursor() {
@@ -13,143 +25,132 @@
     cursor.id = "nx-cursor";
     cursor.setAttribute("aria-hidden", "true");
     document.body.appendChild(cursor);
-
-    const supportsCustomCursor = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
-    if (!supportsCustomCursor || prefersReducedMotion) return;
-
+    if (!window.matchMedia("(hover:hover) and (pointer:fine)").matches || reducedMotion) return;
     document.addEventListener("pointermove", event => {
-      cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+      cursor.style.transform = "translate3d(" + event.clientX + "px," + event.clientY + "px,0) translate(-50%,-50%)";
       cursor.style.opacity = "1";
-    }, { passive: true });
-
+    }, { passive:true });
     document.addEventListener("pointerover", event => {
-      cursor.classList.toggle("is-hover", Boolean(event.target.closest("a, button, [role=button]")));
-    }, { passive: true });
-
-    document.addEventListener("pointerdown", () => cursor.classList.add("is-down"), { passive: true });
-    document.addEventListener("pointerup", () => cursor.classList.remove("is-down"), { passive: true });
+      cursor.classList.toggle("is-hover", Boolean(event.target.closest("a,button,[role=button]")));
+    }, { passive:true });
+    document.addEventListener("pointerdown", () => cursor.classList.add("is-down"), { passive:true });
+    document.addEventListener("pointerup", () => cursor.classList.remove("is-down"), { passive:true });
     document.addEventListener("pointerleave", () => { cursor.style.opacity = "0"; });
   }
 
-  function initializeMascot() {
-    const mascot = document.createElement("div");
-    mascot.id = "nx-dog-wrap";
-    mascot.innerHTML = '<div id="nx-dog-bubble" role="status">안녕하세요! 웹 구경 중이신가요?</div><div id="nx-dog-character" aria-hidden="true"></div><button id="nx-dog-button" type="button" aria-label="캐릭터에게 말을 걸기"></button><button id="nx-dog-hide" type="button" aria-label="캐릭터 숨기기" title="캐릭터 숨기기">×</button>';
-    document.body.appendChild(mascot);
+  function initializeCat() {
+    const cat = document.createElement("div");
+    cat.id = "nx-cat-wrap";
+    cat.innerHTML = '<div id="nx-cat-bubble" role="status">잡았다냥! 원하는 곳으로 옮겨 주세요.</div>' +
+      '<div id="nx-cat-character" aria-hidden="true">' +
+      '<svg viewBox="0 0 110 110"><ellipse cx="55" cy="99" rx="28" ry="5" fill="#202044" opacity=".13"/>' +
+      '<path class="cat-tail" d="M29 76C10 79 8 62 17 52C22 46 31 49 28 57C26 62 21 62 20 58" fill="none" stroke="#8b817d" stroke-width="10" stroke-linecap="round"/>' +
+      '<g class="cat-body"><path d="M31 73C25 59 29 49 37 44C48 37 68 38 78 48C85 56 84 72 78 86L70 94H39L31 84Z" fill="#b8b0aa" stroke="#77716e" stroke-width="2"/>' +
+      '<path d="M40 75C45 67 65 67 72 76L73 94H39Z" fill="#eee6dc"/>' +
+      '<path d="M29 35L27 9Q28 5 33 10L48 24Q55 22 62 24L78 10Q83 7 84 13L81 39" fill="#b8b0aa" stroke="#77716e" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<path d="M34 29L33 16L45 27Z" fill="#d99a9c"/><path d="M75 28L80 16L80 32Z" fill="#d99a9c"/>' +
+      '<path d="M30 48C32 33 43 27 56 27C70 27 81 36 82 49C83 64 72 73 56 73C40 73 28 63 30 48Z" fill="#d1c9c1" stroke="#77716e" stroke-width="2"/>' +
+      '<path d="M33 43Q43 35 49 39M64 39Q73 35 80 44" fill="none" stroke="#8b817d" stroke-width="3" stroke-linecap="round"/>' +
+      '<g class="cat-blink"><ellipse cx="44" cy="49" rx="3.4" ry="4.5" fill="#292637"/><ellipse cx="68" cy="49" rx="3.4" ry="4.5" fill="#292637"/><circle cx="45" cy="47.5" r="1" fill="#fff"/><circle cx="69" cy="47.5" r="1" fill="#fff"/></g>' +
+      '<path d="M52 57Q56 53 60 57Q58 62 56 62Q53 61 52 57Z" fill="#bd777d"/><path d="M56 62Q52 67 48 64M56 62Q60 67 64 64" fill="none" stroke="#62575a" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<path d="M42 58L24 55M42 62L24 64M70 58L88 55M70 62L88 64" fill="none" stroke="#8a817d" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<path d="M39 87Q34 92 39 96H49Q52 91 47 87M64 87Q59 92 64 96H75Q78 91 72 87" fill="#eee6dc" stroke="#77716e" stroke-width="1.5"/>' +
+      '<path d="M49 93L53 93M69 93L73 93" stroke="#b9aeb0" stroke-width="1.5" stroke-linecap="round"/></g>' +
+      '<path d="M32 72Q55 80 80 72" fill="none" stroke="#6558e8" stroke-width="5" stroke-linecap="round"/><path d="M53 76L56 82L60 76" fill="#f2c96b" stroke="#d5a94e" stroke-width="1"/></svg></div>' +
+      '<button id="nx-cat-button" type="button" aria-label="고양이를 잡아 끌어 이동하기" title="클릭한 채 끌어 이동하세요"></button>' +
+      '<button id="nx-cat-hide" type="button" aria-label="고양이 숨기기" title="고양이 숨기기">×</button>';
+    document.body.appendChild(cat);
 
-    const bubble = mascot.querySelector("#nx-dog-bubble");
-    const talkButton = mascot.querySelector("#nx-dog-button");
-    const hideButton = mascot.querySelector("#nx-dog-hide");
-    const character = mascot.querySelector("#nx-dog-character");
-    const messages = [
-      "오늘도 웹 탐험 중입니다. 멍!",
-      "마우스가 참 바쁘시네요.",
-      "Nexora 구경은 재미있으신가요?",
-      "클릭해 주셔서 감사합니다.",
-      "저는 여기서 산책하고 있을게요.",
-      "새로운 기능을 계속 찾아볼까요?"
-    ];
+    const button = cat.querySelector("#nx-cat-button");
+    const hide = cat.querySelector("#nx-cat-hide");
+    const bubble = cat.querySelector("#nx-cat-bubble");
+    const messages = ["잡았다냥! 원하는 곳으로 옮겨 주세요.","여기가 마음에 든다냥.","웹사이트 구경 중이다냥.","잠깐 쉬었다 갈게요.","마우스로 잡아서 움직여 보세요."];
+    let x = Math.min(window.innerWidth - 65, Math.max(65, window.innerWidth * .76));
+    let y = Math.min(window.innerHeight - 65, Math.max(65, window.innerHeight * .78));
+    let dragging = false;
+    let moved = false;
+    let pointerId = null;
+    let offsetX = 0;
+    let offsetY = 0;
+    let roamTimer = null;
+    let messageTimer = null;
 
-    const characters=[
-'<svg viewBox="0 0 110 82"><ellipse cx="55" cy="74" rx="31" ry="4" fill="#202044" opacity=".1"/><path d="M25 39Q9 22 20 13Q39 8 43 37M67 36Q78 8 96 18Q103 35 83 45" fill="#a96d46" stroke="#805235" stroke-width="2"/><path d="M27 40Q33 25 57 28Q82 28 86 47L80 66Q55 73 32 64Z" fill="#f4dfbd" stroke="#bd9d76" stroke-width="2"/><path d="M34 42Q44 30 61 34Q75 38 75 55Q60 68 43 60Q32 55 34 42Z" fill="#fff0d8"/><ellipse cx="47" cy="42" rx="3" ry="4" fill="#28233a"/><ellipse cx="69" cy="42" rx="3" ry="4" fill="#28233a"/><ellipse cx="58" cy="53" rx="5" ry="3.5" fill="#34253a"/><path d="M55 58Q59 62 63 58M35 63L32 74M49 65L48 74M72 64L75 74M82 59L87 70" stroke="#bd9d76" stroke-width="5" stroke-linecap="round"/><path d="M32 48Q55 58 81 48" fill="none" stroke="#7566e8" stroke-width="5"/><circle cx="58" cy="55" r="4" fill="#f5c96b"/></svg>',
-'<svg viewBox="0 0 110 82"><ellipse cx="55" cy="74" rx="30" ry="4" fill="#202044" opacity=".1"/><path d="M31 34L27 7Q44 9 49 31L64 31Q70 8 87 7L82 39" fill="#d58b63" stroke="#9b6045" stroke-width="2"/><path d="M27 42Q31 26 56 27Q81 27 85 44L80 66Q57 73 32 64Z" fill="#e9a977" stroke="#ad704d" stroke-width="2"/><path d="M40 45Q55 34 72 46L68 62Q55 68 42 61Z" fill="#fff0df"/><circle cx="46" cy="42" r="3" fill="#28233a"/><circle cx="69" cy="42" r="3" fill="#28233a"/><ellipse cx="57" cy="53" rx="5" ry="3.5" fill="#3b2930"/><path d="M55 57Q58 61 62 57M34 62L31 74M49 65L48 74M72 65L75 74M81 59L86 71" stroke="#ad704d" stroke-width="5" stroke-linecap="round"/><path d="M31 48Q56 56 82 48" stroke="#6558e8" stroke-width="4" fill="none"/></svg>',
-'<svg viewBox="0 0 110 82"><ellipse cx="55" cy="74" rx="31" ry="4" fill="#202044" opacity=".1"/><path d="M27 39Q8 20 19 15Q35 10 42 37M68 36Q82 10 95 19Q102 34 83 45" fill="#4b3b35" stroke="#302a2b" stroke-width="2"/><path d="M27 42Q33 25 56 28Q81 29 85 47L80 66Q56 72 32 64Z" fill="#5d4b43" stroke="#3f3532" stroke-width="2"/><path d="M37 43Q55 34 74 45L70 62Q55 68 40 61Z" fill="#d8c3a5"/><circle cx="46" cy="42" r="3" fill="#fff"/><circle cx="69" cy="42" r="3" fill="#fff"/><circle cx="46" cy="42" r="1.8" fill="#28233a"/><circle cx="69" cy="42" r="1.8" fill="#28233a"/><ellipse cx="57" cy="53" rx="5" ry="3.5" fill="#211e25"/><path d="M55 57Q58 61 62 57M34 62L31 74M49 65L48 74M72 65L75 74M81 59L86 71" stroke="#3f3532" stroke-width="5" stroke-linecap="round"/><path d="M32 48Q56 57 82 48" stroke="#f0c56c" stroke-width="4" fill="none"/></svg>',
-'<svg viewBox="0 0 110 82"><ellipse cx="55" cy="74" rx="31" ry="4" fill="#202044" opacity=".1"/><path d="M29 39Q17 9 36 8Q48 8 49 32M66 32Q68 7 85 10Q100 17 82 43" fill="#f0a86f" stroke="#a96842" stroke-width="2"/><path d="M27 43Q31 26 56 28Q81 29 85 47L79 66Q55 72 32 64Z" fill="#f6bd84" stroke="#b8794f" stroke-width="2"/><path d="M39 43Q55 34 73 45L70 62Q55 68 40 61Z" fill="#fff2dd"/><circle cx="46" cy="42" r="3" fill="#28233a"/><circle cx="69" cy="42" r="3" fill="#28233a"/><path d="M52 53Q57 48 62 53Q60 59 57 59Q53 58 52 53" fill="#4a3035"/><path d="M55 59Q58 62 62 59M34 62L31 74M49 65L48 74M72 65L75 74M81 59L86 71" stroke="#b8794f" stroke-width="5" stroke-linecap="round"/><path d="M31 48Q56 57 82 48" stroke="#6558e8" stroke-width="4" fill="none"/></svg>',
-'<svg viewBox="0 0 110 82"><ellipse cx="55" cy="74" rx="30" ry="4" fill="#202044" opacity=".1"/><path d="M29 39L25 10Q43 15 49 34L65 34Q73 14 89 10L82 41" fill="#b7a4dc" stroke="#786a9e" stroke-width="2"/><path d="M27 43Q31 27 56 28Q81 28 85 46L80 66Q56 72 32 64Z" fill="#d6c9ef" stroke="#9684bb" stroke-width="2"/><path d="M40 45Q56 35 72 46L69 62Q55 68 41 61Z" fill="#fff"/><circle cx="46" cy="42" r="3" fill="#28233a"/><circle cx="69" cy="42" r="3" fill="#28233a"/><ellipse cx="57" cy="53" rx="5" ry="3.5" fill="#6b547c"/><path d="M55 57Q58 61 62 57M34 62L31 74M49 65L48 74M72 65L75 74M81 59L86 71" stroke="#9684bb" stroke-width="5" stroke-linecap="round"/><path d="M31 48Q56 57 82 48" stroke="#d38db8" stroke-width="4" fill="none"/></svg>'
-];
-
-    const pickRandom = items => items[Math.floor(Math.random() * items.length)];
-    let movementTimer;
-    let messageTimer;
-    let pauseTimer;
-    let isPaused = false;
-    let lastX = window.innerWidth / 2;
-    let lastY = window.innerHeight * 0.7;
-
-    function chooseCharacter() {
-      character.innerHTML = pickRandom(characters);
-      character.style.setProperty("--bob", (0.7 + Math.random() * 0.9).toFixed(2) + "s");
+    function place(nextX, nextY) {
+      const half = cat.offsetWidth / 2;
+      x = Math.max(half, Math.min(window.innerWidth - half, nextX));
+      y = Math.max(half, Math.min(window.innerHeight - half, nextY));
+      cat.style.left = x + "px";
+      cat.style.top = y + "px";
     }
-
-    function moveCharacter() {
-      if (isPaused || prefersReducedMotion || !mascot.isConnected) return;
-
-      const horizontalPadding = Math.min(65, window.innerWidth * 0.12);
-      const verticalPadding = Math.min(75, window.innerHeight * 0.14);
-      const x = horizontalPadding + Math.random() * Math.max(1, window.innerWidth - horizontalPadding * 2);
-      const y = verticalPadding + Math.random() * Math.max(1, window.innerHeight - verticalPadding * 2);
-      const deltaX = x - lastX;
-      const deltaY = y - lastY;
-      const distance = Math.hypot(deltaX, deltaY);
-      const speed = 0.055 + Math.random() * 0.12;
-      const duration = Math.max(1800, Math.min(9500, distance / speed));
-      const tilt = Math.max(-5, Math.min(5, deltaY / Math.max(1, Math.abs(deltaX)) * 8));
-
-      mascot.style.transitionDuration = duration + "ms";
-      mascot.style.left = x + "px";
-      mascot.style.top = y + "px";
-      character.style.transform = "scaleX(" + (deltaX < 0 ? -1 : 1) + ") rotate(" + tilt.toFixed(1) + "deg)";
-      lastX = x;
-      lastY = y;
-      chooseCharacter();
-
-      clearTimeout(movementTimer);
-      movementTimer = window.setTimeout(() => {
-        if (!isPaused) {
-          pauseTimer = window.setTimeout(moveCharacter, 350 + Math.random() * 1500);
-        }
-      }, duration + 80);
-    }
-
-    function showMessage() {
-      bubble.textContent = pickRandom(messages);
-      mascot.classList.add("talking");
+    function say(message) {
+      bubble.textContent = message || messages[Math.floor(Math.random() * messages.length)];
+      cat.classList.add("talking");
       clearTimeout(messageTimer);
-      messageTimer = window.setTimeout(() => mascot.classList.remove("talking"), 3200);
+      messageTimer = window.setTimeout(() => cat.classList.remove("talking"), 2600);
+    }
+    function scheduleRoam(delay) {
+      clearTimeout(roamTimer);
+      if (reducedMotion || dragging || !cat.isConnected) return;
+      roamTimer = window.setTimeout(() => {
+        const bottom = Math.random() < .65;
+        const nextX = bottom ? 65 + Math.random() * Math.max(1, window.innerWidth - 130) : (Math.random() < .5 ? 65 : window.innerWidth - 65);
+        const nextY = bottom ? window.innerHeight - 65 - Math.random() * 30 : Math.max(90, Math.min(window.innerHeight - 90, y + (Math.random() - .5) * 130));
+        cat.style.transition = "left 2.8s cubic-bezier(.2,.7,.25,1),top 2.8s cubic-bezier(.2,.7,.25,1)";
+        place(nextX, nextY);
+        scheduleRoam(16000 + Math.random() * 12000);
+      }, delay);
     }
 
-    function hideMascot() {
-      clearTimeout(movementTimer);
+    button.addEventListener("pointerdown", event => {
+      if (event.button !== 0 && event.pointerType === "mouse") return;
+      dragging = true;
+      moved = false;
+      pointerId = event.pointerId;
+      offsetX = event.clientX - x;
+      offsetY = event.clientY - y;
+      clearTimeout(roamTimer);
+      cat.classList.add("is-dragging");
+      cat.style.transition = "none";
+      button.setPointerCapture(pointerId);
+      event.preventDefault();
+    });
+    button.addEventListener("pointermove", event => {
+      if (!dragging || event.pointerId !== pointerId) return;
+      const nextX = event.clientX - offsetX;
+      const nextY = event.clientY - offsetY;
+      if (Math.hypot(nextX - x, nextY - y) > 3) moved = true;
+      place(nextX, nextY);
+    });
+    function release(event) {
+      if (!dragging || (event && event.pointerId !== pointerId)) return;
+      dragging = false;
+      cat.classList.remove("is-dragging");
+      cat.style.transition = "left .18s ease-out,top .18s ease-out";
+      if (moved) say("좋은 자리다냥!");
+      pointerId = null;
+      scheduleRoam(18000 + Math.random() * 10000);
+    }
+    button.addEventListener("pointerup", release);
+    button.addEventListener("pointercancel", release);
+    button.addEventListener("click", event => {
+      if (moved) {
+        event.preventDefault();
+        event.stopPropagation();
+        moved = false;
+        return;
+      }
+      say();
+    });
+    hide.addEventListener("click", () => {
+      clearTimeout(roamTimer);
       clearTimeout(messageTimer);
-      clearTimeout(pauseTimer);
-      mascot.remove();
-    }
-
-    function keepInsideViewport() {
-      const x = Math.min(window.innerWidth - 45, Math.max(45, parseFloat(mascot.style.left) || lastX));
-      const y = Math.min(window.innerHeight - 45, Math.max(45, parseFloat(mascot.style.top) || lastY));
-      mascot.style.left = x + "px";
-      mascot.style.top = y + "px";
-      lastX = x;
-      lastY = y;
-    }
-
-    mascot.addEventListener("pointerenter", () => {
-      isPaused = true;
-      clearTimeout(movementTimer);
-      clearTimeout(pauseTimer);
+      cat.remove();
     });
-
-    mascot.addEventListener("pointerleave", () => {
-      isPaused = false;
-      pauseTimer = window.setTimeout(moveCharacter, 500 + Math.random() * 900);
-    });
-
-    mascot.style.left = (Math.random() * Math.max(1, window.innerWidth - 100) + 50) + "px";
-    mascot.style.top = (Math.random() * Math.max(1, window.innerHeight - 150) + 75) + "px";
-    lastX = parseFloat(mascot.style.left);
-    lastY = parseFloat(mascot.style.top);
-    chooseCharacter();
-
-    if (!prefersReducedMotion) {
-      pauseTimer = window.setTimeout(moveCharacter, 700 + Math.random() * 1200);
-    }
-
-    window.addEventListener("resize", keepInsideViewport);
-    talkButton.addEventListener("click", showMessage);
-    hideButton.addEventListener("click", hideMascot);
+    window.addEventListener("resize", () => place(x, y));
+    place(x, y);
+    scheduleRoam(12000 + Math.random() * 8000);
   }
 
   initializeCursor();
-  initializeMascot();
+  initializeCat();
 })();
