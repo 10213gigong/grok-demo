@@ -21,6 +21,7 @@
     ["오시는 길","location.html","주소 위치 교통 지도"],
     ["프로젝트 문의","contact.html","상담 연락 전화 이메일 문의"],
     ["경영 진단","diagnosis.html","진단 자가진단 경영 수준"],
+    ["업무 프로세스 설계","process-designer.html","프로세스 업무 흐름도 단계 설계 병목 분석"],
     ["ROI 계산기","roi.html","투자 수익 비용 절감 자동화 계산"],
     ["산업 지도","industry-map.html","산업 분야 지도"],
     ["추천 서비스","recommend.html","서비스 추천 맞춤 추천"],
