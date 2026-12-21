@@ -3,19 +3,19 @@
   window.__nexoraPlayfulLoaded = true;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
-  const defaultPetSettings = { enabled:true, roam:true, speed:"normal", size:"normal", bubble:true, species:"cat" };
+  const defaultPetSettings = { enabled:true, roam:true, speed:"normal", size:"normal", bubble:true, species:"cat", personality:"auto", frequency:"normal", name:"친구" };
   let petSettings = { ...defaultPetSettings };
   try {
     const saved = JSON.parse(localStorage.getItem("nexora-pet-settings") || "{}");
     petSettings = { ...defaultPetSettings, ...saved };
   } catch (_) {}
-  const petSpeed = ({slow:1.45,normal:1,fast:.72})[petSettings.speed] || 1;
 
   const style = document.createElement("style");
   style.id = "nexora-playful-effects";
   style.textContent = [
     '@media (hover:hover) and (pointer:fine){body,a,button{cursor:none!important}input,textarea,select,[contenteditable="true"]{cursor:auto!important}#nx-cursor{position:fixed;left:0;top:0;width:30px;height:30px;border:1px solid rgba(101,88,232,.7);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(151,139,255,.22) 50%,rgba(101,88,232,.08));box-shadow:0 0 15px rgba(101,88,232,.16);pointer-events:none;z-index:10060;transform:translate3d(-100px,-100px,0) translate(-50%,-50%);will-change:transform;transition:width .14s,height .14s,border-radius .14s,background .14s;opacity:0}#nx-cursor:after{content:"";position:absolute;width:5px;height:5px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#6558e8}#nx-cursor.is-hover{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,rgba(130,117,255,.24),rgba(75,214,194,.18))}#nx-cursor.is-down{width:22px;height:22px}}',
     '#nx-cat-wrap{position:fixed;left:76vw;top:78vh;width:var(--nx-pet-size,116px);height:var(--nx-pet-size,116px);z-index:10055;pointer-events:none;transform:translate(-50%,-50%);user-select:none;-webkit-user-select:none;touch-action:none}',
+    '#nx-cat-name{position:absolute;left:50%;top:-18px;transform:translateX(-50%);max-width:110px;padding:3px 9px;border:1px solid rgba(110,99,190,.16);border-radius:20px;background:rgba(255,255,255,.92);color:#514b78;font:700 10px/1.3 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 3px 12px rgba(40,35,90,.08);pointer-events:none}',
     '#nx-cat-character{position:absolute;inset:0;display:grid;place-items:center;transform-origin:50% 78%;filter:drop-shadow(0 8px 7px rgba(31,28,57,.15));pointer-events:none}',
     '#nx-cat-character svg{width:100%;height:100%;overflow:visible;display:block}',
     '#nx-cat-button{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;pointer-events:auto;cursor:grab!important;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}',
@@ -87,8 +87,21 @@
     document.addEventListener("pointerleave", () => { cursor.style.opacity = "0"; });
   }
 
+  function recordPetBond(points) {
+    try {
+      const key = "nexora-pet-progress";
+      let progress = {};
+      try { progress = JSON.parse(localStorage.getItem(key) || "{}"); } catch (_) {}
+      progress.bond = Math.min(100,Math.max(0,Number(progress.bond)||0) + points);
+      progress.interactions = Math.max(0,Number(progress.interactions)||0) + 1;
+      localStorage.setItem(key,JSON.stringify(progress));
+      window.dispatchEvent(new CustomEvent("nexora-pet-progress-change",{detail:progress}));
+    } catch (_) {}
+  }
+
   function initializeCat() {
     if (!petSettings.enabled) return;
+    const petSpeed = ({slow:1.45,normal:1,fast:.72})[petSettings.speed] || 1;
     const cat = document.createElement("div");
     cat.id = "nx-cat-wrap";
     const petSize = ({small:88,normal:116,large:142})[petSettings.size] || 116;
@@ -171,6 +184,7 @@
     const nextRoamDelay = () => (petBehavior.pauseMin + Math.random() * (petBehavior.pauseMax - petBehavior.pauseMin)) * frequencyFactor;
     cat.classList.add("nx-species-" + species, "nx-move-" + movementType);
     cat.innerHTML =
+      '<div id="nx-cat-name" aria-hidden="true"></div>' +
       '<div id="nx-cat-bubble" role="status">꾹 누른 뒤 끌어 올려 보세요.</div>' +
       '<div id="nx-cat-character" aria-hidden="true">' + (species !== "cat" ? buildAnimalMarkup(species) : '<svg viewBox="0 0 112 112" role="img" aria-label="회색 고양이">' +
       '<defs><linearGradient id="nx-fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2d9d1"/><stop offset=".55" stop-color="#b9aea6"/><stop offset="1" stop-color="#918780"/></linearGradient><linearGradient id="nx-face" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f1e9e0"/><stop offset="1" stop-color="#c9beb5"/></linearGradient><linearGradient id="nx-belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ee"/><stop offset="1" stop-color="#e8dcd0"/></linearGradient><filter id="nx-soft"><feGaussianBlur stdDeviation="1.8"/></filter></defs>' +
@@ -190,6 +204,8 @@
       '<button id="nx-cat-hide" type="button" aria-label="고양이 숨기기" title="고양이 숨기기">×</button>';
     document.body.appendChild(cat);
 
+    const nameTag = cat.querySelector("#nx-cat-name");
+    nameTag.textContent = petSettings.name || "친구";
     const button = cat.querySelector("#nx-cat-button");
     const hide = cat.querySelector("#nx-cat-hide");
     const bubble = cat.querySelector("#nx-cat-bubble");
@@ -339,6 +355,7 @@
         clearTimeout(dropTimer);
         dropTimer = setTimeout(() => cat.classList.remove("is-petting"), 1050);
         say("쓰담쓰담… 기분이 좋아요.");
+        recordPetBond(2);
         petCandidate = false;
         pettingGesture = false;
         pointerId = null;
@@ -353,7 +370,8 @@
       } else if (!moved) {
         cat.classList.add("is-petting");
         setTimeout(() => cat.classList.remove("is-petting"), 950);
-        say("기분이 좋다냥.");
+        say("기분이 좋아요.");
+        recordPetBond(1);
       }
       pointerId = null;
       if (moved) {
@@ -376,6 +394,25 @@
     place(x, y);
     scheduleRoam(nextRoamDelay());
   }
+
+  window.addEventListener("nexora-pet-action", event => {
+    const pet = document.getElementById("nx-cat-wrap");
+    if (!pet) return;
+    const bubble = pet.querySelector("#nx-cat-bubble");
+    const action = event.detail && event.detail.action;
+    const name = (event.detail && event.detail.name) || petSettings.name || "친구";
+    const messages = {
+      pet:name + "이(가) 쓰다듬어 주셔서 좋아해요.",
+      praise:name + "이(가) 칭찬을 듣고 기분이 좋아졌어요.",
+      play:name + "이(가) 신나게 놀았어요!"
+    };
+    if (bubble && petSettings.bubble) {
+      bubble.textContent = messages[action] || name + "이(가) 반응하고 있어요.";
+      pet.classList.add("talking");
+    }
+    pet.classList.add("is-petting");
+    setTimeout(() => pet.classList.remove("is-petting","talking"),1100);
+  });
 
   window.addEventListener("nexora-pet-settings-change", event => {
     petSettings = { ...defaultPetSettings, ...(event.detail || {}) };
