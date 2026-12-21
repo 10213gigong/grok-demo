@@ -83,11 +83,57 @@
     const animalNames = {cat:"고양이",dog:"강아지",rabbit:"토끼",hamster:"햄스터","guinea-pig":"기니피그",chinchilla:"친칠라",ferret:"페럿",squirrel:"다람쥐",hedgehog:"고슴도치",fox:"여우",raccoon:"라쿤","red-panda":"레서판다",penguin:"펭귄",parrot:"앵무새",cockatiel:"왕관앵무",budgie:"잉꼬",canary:"카나리아",owl:"올빼미",turtle:"거북이",chameleon:"카멜레온",gecko:"도마뱀붙이","bearded-dragon":"비어디드래곤",frog:"개구리",axolotl:"아홀로틀",goldfish:"금붕어",betta:"베타",clownfish:"흰동가리",octopus:"문어",snail:"달팽이","hermit-crab":"소라게"};
     const species = petSettings.species || "cat";
     const glyph = animalGlyphs[species];
+    const petVisuals = {
+      dog:["#c98b52","#f0c99e","floppy","tail","mammal"],rabbit:["#eee4dc","#f4b7c0","long","round","mammal"],
+      hamster:["#d9a46e","#fff0d9","round","round","mammal"],"guinea-pig":["#b98767","#f4e6d5","round","round","mammal"],
+      chinchilla:["#9da5b0","#e4e8ec","round","round","mammal"],ferret:["#d8c39c","#f3e6ce","round","long","mammal"],
+      squirrel:["#b97842","#edc18f","round","tail","mammal"],hedgehog:["#a78a6c","#e9d5bd","spike","round","mammal"],
+      fox:["#d77c39","#fff0d8","point","tail","mammal"],raccoon:["#777982","#e2e0dc","round","ring","mammal"],
+      "red-panda":["#c87542","#f5d6b2","round","ring","mammal"],penguin:["#39465a","#f7f7f2","round","flipper","bird"],
+      parrot:["#35a879","#f4d45e","crest","wing","bird"],cockatiel:["#b8a15d","#f4dc9b","crest","wing","bird"],
+      budgie:["#53a9a0","#f2df83","round","wing","bird"],canary:["#e9c94b","#fff0a6","round","wing","bird"],
+      owl:["#94735b","#ead6b7","tuft","wing","bird"],turtle:["#559b70","#b7d5a0","round","shell","reptile"],
+      chameleon:["#70a85b","#d8e9a8","crest","curl","reptile"],gecko:["#7eae71","#d8e7a5","round","curl","reptile"],
+      "bearded-dragon":["#c58b4e","#f0cf91","spike","long","reptile"],frog:["#69b96b","#c8ed9c","round","round","reptile"],
+      axolotl:["#e9a6b5","#ffe0e5","gill","tail","aquatic"],goldfish:["#e89a35","#ffd17a","fin","fin","aquatic"],
+      betta:["#5579c8","#a9d2ef","fin","fin","aquatic"],clownfish:["#ef8742","#fff0d9","fin","fin","aquatic"],
+      octopus:["#b978c9","#eac5ed","round","tentacle","aquatic"],snail:["#b5a06f","#e5d5a9","stalk","shell","reptile"],
+      "hermit-crab":["#d98255","#f5c69b","stalk","claw","reptile"]
+    };
+    function buildAnimalMarkup(id) {
+      const v = petVisuals[id] || petVisuals.dog;
+      const [coat, light, ears, tail, family] = v;
+      let extra = "";
+      if (family === "bird") extra = '<path d="M38 66Q17 60 27 42Q43 47 48 62Z" fill="'+light+'" stroke="'+coat+'" stroke-width="3"/><path d="M70 64Q91 59 83 42Q68 48 62 62Z" fill="'+light+'" stroke="'+coat+'" stroke-width="3"/><path d="M51 79L46 91M62 79L67 91" stroke="#d39b45" stroke-width="4" stroke-linecap="round"/><path d="M53 46L61 51L53 55Z" fill="#e7a64d"/>';
+      else if (family === "aquatic") extra = '<path d="M30 56Q8 38 10 72Q20 82 31 72Z" fill="'+light+'" stroke="'+coat+'" stroke-width="3"/><path d="M48 35Q56 20 68 35L62 44Z" fill="'+light+'" stroke="'+coat+'" stroke-width="2"/><path d="M47 78Q58 89 69 78" fill="none" stroke="'+light+'" stroke-width="7" stroke-linecap="round"/>';
+      else if (family === "reptile") extra = '<path d="M29 66Q12 78 21 88Q31 89 39 76M72 66Q91 77 82 88Q73 89 65 76" fill="none" stroke="'+coat+'" stroke-width="7" stroke-linecap="round"/><path d="M39 67Q56 57 73 67L68 80Q55 87 43 80Z" fill="'+light+'" opacity=".9"/>';
+      else extra = '<path d="M34 72Q16 83 23 93M72 72Q91 83 84 93" fill="none" stroke="'+coat+'" stroke-width="8" stroke-linecap="round"/><path d="M38 62Q20 56 25 42Q38 43 45 57M68 62Q86 56 81 42Q68 43 61 57" fill="'+light+'" stroke="'+coat+'" stroke-width="3"/>';
+      if (ears === "long") extra += '<path d="M39 39Q20 -1 35 9Q48 21 50 42M64 42Q67 14 81 10Q91 9 77 43" fill="'+coat+'" stroke="'+light+'" stroke-width="3"/>';
+      if (ears === "floppy") extra += '<path d="M37 38Q10 22 17 51Q22 67 40 57M69 38Q94 22 88 51Q82 67 66 57" fill="'+coat+'" stroke="'+light+'" stroke-width="3"/>';
+      if (ears === "point" || ears === "crest" || ears === "tuft" || ears === "spike") extra += '<path d="M38 42L30 15L51 34M64 34L83 15L75 44" fill="'+coat+'" stroke="'+light+'" stroke-width="3"/>';
+      if (ears === "gill") extra += '<path d="M34 49Q15 34 23 24M34 57Q9 53 17 43M78 49Q97 34 89 24M78 57Q103 53 95 43" fill="none" stroke="#e78ca6" stroke-width="5" stroke-linecap="round"/>';
+      if (ears === "fin") extra += '<path d="M34 52Q8 33 13 59Q20 76 35 67M76 52Q99 33 96 59Q90 76 75 67" fill="'+light+'" stroke="'+coat+'" stroke-width="3"/>';
+      if (tail === "shell") extra += '<ellipse cx="56" cy="67" rx="27" ry="23" fill="'+coat+'" stroke="#397b59" stroke-width="3"/><path d="M56 45V89M31 67H81M39 51L73 83M73 51L39 83" stroke="'+light+'" stroke-width="2"/>';
+      if (tail === "ring") extra += '<path d="M76 74Q100 74 91 55Q86 44 78 55" fill="none" stroke="'+coat+'" stroke-width="12" stroke-linecap="round"/><path d="M87 62L94 57" stroke="'+light+'" stroke-width="5"/>';
+      if (tail === "curl") extra += '<path d="M76 72Q100 80 94 58Q91 48 82 55" fill="none" stroke="'+coat+'" stroke-width="7" stroke-linecap="round"/>';
+      if (tail === "tentacle") extra += '<path d="M39 77Q23 94 16 82M48 79Q43 101 34 99M63 79Q69 101 78 99M73 76Q91 93 99 81" fill="none" stroke="'+coat+'" stroke-width="7" stroke-linecap="round"/>';
+      if (tail === "claw") extra += '<path d="M35 73L16 82L25 91L40 80M75 73L94 82L85 91L70 80" fill="'+light+'" stroke="'+coat+'" stroke-width="4"/>';
+      if (tail === "fin") extra += '<path d="M72 65Q96 53 94 82Q81 89 69 77Z" fill="'+light+'" stroke="'+coat+'" stroke-width="2"/>';
+      if (tail === "flipper") extra += '<path d="M34 64Q9 65 17 86Q30 88 40 75M75 64Q100 65 92 86Q79 88 69 75" fill="'+coat+'" stroke="'+light+'" stroke-width="2"/>';
+      if (tail === "spike") extra += '<path d="M35 46L41 33L47 43L55 29L62 43L72 33L77 49" fill="'+light+'" stroke="'+coat+'" stroke-width="2"/>';
+      if (tail === "long") extra += '<path d="M75 72Q98 77 91 91" fill="none" stroke="'+coat+'" stroke-width="8" stroke-linecap="round"/>';
+      if (tail === "wing") extra += '<path d="M37 60Q20 47 24 72Q29 81 42 75M71 60Q88 47 84 72Q79 81 66 75" fill="'+light+'" stroke="'+coat+'" stroke-width="2"/>';
+      if (tail === "round") extra += '<circle cx="82" cy="75" r="9" fill="'+coat+'"/>';
+      if (tail === "stalk") extra += '<path d="M42 35Q37 18 31 20M69 35Q74 18 80 20" stroke="'+coat+'" stroke-width="4" fill="none"/><circle cx="31" cy="19" r="5" fill="'+light+'"/><circle cx="80" cy="19" r="5" fill="'+light+'"/>';
+      const body = family === "aquatic" ? '<ellipse cx="56" cy="62" rx="29" ry="22" fill="'+coat+'" stroke="#514c62" stroke-width="2"/>' : family === "bird" ? '<ellipse cx="56" cy="66" rx="24" ry="29" fill="'+coat+'" stroke="#514c62" stroke-width="2"/>' : '<ellipse cx="56" cy="68" rx="29" ry="25" fill="'+coat+'" stroke="#514c62" stroke-width="2"/>';
+      const face = '<ellipse cx="56" cy="48" rx="24" ry="22" fill="'+light+'" stroke="'+coat+'" stroke-width="2"/><ellipse cx="47" cy="48" rx="3.2" ry="4.2" fill="#29283a"/><ellipse cx="65" cy="48" rx="3.2" ry="4.2" fill="#29283a"/><circle cx="48" cy="46" r="1.2" fill="#fff"/><circle cx="66" cy="46" r="1.2" fill="#fff"/><path d="M53 57Q56 60 59 57" fill="none" stroke="#594b4b" stroke-width="2" stroke-linecap="round"/>';
+      return '<svg viewBox="0 0 112 112" role="img" aria-label="'+(animalNames[id]||"동물")+' 캐릭터"><ellipse cx="56" cy="101" rx="27" ry="5" fill="#24213f" opacity=".13"/>'+extra+body+face+'</svg>';
+    }
     const movementType = ["rabbit","frog"].includes(species) ? "hop" : ["penguin","parrot","cockatiel","budgie","canary","owl"].includes(species) ? "fly" : ["goldfish","betta","clownfish","axolotl","octopus"].includes(species) ? "swim" : ["turtle","snail","hermit-crab","chameleon","gecko","bearded-dragon"].includes(species) ? "crawl" : "run";
     cat.classList.add("nx-species-" + species, "nx-move-" + movementType);
     cat.innerHTML =
       '<div id="nx-cat-bubble" role="status">꾹 누른 뒤 끌어 올려 보세요.</div>' +
-      '<div id="nx-cat-character" aria-hidden="true">' + (glyph ? '<div class="nx-pet-glyph" style="font-size:78px;line-height:1;filter:drop-shadow(0 7px 5px #24213f22)">' + glyph + '</div>' : '<svg viewBox="0 0 112 112" role="img" aria-label="회색 고양이">' +
+      '<div id="nx-cat-character" aria-hidden="true">' + (species !== "cat" ? buildAnimalMarkup(species) : '<svg viewBox="0 0 112 112" role="img" aria-label="회색 고양이">' +
       '<defs><linearGradient id="nx-fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2d9d1"/><stop offset=".55" stop-color="#b9aea6"/><stop offset="1" stop-color="#918780"/></linearGradient><linearGradient id="nx-face" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f1e9e0"/><stop offset="1" stop-color="#c9beb5"/></linearGradient><linearGradient id="nx-belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ee"/><stop offset="1" stop-color="#e8dcd0"/></linearGradient><filter id="nx-soft"><feGaussianBlur stdDeviation="1.8"/></filter></defs>' +
       '<ellipse class="cat-shadow" cx="56" cy="101" rx="28" ry="5" fill="#24213f" opacity=".16" filter="url(#nx-soft)"/>' +
       '<path class="cat-tail" d="M34 78C17 84 11 72 16 61C20 52 31 53 31 61C31 66 25 68 23 63" fill="none" stroke="#9c9189" stroke-width="10" stroke-linecap="round"/>' +
