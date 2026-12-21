@@ -92,7 +92,7 @@
     let offsetX = 0, offsetY = 0, startX = 0, startY = 0, startLocalX = 0, startLocalY = 0;
     let holdTimer = 0, liftTimer = 0, dropTimer = 0, roamTimer = 0, messageTimer = 0, sleepTimer = 0;
     let lastX = x;
-    let previousPointerX = 0, previousPointerY = 0, previousPointerTime = 0;
+    let previousPointerX = 0, previousPointerY = 0, previousPointerTime = 0, pointerStartTime = 0;
     let velocityX = 0, velocityY = 0, inertiaFrame = 0;
 
     function place(nx, ny) {
@@ -170,7 +170,7 @@
       startLocalX = event.clientX - rect.left; startLocalY = event.clientY - rect.top;
       petCandidate = startLocalY > rect.height * .43 && startLocalY < rect.height * .73 && startLocalX > rect.width * .2 && startLocalX < rect.width * .8;
       pettingGesture = false;
-      previousPointerX = event.clientX; previousPointerY = event.clientY; previousPointerTime = performance.now();
+      previousPointerX = event.clientX; previousPointerY = event.clientY; previousPointerTime = performance.now(); pointerStartTime = previousPointerTime;
       velocityX = 0; velocityY = 0;
       cancelAnimationFrame(inertiaFrame);
       cat.classList.remove("is-tossed");
@@ -198,7 +198,7 @@
       const dx = event.clientX - startX;
       const dy = event.clientY - startY;
       const travel = Math.hypot(dx, dy);
-      if (petCandidate && !pettingGesture && Math.abs(dx) > 17 && Math.abs(dy) < 20 && Math.abs(dx) < 92) {
+      if (petCandidate && !pettingGesture && performance.now() - pointerStartTime < 380 && Math.abs(dx) > 17 && Math.abs(dy) < 20 && Math.abs(dx) < 92) {
         pettingGesture = true;
         clearTimeout(holdTimer);
         cat.classList.add("is-petting");
