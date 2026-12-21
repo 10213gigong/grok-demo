@@ -9,6 +9,21 @@ ROOT = Path(".")
 errors = []
 html_files = sorted(ROOT.glob("*.html"))
 js_files = sorted(ROOT.rglob("*.js"))
+primary_pages = {
+    "index.html", "concept-a.html", "about.html", "services.html", "cases.html",
+    "case-ai.html", "case-digital.html", "case-manufacturing.html", "case-supplychain.html",
+    "contact.html", "location.html", "privacy.html", "terms.html", "legal.html",
+    "careers.html", "people.html", "events.html", "insights.html", "dashboard.html",
+    "strategy.html", "operations.html", "data.html", "digital.html", "diagnosis.html",
+    "roi.html", "recommend.html", "assistant.html", "industry-map.html",
+    "innovation-hub.html", "pet-settings.html", "factory-3d.html", "process-designer.html",
+    "report-builder.html", "project-board.html",
+}
+unverified_contact_values = (
+    "10213gigong@dge.go.kr",
+    "053-247-2017",
+    "월곡로 260",
+)
 allowed_script_hosts = {"cdn.jsdelivr.net"}
 secret_patterns = [
     re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}\b"),
@@ -19,6 +34,10 @@ secret_patterns = [
 
 for path in html_files:
     text = path.read_text(encoding="utf-8")
+    if path.name in primary_pages:
+        for value in unverified_contact_values:
+            if value in text:
+                errors.append(f"{path}: unverified third-party contact detail detected: {value}")
     if "http-equiv=\"Content-Security-Policy\"" not in text:
         errors.append(f"{path}: CSP meta tag is missing")
     if not re.search(r"<html\b[^>]*\blang=[\"'][^\"']+[\"']", text, re.I):
