@@ -27,7 +27,7 @@
 .pet-preview{min-height:240px;border-radius:15px;background:radial-gradient(circle at 50% 42%,#fff 0,#f2f0ff 72%,#eae7ff 100%);display:grid;place-items:center;position:relative;overflow:hidden}
 .pet-preview:before,.pet-preview:after{content:"";position:absolute;border:1px solid #d9d4ff;border-radius:50%;width:170px;height:170px}
 .pet-preview:after{width:220px;height:220px}
-.pet-preview-cat{font-size:90px;z-index:1;filter:drop-shadow(0 12px 8px #39316a22);animation:petPreviewFloat 2.8s ease-in-out infinite}
+.pet-preview-cat{font-size:90px;z-index:1;filter:drop-shadow(0 12px 8px #39316a22);animation:petPreviewFloat 2.8s ease-in-out infinite;line-height:1}
 @keyframes petPreviewFloat{50%{transform:translateY(-9px) rotate(3deg)}}
 .pet-preview-label{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11px;color:#77758f;z-index:2}
 .pet-status{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f5f4ff;color:#5145b5;font-size:12px;line-height:1.6}
@@ -52,11 +52,11 @@
 <section class="pet-card">
 <h2>표시 및 행동</h2>
 <p class="pet-sub">변경 사항은 저장 즉시 웹사이트에 적용됩니다.</p>
-<label class="pet-control"><span><strong>펫 표시</strong><small>웹사이트 화면에 고양이를 표시합니다.</small></span><input type="checkbox" id="pet-enabled" checked></label>
+<label class="pet-control"><span><strong>동물 선택</strong><small>웹사이트에 표시할 동물을 선택합니다.</small></span><select id="pet-species"><optgroup label="포유류"><option value="cat">고양이</option><option value="dog">강아지</option><option value="rabbit">토끼</option><option value="hamster">햄스터</option><option value="guinea-pig">기니피그</option><option value="chinchilla">친칠라</option><option value="ferret">페럿</option><option value="squirrel">다람쥐</option><option value="hedgehog">고슴도치</option><option value="fox">여우</option><option value="raccoon">라쿤</option><option value="red-panda">레서판다</option></optgroup><optgroup label="조류"><option value="penguin">펭귄</option><option value="parrot">앵무새</option><option value="cockatiel">왕관앵무</option><option value="budgie">잉꼬</option><option value="canary">카나리아</option><option value="owl">올빼미</option></optgroup><optgroup label="파충류·양서류"><option value="turtle">거북이</option><option value="chameleon">카멜레온</option><option value="gecko">도마뱀붙이</option><option value="bearded-dragon">비어디드래곤</option><option value="frog">개구리</option><option value="axolotl">아홀로틀</option></optgroup><optgroup label="수생·기타"><option value="goldfish">금붕어</option><option value="betta">베타</option><option value="clownfish">흰동가리</option><option value="octopus">문어</option><option value="snail">달팽이</option><option value="hermit-crab">소라게</option></optgroup></select></label><label class="pet-control"><span><strong>펫 표시</strong><small>웹사이트 화면에 선택한 동물을 표시합니다.</small></span><input type="checkbox" id="pet-enabled" checked></label>
 <label class="pet-control"><span><strong>자동 이동</strong><small>일정 시간마다 화면 안에서 다른 위치로 이동합니다.</small></span><input type="checkbox" id="pet-roam" checked></label>
 <label class="pet-control"><span><strong>말풍선</strong><small>클릭하거나 상호작용할 때 짧은 메시지를 표시합니다.</small></span><input type="checkbox" id="pet-bubble" checked></label>
 <label class="pet-control"><span><strong>이동 속도</strong><small>자동 이동 시 캐릭터가 이동하는 속도입니다.</small></span><select id="pet-speed"><option value="slow">느리게</option><option value="normal" selected>보통</option><option value="fast">빠르게</option></select></label>
-<label class="pet-control"><span><strong>캐릭터 크기</strong><small>화면에 표시되는 고양이의 크기입니다.</small></span><select id="pet-size"><option value="small">작게</option><option value="normal" selected>보통</option><option value="large">크게</option></select></label>
+<label class="pet-control"><span><strong>캐릭터 크기</strong><small>화면에 표시되는 동물 캐릭터의 크기입니다.</small></span><select id="pet-size"><option value="small">작게</option><option value="normal" selected>보통</option><option value="large">크게</option></select></label>
 <div class="pet-actions"><button class="primary" id="pet-reset" type="button">기본값으로 초기화</button><button id="pet-hide-now" type="button">이 페이지에서 숨기기</button></div>
 <p class="pet-note">참고: 개인정보 처리방침, 이용약관, 법적 고지 페이지에서는 펫이 자동으로 표시되지 않습니다. 브라우저의 동작 설정에서 애니메이션 줄이기를 사용 중이면 일부 움직임이 제한됩니다.</p>
 </section>
