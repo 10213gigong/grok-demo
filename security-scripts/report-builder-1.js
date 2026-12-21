@@ -2,7 +2,8 @@
 (() => {
  const KEY="nexora-report-builder-v1";
  const fields=["title","company","author","date","period","objective","current","issue","evidence","sources","recommendation","action","risk","conclusion"];
- const defaults={title:"경영 현황 및 개선 제안 보고서",company:"",author:"",date:new Date().toISOString().slice(0,10),period:"",objective:"",current:"",issue:"",evidence:"",sources:"",recommendation:"",action:"",risk:"",conclusion:""};
+ function localDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
+ const defaults={title:"경영 현황 및 개선 제안 보고서",company:"",author:"",date:localDate(),period:"",objective:"",current:"",issue:"",evidence:"",sources:"",recommendation:"",action:"",risk:"",conclusion:""};
  const form={...defaults};
  const el=id=>document.getElementById(id);
  function read(){fields.forEach(k=>{const node=el(k);form[k]=node?node.value:"";});}
