@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lightweight security checks for the static Nexora website."""
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, unquote
 import re
 import sys
 
@@ -36,6 +36,31 @@ for path in html_files:
                 errors.append(f"{path}: unapproved external script host: {url.hostname}")
     if re.search(r"href=[\"']\s*javascript:", text, re.I):
         errors.append(f"{path}: javascript: URL detected")
+
+
+    # Validate every local navigation and asset reference before deployment.
+    for tag in re.finditer(r"<(a|area|script|link|img|source|iframe)\b([^>]*)>", text, re.I):
+        tag_name, attrs = tag.group(1).lower(), tag.group(2)
+        attr_name = "href" if tag_name in {"a", "area", "link"} else "src"
+        match = re.search(r"\b" + attr_name + r"=[\"']([^\"']+)", attrs, re.I)
+        if not match:
+            continue
+        ref = match.group(1).strip()
+        parsed = urlparse(ref)
+        if parsed.scheme or ref.startswith("//") or not parsed.path:
+            continue
+        local_path = ROOT / unquote(parsed.path.lstrip("/"))
+        if not local_path.is_file():
+            errors.append(f"{path}: broken local {attr_name} reference: {ref}")
+
+    # Prevent reverse-tabnabbing on links opened in a new tab.
+    for anchor in re.finditer(r"<a\b([^>]*)>", text, re.I):
+        attrs = anchor.group(1)
+        target = re.search(r"\btarget=[\"']_blank[\"']", attrs, re.I)
+        rel = re.search(r"\brel=[\"']([^\"']+)[\"']", attrs, re.I)
+        rel_values = set(rel.group(1).lower().split()) if rel else set()
+        if target and not {"noopener", "noreferrer"}.issubset(rel_values):
+            errors.append(f"{path}: target=_blank link missing rel=noopener noreferrer")
 
 for path in js_files:
     text = path.read_text(encoding="utf-8")
