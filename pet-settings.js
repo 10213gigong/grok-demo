@@ -1,7 +1,7 @@
 (() => {
   const KEY = "nexora-pet-settings";
-  const defaults = { enabled:true, roam:true, speed:"normal", size:"normal", bubble:true, species:"cat" };
-  const ids = { enabled:"pet-enabled", roam:"pet-roam", bubble:"pet-bubble", speed:"pet-speed", size:"pet-size", species:"pet-species" };
+  const defaults = { enabled:true, roam:true, speed:"normal", size:"normal", bubble:true, species:"cat", personality:"auto", frequency:"normal" };
+  const ids = { enabled:"pet-enabled", roam:"pet-roam", bubble:"pet-bubble", speed:"pet-speed", size:"pet-size", species:"pet-species", personality:"pet-personality", frequency:"pet-frequency" };
   let settings = { ...defaults };
   try { settings = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (_) {}
   const $ = id => document.getElementById(id);
@@ -21,11 +21,11 @@
     const animal = animals[settings.species] || animals.cat;
     $("pet-preview-cat").textContent = animal[0];
     $("pet-preview-cat").setAttribute("aria-label", animal[1]);
-    const speedNames = {slow:"느리게",normal:"보통",fast:"빠르게"};
+    const speedNames = {slow:"느리게",normal:"보통",fast:"빠르게"};\n    const personalityNames = {auto:"동물별 기본",energetic:"활발함",curious:"호기심 많음",calm:"차분함",social:"사교적",shy:"소심함"};\n    const frequencyNames = {low:"낮음",normal:"보통",high:"높음"};
     $("pet-preview-cat").style.fontSize = ({small:"68px",normal:"90px",large:"112px"})[settings.size];
     $("pet-preview-cat").style.opacity = settings.enabled ? "1" : ".25";
     $("pet-preview-label").textContent = settings.enabled
-      ? animal[1] + " · " + sizeNames[settings.size] + " 크기 · " + (settings.roam ? "자동 이동 " + speedNames[settings.speed] : "제자리 유지")
+      ? animal[1] + " · " + sizeNames[settings.size] + " 크기 · " + personalityNames[settings.personality] + " · 행동 빈도 " + frequencyNames[settings.frequency] + " · " + (settings.roam ? "자동 이동 " + speedNames[settings.speed] : "제자리 유지")
       : "펫 숨김 상태";
     $("pet-status").textContent = settings.enabled
       ? "펫이 표시됩니다. " + (settings.roam ? "자동 이동이 켜져 있습니다." : "자동 이동이 꺼져 있습니다.")
