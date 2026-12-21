@@ -40,7 +40,7 @@
   document.head.appendChild(style);
   const dock = document.createElement("div");
   dock.id = "nx-tools-dock";
-  dock.innerHTML = '<button class="nx-tool-button" id="nx-open-search" type="button" aria-label="사이트 검색" title="사이트 검색 (Ctrl+K)">⌕</button><button class="nx-tool-button" id="nx-open-settings" type="button" aria-label="화면 설정" title="화면 설정">⚙</button>';
+  dock.innerHTML = '<button class="nx-tool-button" id="nx-open-search" type="button" aria-label="사이트 검색" aria-haspopup="dialog" aria-expanded="false" title="사이트 검색 (Ctrl+K)">⌕</button><button class="nx-tool-button" id="nx-open-settings" type="button" aria-label="화면 설정" aria-expanded="false" title="화면 설정">⚙</button>';
   document.body.appendChild(dock);
 
   // 키보드 사용자가 탐색 메뉴를 건너뛰도록 본문 바로가기 제공
@@ -57,7 +57,7 @@
   const overlay = document.createElement("div");
   overlay.id = "nx-search-overlay";
   overlay.setAttribute("aria-hidden", "true");
-  overlay.innerHTML = '<section class="nx-search-dialog" role="dialog" aria-modal="true" aria-label="사이트 통합 검색"><div class="nx-search-head"><span aria-hidden="true">⌕</span><input id="nx-search-input" type="search" placeholder="페이지와 내용을 검색하세요..." autocomplete="off"><kbd>ESC</kbd></div><div id="nx-search-results" role="listbox" aria-label="검색 결과"></div></section>';
+  overlay.innerHTML = '<section class="nx-search-dialog" role="dialog" aria-modal="true" aria-label="사이트 통합 검색"><div class="nx-search-head"><span aria-hidden="true">⌕</span><input id="nx-search-input" type="search" aria-label="검색어 입력" placeholder="페이지와 내용을 검색하세요..." autocomplete="off"><kbd aria-hidden="true">ESC</kbd></div><div id="nx-search-results" aria-label="검색 결과"></div></section>';
   document.body.appendChild(overlay);
   const settings = document.createElement("section");
   settings.id = "nx-settings-panel";
@@ -108,26 +108,49 @@
       results.appendChild(a);
     });
   };
+  const searchButton = document.getElementById("nx-open-search");
+  const settingsButton = document.getElementById("nx-open-settings");
+  let searchReturnFocus = null;
+  let settingsReturnFocus = null;
   const openSearch = () => {
     settings.classList.remove("nx-open");
+    settingsButton.setAttribute("aria-expanded", "false");
+    searchReturnFocus = document.activeElement;
     overlay.classList.add("nx-open");
     overlay.setAttribute("aria-hidden", "false");
+    searchButton.setAttribute("aria-expanded", "true");
     renderResults("");
     input.value = "";
     window.setTimeout(() => input.focus(), 0);
   };
-  const closeSearch = () => {
+  const closeSearch = (restoreFocus = true) => {
+    if (!overlay.classList.contains("nx-open")) return;
     overlay.classList.remove("nx-open");
     overlay.setAttribute("aria-hidden", "true");
+    searchButton.setAttribute("aria-expanded", "false");
+    if (restoreFocus && searchReturnFocus && typeof searchReturnFocus.focus === "function") searchReturnFocus.focus();
   };
-  document.getElementById("nx-open-search").addEventListener("click", openSearch);
-  document.getElementById("nx-open-settings").addEventListener("click", () => {
-    overlay.classList.remove("nx-open");
-    settings.classList.toggle("nx-open");
+  const closeSettings = (restoreFocus = true) => {
+    if (!settings.classList.contains("nx-open")) return;
+    settings.classList.remove("nx-open");
+    settingsButton.setAttribute("aria-expanded", "false");
+    if (restoreFocus && settingsReturnFocus && typeof settingsReturnFocus.focus === "function") settingsReturnFocus.focus();
+  };
+  searchButton.addEventListener("click", openSearch);
+  settingsButton.addEventListener("click", () => {
+    closeSearch(false);
+    if (settings.classList.contains("nx-open")) {
+      closeSettings();
+    } else {
+      settingsReturnFocus = document.activeElement;
+      settings.classList.add("nx-open");
+      settingsButton.setAttribute("aria-expanded", "true");
+      settings.querySelector(".nx-settings-close").focus();
+    }
   });
   input.addEventListener("input", () => renderResults(input.value));
   overlay.addEventListener("click", e => { if (e.target === overlay) closeSearch(); });
-  settings.querySelector(".nx-settings-close").addEventListener("click", () => settings.classList.remove("nx-open"));
+  settings.querySelector(".nx-settings-close").addEventListener("click", () => closeSettings());
   settings.querySelectorAll("[data-size]").forEach(b => b.addEventListener("click", () => {
     safeSet("nx-font-size", b.dataset.size);
     applySettings();
@@ -144,10 +167,25 @@
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       openSearch();
+      return;
     }
     if (e.key === "Escape") {
       closeSearch();
-      settings.classList.remove("nx-open");
+      closeSettings();
+      return;
+    }
+    if (e.key === "Tab" && overlay.classList.contains("nx-open")) {
+      const focusable = [...overlay.querySelectorAll('input:not([disabled]),a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !overlay.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
