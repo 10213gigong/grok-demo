@@ -88,8 +88,8 @@
     const messages = ["여기가 마음에 든다냥.","쓰다듬어 주셔서 고맙다냥.","잠깐 쉬었다 갈게요.","오늘도 홈페이지 구경 중!","꾹 누르면 나를 옮길 수 있다냥."];
     let x = Math.min(innerWidth - 66, Math.max(66, innerWidth * .76));
     let y = Math.min(innerHeight - 66, Math.max(66, innerHeight * .78));
-    let dragging = false, moved = false, lifted = false, pointerId = null;
-    let offsetX = 0, offsetY = 0, startX = 0, startY = 0;
+    let dragging = false, moved = false, lifted = false, pettingGesture = false, petCandidate = false, pointerId = null;
+    let offsetX = 0, offsetY = 0, startX = 0, startY = 0, startLocalX = 0, startLocalY = 0;
     let holdTimer = 0, liftTimer = 0, dropTimer = 0, roamTimer = 0, messageTimer = 0, sleepTimer = 0;
     let lastX = x;
     let previousPointerX = 0, previousPointerY = 0, previousPointerTime = 0;
@@ -167,6 +167,9 @@
       offsetX = event.clientX - (rect.left + rect.width / 2);
       offsetY = event.clientY - (rect.top + rect.height / 2);
       startX = event.clientX; startY = event.clientY;
+      startLocalX = event.clientX - rect.left; startLocalY = event.clientY - rect.top;
+      petCandidate = startLocalY > rect.height * .43 && startLocalY < rect.height * .73 && startLocalX > rect.width * .2 && startLocalX < rect.width * .8;
+      pettingGesture = false;
       previousPointerX = event.clientX; previousPointerY = event.clientY; previousPointerTime = performance.now();
       velocityX = 0; velocityY = 0;
       cancelAnimationFrame(inertiaFrame);
@@ -192,7 +195,15 @@
       velocityX = (event.clientX - previousPointerX) / elapsed;
       velocityY = (event.clientY - previousPointerY) / elapsed;
       previousPointerX = event.clientX; previousPointerY = event.clientY; previousPointerTime = now;
-      if (Math.hypot(event.clientX - startX, event.clientY - startY) > 5) {
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      const travel = Math.hypot(dx, dy);
+      if (petCandidate && !pettingGesture && Math.abs(dx) > 17 && Math.abs(dy) < 20 && Math.abs(dx) < 92) {
+        pettingGesture = true;
+        clearTimeout(holdTimer);
+        cat.classList.add("is-petting");
+      }
+      if (travel > 5 && !pettingGesture) {
         moved = true;
         if (!lifted) {
           lifted = true; clearTimeout(holdTimer);
@@ -208,6 +219,18 @@
       if (!dragging || (event && event.pointerId !== pointerId)) return;
       dragging = false; clearTimeout(holdTimer); clearTimeout(liftTimer);
       cat.classList.remove("is-dragging","is-lifting","is-held");
+      if (pettingGesture) {
+        cat.classList.remove("is-petting");
+        cat.classList.add("is-petting");
+        clearTimeout(dropTimer);
+        dropTimer = setTimeout(() => cat.classList.remove("is-petting"), 1050);
+        say("쓰담쓰담… 더 해줘도 좋다냥.");
+        petCandidate = false;
+        pettingGesture = false;
+        pointerId = null;
+        scheduleRoam(18000 + Math.random() * 9000);
+        return;
+      }
       if (lifted) {
         cat.classList.add("is-dropping");
         cat.style.transition = "left .2s ease-out,top .2s ease-out";
