@@ -28,6 +28,12 @@
     '#nx-cat-wrap.is-sleeping #nx-cat-character{animation:nx-sleep .8s ease-in-out infinite alternate;transform-origin:50% 85%}',
     '#nx-cat-wrap.is-petting #nx-cat-character{animation:nx-purr .22s ease-in-out 4}',
     '#nx-cat-wrap.is-tossed #nx-cat-character{animation:nx-toss .32s ease-in-out infinite alternate}',
+    '#nx-cat-wrap.nx-move-hop.is-walking #nx-cat-character{animation:nx-hop .48s cubic-bezier(.3,.1,.5,1) infinite}',
+    '#nx-cat-wrap.nx-move-fly.is-walking #nx-cat-character{animation:nx-fly .72s ease-in-out infinite}',
+    '#nx-cat-wrap.nx-move-swim.is-walking #nx-cat-character{animation:nx-swim .9s ease-in-out infinite}',
+    '#nx-cat-wrap.nx-move-crawl.is-walking #nx-cat-character{animation:nx-crawl 1.25s ease-in-out infinite}',
+    '#nx-cat-wrap.nx-move-run.is-walking #nx-cat-character{animation:nx-run .42s ease-in-out infinite alternate}',
+    '@keyframes nx-hop{0%,100%{transform:translateY(2px) scale(1.04,.96)}45%{transform:translateY(-15px) scale(.96,1.06)}70%{transform:translateY(-4px)}}@keyframes nx-fly{0%,100%{transform:translateY(2px) rotate(-5deg)}50%{transform:translateY(-9px) rotate(6deg)}}@keyframes nx-swim{0%,100%{transform:translateX(-3px) rotate(-4deg) scaleX(.96)}50%{transform:translateX(3px) rotate(4deg) scaleX(1.04)}}@keyframes nx-crawl{0%,100%{transform:translateY(1px) rotate(-2deg)}50%{transform:translateY(-1px) rotate(2deg)}}@keyframes nx-run{from{transform:translateY(-2px) rotate(-3deg)}to{transform:translateY(3px) rotate(3deg)}}',
     '@keyframes nx-toss{from{transform:rotate(-3deg) scale(1.015,.99)}to{transform:rotate(3deg) scale(.99,1.015)}}',
     '#nx-cat-wrap.is-lifting .cat-legs,#nx-cat-wrap.is-held .cat-legs{animation:nx-legs-dangle .55s ease-in-out infinite alternate;transform-origin:55px 75px}',
     '#nx-cat-wrap.is-lifting .cat-tail,#nx-cat-wrap.is-held .cat-tail{animation:nx-tail-air .8s ease-in-out infinite alternate}',
@@ -77,6 +83,8 @@
     const animalNames = {cat:"고양이",dog:"강아지",rabbit:"토끼",hamster:"햄스터","guinea-pig":"기니피그",chinchilla:"친칠라",ferret:"페럿",squirrel:"다람쥐",hedgehog:"고슴도치",fox:"여우",raccoon:"라쿤","red-panda":"레서판다",penguin:"펭귄",parrot:"앵무새",cockatiel:"왕관앵무",budgie:"잉꼬",canary:"카나리아",owl:"올빼미",turtle:"거북이",chameleon:"카멜레온",gecko:"도마뱀붙이","bearded-dragon":"비어디드래곤",frog:"개구리",axolotl:"아홀로틀",goldfish:"금붕어",betta:"베타",clownfish:"흰동가리",octopus:"문어",snail:"달팽이","hermit-crab":"소라게"};
     const species = petSettings.species || "cat";
     const glyph = animalGlyphs[species];
+    const movementType = ["rabbit","frog"].includes(species) ? "hop" : ["penguin","parrot","cockatiel","budgie","canary","owl"].includes(species) ? "fly" : ["goldfish","betta","clownfish","axolotl","octopus"].includes(species) ? "swim" : ["turtle","snail","hermit-crab","chameleon","gecko","bearded-dragon"].includes(species) ? "crawl" : "run";
+    cat.classList.add("nx-species-" + species, "nx-move-" + movementType);
     cat.innerHTML =
       '<div id="nx-cat-bubble" role="status">꾹 누른 뒤 끌어 올려 보세요.</div>' +
       '<div id="nx-cat-character" aria-hidden="true">' + (glyph ? '<div class="nx-pet-glyph" style="font-size:78px;line-height:1;filter:drop-shadow(0 7px 5px #24213f22)">' + glyph + '</div>' : '<svg viewBox="0 0 112 112" role="img" aria-label="회색 고양이">' +
@@ -168,9 +176,13 @@
         if (dragging || !cat.isConnected) return;
         cat.classList.remove("is-sleeping");
         cat.classList.add("is-walking");
-        cat.style.transition = "left " + (3.3 * petSpeed) + "s cubic-bezier(.22,.65,.25,1),top " + (3.3 * petSpeed) + "s cubic-bezier(.22,.65,.25,1)";
-        place(70 + Math.random() * Math.max(1, innerWidth - 140), Math.max(90, Math.min(innerHeight - 85, innerHeight * (.68 + Math.random() * .17))));
-        setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.remove("is-walking"); }, 3400 * petSpeed);
+        const travelFactor = movementType === "crawl" ? 1.8 : movementType === "fly" ? .85 : movementType === "swim" ? 1.35 : movementType === "hop" ? 1.15 : 1;
+        const travelMs = 3300 * petSpeed * travelFactor;
+        const yMin = movementType === "fly" ? .2 : movementType === "swim" ? .34 : movementType === "crawl" ? .76 : .62;
+        const yMax = movementType === "fly" ? .68 : movementType === "swim" ? .76 : movementType === "crawl" ? .88 : .85;
+        cat.style.transition = "left " + (travelMs / 1000) + "s cubic-bezier(.22,.65,.25,1),top " + (travelMs / 1000) + "s cubic-bezier(.22,.65,.25,1)";
+        place(70 + Math.random() * Math.max(1, innerWidth - 140), Math.max(90, Math.min(innerHeight - 85, innerHeight * (yMin + Math.random() * (yMax-yMin)))));
+        setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.remove("is-walking"); }, travelMs + 100);
         sleepTimer = setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.add("is-sleeping"); }, 10000);
         scheduleRoam(18000 + Math.random() * 14000);
       }, delay);
