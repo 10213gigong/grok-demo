@@ -9,7 +9,7 @@
     insights: ["dashboard.html","insights.html","events.html"],
     company: ["about.html","people.html","careers.html","location.html","privacy.html","terms.html","legal.html"],
     contact: ["contact.html"],
-    lab: ["innovation-hub.html"]
+    lab: ["innovation-hub.html","pet-settings.html"]
   };
   const active = Object.keys(groups).find(key => groups[key].includes(current));
   const items = [
