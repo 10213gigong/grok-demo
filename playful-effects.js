@@ -266,8 +266,8 @@
         cat.style.transition = "left " + (travelMs / 1000) + "s cubic-bezier(.22,.65,.25,1),top " + (travelMs / 1000) + "s cubic-bezier(.22,.65,.25,1)";
         place(70 + Math.random() * Math.max(1, innerWidth - 140), Math.max(90, Math.min(innerHeight - 85, innerHeight * (yMin + Math.random() * (yMax-yMin)))));
         setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.remove("is-walking"); }, travelMs + 100);
-        sleepTimer = setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.add("is-sleeping"); }, 10000);
-        scheduleRoam(18000 + Math.random() * 14000);
+        sleepTimer = setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.add("is-sleeping"); }, petBehavior.sleepAfter);
+        scheduleRoam(nextRoamDelay());
       }, delay);
     }
 
@@ -358,7 +358,7 @@
         say("새로운 자리가 마음에 든다냥!");
         throwGlide();
       } else {
-        scheduleRoam(16000 + Math.random() * 10000);
+        scheduleRoam(nextRoamDelay());
       }
     }
     button.addEventListener("pointerup", release);
