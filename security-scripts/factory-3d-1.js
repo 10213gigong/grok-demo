@@ -1,5 +1,5 @@
 
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(THREE=>{
 (() => {
  const stage=document.getElementById("stage"),loading=document.getElementById("loading");
  const detail=document.getElementById("detail"),list=document.getElementById("equipmentList");
