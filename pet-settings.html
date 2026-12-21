@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>펫 설정 | Nexora</title>
+<meta name="description" content="Nexora 웹사이트에 표시되는 펫 캐릭터의 표시와 행동을 설정합니다.">
+<link rel="stylesheet" href="design-system.css">
+<style>
+.pet-page{max-width:1120px;margin:0 auto;padding:64px 24px 90px;color:var(--ink,#191b35)}
+.pet-hero{padding:38px;border-radius:24px;background:linear-gradient(120deg,#211d49,#5145a9);color:#fff;position:relative;overflow:hidden}
+.pet-hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff25;border-radius:50%;right:-45px;top:-100px;box-shadow:0 0 0 35px #ffffff0a,0 0 0 70px #ffffff08}
+.pet-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c9c4ff;font-weight:800}
+.pet-hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin:12px 0}
+.pet-hero p{max-width:650px;color:#dedcff;line-height:1.8;margin:0}
+.pet-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:22px;margin-top:24px;align-items:start}
+.pet-card{background:#fff;border:1px solid #e8e8f1;border-radius:18px;padding:24px;box-shadow:0 10px 35px #29245b0a}
+.pet-card h2{font-size:18px;margin:0 0 6px;letter-spacing:-.02em}
+.pet-sub{font-size:12px;color:#7b8094;margin:0 0 18px;line-height:1.7}
+.pet-control{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-top:1px solid #f0eff6}
+.pet-control:first-of-type{border-top:0}
+.pet-control strong{display:block;font-size:14px;color:#282943}
+.pet-control small{display:block;color:#85899b;font-size:11px;margin-top:4px;line-height:1.5}
+.pet-control input[type=checkbox]{width:20px;height:20px;accent-color:#6558e8;flex:none}
+.pet-control select{min-width:130px;padding:9px 11px;border:1px solid #deddeb;border-radius:9px;background:#fff;color:#292943;font:inherit;font-size:12px}
+.pet-preview{min-height:240px;border-radius:15px;background:radial-gradient(circle at 50% 42%,#fff 0,#f2f0ff 72%,#eae7ff 100%);display:grid;place-items:center;position:relative;overflow:hidden}
+.pet-preview:before,.pet-preview:after{content:"";position:absolute;border:1px solid #d9d4ff;border-radius:50%;width:170px;height:170px}
+.pet-preview:after{width:220px;height:220px}
+.pet-preview-cat{font-size:90px;z-index:1;filter:drop-shadow(0 12px 8px #39316a22);animation:petPreviewFloat 2.8s ease-in-out infinite}
+@keyframes petPreviewFloat{50%{transform:translateY(-9px) rotate(3deg)}}
+.pet-preview-label{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11px;color:#77758f;z-index:2}
+.pet-status{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f5f4ff;color:#5145b5;font-size:12px;line-height:1.6}
+.pet-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.pet-actions button{border:1px solid #ddd9f5;border-radius:10px;padding:10px 14px;background:#fff;color:#5145b5;font-weight:700;font-size:12px;cursor:pointer}
+.pet-actions button.primary{background:#5d52d8;border-color:#5d52d8;color:#fff}
+.pet-note{margin-top:18px;color:#85899a;font-size:11px;line-height:1.8}
+.pet-footer{padding:28px 24px;background:#17182f;color:#aeb0c5;text-align:center;font-size:11px}
+.pet-footer a{color:#e2e0ff;margin:0 8px}
+@media(max-width:760px){.pet-layout{grid-template-columns:1fr}.pet-page{padding:36px 16px 60px}.pet-hero{padding:28px 22px}.pet-card{padding:20px}}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="logo" href="concept-a.html">nexora<span>.</span></a><div class="links"><a href="concept-a.html">홈</a><a href="innovation-hub.html">Nexora Lab</a></div><a class="pill" href="contact.html">프로젝트 문의 ↗</a></nav>
+<main class="pet-page">
+<section class="pet-hero">
+<div class="pet-kicker">PERSONALIZE YOUR COMPANION</div>
+<h1>펫 설정</h1>
+<p>웹사이트를 돌아다니는 고양이의 표시 여부와 행동 방식을 조정할 수 있습니다. 설정은 현재 브라우저에 저장되며 다른 기기와 자동으로 동기화되지는 않습니다.</p>
+</section>
+<div class="pet-layout">
+<section class="pet-card">
+<h2>표시 및 행동</h2>
+<p class="pet-sub">변경 사항은 저장 즉시 웹사이트에 적용됩니다.</p>
+<label class="pet-control"><span><strong>펫 표시</strong><small>웹사이트 화면에 고양이를 표시합니다.</small></span><input type="checkbox" id="pet-enabled" checked></label>
+<label class="pet-control"><span><strong>자동 이동</strong><small>일정 시간마다 화면 안에서 다른 위치로 이동합니다.</small></span><input type="checkbox" id="pet-roam" checked></label>
+<label class="pet-control"><span><strong>말풍선</strong><small>클릭하거나 상호작용할 때 짧은 메시지를 표시합니다.</small></span><input type="checkbox" id="pet-bubble" checked></label>
+<label class="pet-control"><span><strong>이동 속도</strong><small>자동 이동 시 캐릭터가 이동하는 속도입니다.</small></span><select id="pet-speed"><option value="slow">느리게</option><option value="normal" selected>보통</option><option value="fast">빠르게</option></select></label>
+<label class="pet-control"><span><strong>캐릭터 크기</strong><small>화면에 표시되는 고양이의 크기입니다.</small></span><select id="pet-size"><option value="small">작게</option><option value="normal" selected>보통</option><option value="large">크게</option></select></label>
+<div class="pet-actions"><button class="primary" id="pet-reset" type="button">기본값으로 초기화</button><button id="pet-hide-now" type="button">이 페이지에서 숨기기</button></div>
+<p class="pet-note">참고: 개인정보 처리방침, 이용약관, 법적 고지 페이지에서는 펫이 자동으로 표시되지 않습니다. 브라우저의 동작 설정에서 애니메이션 줄이기를 사용 중이면 일부 움직임이 제한됩니다.</p>
+</section>
+<aside class="pet-card">
+<h2>미리보기</h2>
+<p class="pet-sub">현재 선택한 설정을 간단히 확인합니다.</p>
+<div class="pet-preview"><div class="pet-preview-cat" id="pet-preview-cat" aria-hidden="true">🐈</div><div class="pet-preview-label" id="pet-preview-label">보통 크기 · 자동 이동</div></div>
+<div class="pet-status" id="pet-status" role="status" aria-live="polite">설정이 이 브라우저에 저장됩니다.</div>
+</aside>
+</div>
+</main>
+<footer class="pet-footer">Nexora Consulting · <a href="privacy.html">개인정보 처리방침</a><a href="terms.html">이용약관</a><a href="legal.html">법적 고지</a></footer>
+<script src="playful-effects.js" defer></script>
+<script src="site-header.js" defer></script>
+<script src="site-tools.js" defer></script>
+<script src="pet-settings.js" defer></script>
+</body></html>
