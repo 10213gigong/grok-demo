@@ -112,8 +112,8 @@
     }
     function throwGlide() {
       cancelAnimationFrame(inertiaFrame);
-      let vx = Math.max(-1.25, Math.min(1.25, velocityX)) * 16;
-      let vy = Math.max(-1.25, Math.min(1.25, velocityY)) * 16;
+      let vx = Math.max(-0.55, Math.min(0.55, velocityX)) * 12;
+      let vy = Math.max(-0.55, Math.min(0.55, velocityY)) * 12;
       if (Math.hypot(vx, vy) < 3.2) {
         scheduleRoam(16000 + Math.random() * 10000);
         return;
@@ -151,9 +151,9 @@
         if (dragging || !cat.isConnected) return;
         cat.classList.remove("is-sleeping");
         cat.classList.add("is-walking");
-        cat.style.transition = "left 2.6s cubic-bezier(.22,.65,.25,1),top 2.6s cubic-bezier(.22,.65,.25,1)";
+        cat.style.transition = "left 3.3s cubic-bezier(.22,.65,.25,1),top 3.3s cubic-bezier(.22,.65,.25,1)";
         place(70 + Math.random() * Math.max(1, innerWidth - 140), Math.max(90, Math.min(innerHeight - 85, innerHeight * (.68 + Math.random() * .17))));
-        setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.remove("is-walking"); }, 2700);
+        setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.remove("is-walking"); }, 3400);
         sleepTimer = setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.add("is-sleeping"); }, 10000);
         scheduleRoam(18000 + Math.random() * 14000);
       }, delay);
@@ -181,7 +181,7 @@
         liftTimer = setTimeout(() => {
           if (dragging && lifted) { cat.classList.remove("is-lifting"); cat.classList.add("is-held"); }
         }, 480);
-      }, 130);
+      }, 380);
       button.setPointerCapture(pointerId);
       event.preventDefault();
     });
