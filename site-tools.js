@@ -59,7 +59,7 @@
   const overlay = document.createElement("div");
   overlay.id = "nx-search-overlay";
   overlay.setAttribute("aria-hidden", "true");
-  overlay.innerHTML = '<section class="nx-search-dialog" role="dialog" aria-modal="true" aria-label="사이트 통합 검색"><div class="nx-search-head"><span aria-hidden="true">⌕</span><input id="nx-search-input" type="search" aria-label="검색어 입력" placeholder="페이지와 내용을 검색하세요..." autocomplete="off"><kbd aria-hidden="true">ESC</kbd></div><div id="nx-search-results" aria-label="검색 결과"></div></section>';
+  overlay.innerHTML = '<section class="nx-search-dialog" role="dialog" aria-modal="true" aria-label="사이트 통합 검색"><div class="nx-search-head"><span aria-hidden="true">⌕</span><input id="nx-search-input" type="search" aria-label="검색어 입력" placeholder="페이지와 내용을 검색하세요..." autocomplete="off"><kbd aria-hidden="true">ESC</kbd></div><div id="nx-search-results" role="listbox" aria-label="검색 결과" aria-live="polite"></div></section>';
   document.body.appendChild(overlay);
   const settings = document.createElement("section");
   settings.id = "nx-settings-panel";
