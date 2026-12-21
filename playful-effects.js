@@ -2,41 +2,48 @@
   if (window.__nexoraPlayfulLoaded) return;
   window.__nexoraPlayfulLoaded = true;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   const style = document.createElement("style");
   style.id = "nexora-playful-effects";
   style.textContent = [
-    '@media (hover:hover) and (pointer:fine){body,a,button{cursor:none!important}input,textarea,select,[contenteditable="true"]{cursor:auto!important}#nx-cursor{position:fixed;left:0;top:0;width:32px;height:32px;border:1px solid rgba(101,88,232,.72);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(151,139,255,.25) 48%,rgba(101,88,232,.1));box-shadow:0 0 16px rgba(101,88,232,.18);pointer-events:none;z-index:10060;transform:translate3d(-100px,-100px,0) translate(-50%,-50%);will-change:transform;transition:width .12s,height .12s,border-radius .12s,background .12s}#nx-cursor:after{content:"";position:absolute;width:5px;height:5px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#6558e8}#nx-cursor.is-hover{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,rgba(130,117,255,.25),rgba(75,214,194,.2))}#nx-cursor.is-down{width:23px;height:23px}}',
-    '#nx-cat-wrap{position:fixed;left:76vw;top:78vh;width:104px;height:104px;z-index:10055;pointer-events:none;transform:translate(-50%,-50%);will-change:left,top;user-select:none;-webkit-user-select:none}',
-    '#nx-cat-character{position:absolute;inset:0;display:grid;place-items:center;filter:drop-shadow(0 7px 6px rgba(25,27,53,.16));transform-origin:50% 82%;transition:transform .24s ease,filter .24s ease}',
-    '#nx-cat-wrap.is-lifting #nx-cat-character{animation:nx-cat-pickup .42s cubic-bezier(.2,.85,.25,1) both;filter:drop-shadow(0 16px 10px rgba(25,27,53,.2))}',
-    '#nx-cat-wrap.is-held #nx-cat-character{animation:nx-cat-held 1.35s ease-in-out infinite;filter:drop-shadow(0 15px 9px rgba(25,27,53,.19))}',
-    '#nx-cat-wrap.is-dropping #nx-cat-character{animation:nx-cat-drop .38s cubic-bezier(.2,.7,.25,1) both}',
-    '#nx-cat-wrap.is-lifting #nx-cat-character .cat-tail,#nx-cat-wrap.is-held #nx-cat-character .cat-tail{animation-duration:.8s}',
-    '#nx-cat-wrap.is-lifting #nx-cat-character .cat-body{animation:nx-cat-body-lift .42s ease-out both}',
-    '#nx-cat-wrap.is-held #nx-cat-character .cat-body{animation:nx-cat-body-held 1.35s ease-in-out infinite}',
-    '#nx-cat-character svg{width:104px;height:104px;overflow:visible}',
-    '#nx-cat-button{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;pointer-events:auto;cursor:grab!important;touch-action:none;user-select:none;-webkit-user-select:none}',
-    '#nx-cat-wrap.is-dragging{z-index:10070}#nx-cat-wrap.is-dragging #nx-cat-button{cursor:grabbing!important}#nx-cat-wrap.is-dragging #nx-cat-character svg{animation:none}',
-    '#nx-cat-character .cat-tail{transform-origin:28px 70px;animation:nx-cat-tail 2.2s ease-in-out infinite}#nx-cat-character .cat-body{transform-origin:55px 69px;animation:nx-cat-breathe 2.8s ease-in-out infinite}#nx-cat-character .cat-blink{transform-origin:center;animation:nx-cat-blink 4.8s infinite}',
-    '#nx-cat-bubble{position:absolute;left:50%;bottom:94px;transform:translateX(-50%);min-width:148px;max-width:220px;padding:10px 13px;border-radius:13px 13px 13px 3px;background:#fff;border:1px solid #e7e4ff;box-shadow:0 8px 28px rgba(30,28,70,.13);font:700 11px/1.55 Inter,Pretendard,"Noto Sans KR",sans-serif;color:#34334f;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s;pointer-events:none;text-align:center}#nx-cat-wrap.talking #nx-cat-bubble{opacity:1;visibility:visible;transform:translateX(-50%) translateY(-5px)}',
-    '#nx-cat-hide{position:absolute;right:0;top:0;width:20px;height:20px;border:0;border-radius:50%;background:#282747;color:#fff;font-size:12px;line-height:20px;padding:0;cursor:pointer!important;pointer-events:auto}',
-    '@keyframes nx-cat-tail{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(13deg)}}@keyframes nx-cat-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8px)}}@keyframes nx-cat-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}',
-    '@keyframes nx-cat-pickup{0%{transform:translateY(0) rotate(0) scale(1)}18%{transform:translateY(4px) rotate(2deg) scale(.96,.94)}48%{transform:translateY(-17px) rotate(-5deg) scale(1.07,1.04)}72%{transform:translateY(-11px) rotate(3deg) scale(1.03)}100%{transform:translateY(-13px) rotate(0) scale(1.04)}}',
-    '@keyframes nx-cat-held{0%,100%{transform:translateY(-12px) rotate(-2deg) scale(1.035)}25%{transform:translateY(-16px) rotate(1.5deg) scale(1.045)}55%{transform:translateY(-10px) rotate(2deg) scale(1.03)}78%{transform:translateY(-15px) rotate(-1deg) scale(1.04)}}',
-    '@keyframes nx-cat-drop{0%{transform:translateY(-13px) rotate(0) scale(1.04)}55%{transform:translateY(3px) rotate(2deg) scale(1.08,.91)}78%{transform:translateY(-2px) rotate(-1deg) scale(.98,1.03)}100%{transform:translateY(0) rotate(0) scale(1)}}',
-    '@keyframes nx-cat-body-lift{0%{transform:translateY(0) scale(1)}35%{transform:translateY(2px) scale(.97,.94)}100%{transform:translateY(-1px) scale(1.02,1.03)}}',
-    '@keyframes nx-cat-body-held{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5px) scale(1.01,1.015)}}',
-    '@media(max-width:700px){#nx-cat-wrap{width:82px;height:82px}#nx-cat-character svg{width:82px;height:82px}#nx-cat-bubble{min-width:130px}}',
-    '@media(prefers-reduced-motion:reduce){#nx-cat-wrap,#nx-cat-character,#nx-cat-character svg{transition:none!important;animation:none!important}#nx-cat-character .cat-tail,#nx-cat-character .cat-body,#nx-cat-character .cat-blink{animation:none!important}#nx-cursor{display:none!important}body,a,button{cursor:auto!important}}'
+    '@media (hover:hover) and (pointer:fine){body,a,button{cursor:none!important}input,textarea,select,[contenteditable="true"]{cursor:auto!important}#nx-cursor{position:fixed;left:0;top:0;width:30px;height:30px;border:1px solid rgba(101,88,232,.7);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(151,139,255,.22) 50%,rgba(101,88,232,.08));box-shadow:0 0 15px rgba(101,88,232,.16);pointer-events:none;z-index:10060;transform:translate3d(-100px,-100px,0) translate(-50%,-50%);will-change:transform;transition:width .14s,height .14s,border-radius .14s,background .14s;opacity:0}#nx-cursor:after{content:"";position:absolute;width:5px;height:5px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#6558e8}#nx-cursor.is-hover{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,rgba(130,117,255,.24),rgba(75,214,194,.18))}#nx-cursor.is-down{width:22px;height:22px}}',
+    '#nx-cat-wrap{position:fixed;left:76vw;top:78vh;width:116px;height:116px;z-index:10055;pointer-events:none;transform:translate(-50%,-50%);user-select:none;-webkit-user-select:none;touch-action:none}',
+    '#nx-cat-character{position:absolute;inset:0;display:grid;place-items:center;transform-origin:50% 78%;filter:drop-shadow(0 8px 7px rgba(31,28,57,.15));pointer-events:none}',
+    '#nx-cat-character svg{width:116px;height:116px;overflow:visible;display:block}',
+    '#nx-cat-button{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;pointer-events:auto;cursor:grab!important;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}',
+    '#nx-cat-button:focus-visible{outline:2px solid #8175ef;outline-offset:2px;border-radius:50%}',
+    '#nx-cat-wrap.is-dragging{z-index:10070}#nx-cat-wrap.is-dragging #nx-cat-button{cursor:grabbing!important}',
+    '#nx-cat-wrap.is-lifting #nx-cat-character{animation:nx-pickup .48s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 17px 12px rgba(31,28,57,.22))}',
+    '#nx-cat-wrap.is-held #nx-cat-character{animation:nx-held .9s ease-in-out infinite;filter:drop-shadow(0 16px 11px rgba(31,28,57,.2))}',
+    '#nx-cat-wrap.is-dropping #nx-cat-character{animation:nx-land .46s cubic-bezier(.2,.75,.25,1) both}',
+    '#nx-cat-wrap.is-walking #nx-cat-character{animation:nx-walk-bob .34s ease-in-out infinite alternate}',
+    '#nx-cat-wrap.is-sleeping #nx-cat-character{animation:nx-sleep .8s ease-in-out infinite alternate;transform-origin:50% 85%}',
+    '#nx-cat-wrap.is-petting #nx-cat-character{animation:nx-purr .22s ease-in-out 4}',
+    '#nx-cat-wrap.is-lifting .cat-legs,#nx-cat-wrap.is-held .cat-legs{animation:nx-legs-dangle .55s ease-in-out infinite alternate;transform-origin:55px 75px}',
+    '#nx-cat-wrap.is-lifting .cat-tail,#nx-cat-wrap.is-held .cat-tail{animation:nx-tail-air .8s ease-in-out infinite alternate}',
+    '#nx-cat-wrap.is-lifting .cat-body,#nx-cat-wrap.is-held .cat-body{animation:nx-body-air .8s ease-in-out infinite alternate;transform-origin:55px 68px}',
+    '#nx-cat-wrap.is-walking .cat-legs{animation:nx-steps .34s ease-in-out infinite alternate;transform-origin:55px 82px}',
+    '#nx-cat-wrap.is-walking .cat-tail{animation:nx-tail-walk .42s ease-in-out infinite alternate}',
+    '#nx-cat-wrap.is-sleeping .cat-eyes-open{opacity:0}#nx-cat-wrap.is-sleeping .cat-eyes-sleep{opacity:1}',
+    '#nx-cat-wrap.is-petting .cat-eyes-open{opacity:0}#nx-cat-wrap.is-petting .cat-eyes-happy{opacity:1}#nx-cat-wrap.is-petting .cat-heart{opacity:1;animation:nx-heart 1s ease-out both}',
+    '#nx-cat-wrap.is-lifting .cat-shadow,#nx-cat-wrap.is-held .cat-shadow{opacity:.45;transform:scale(.78)}',
+    '.cat-shadow{transform-origin:55px 100px;transition:transform .3s,opacity .3s}.cat-tail{transform-origin:30px 72px;animation:nx-tail-idle 2.4s ease-in-out infinite}.cat-body{transform-origin:55px 72px;animation:nx-breathe 3s ease-in-out infinite}.cat-blink{transform-origin:center;animation:nx-blink 5.2s infinite}.cat-eyes-sleep,.cat-eyes-happy{opacity:0}.cat-heart{opacity:0;transform-origin:82px 27px}',
+    '#nx-cat-bubble{position:absolute;left:50%;bottom:105px;transform:translate(-50%,5px);min-width:145px;max-width:215px;padding:10px 13px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.97);border:1px solid #e8e4ff;box-shadow:0 9px 30px rgba(30,28,70,.14);font:600 11px/1.55 Inter,Pretendard,"Noto Sans KR",sans-serif;color:#34334f;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s;pointer-events:none;text-align:center;backdrop-filter:blur(8px)}#nx-cat-wrap.talking #nx-cat-bubble{opacity:1;visibility:visible;transform:translate(-50%,0)}',
+    '#nx-cat-hide{position:absolute;right:2px;top:2px;width:21px;height:21px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:#302d50;color:#fff;font-size:13px;line-height:19px;padding:0;cursor:pointer!important;pointer-events:auto;opacity:0;transition:opacity .2s}#nx-cat-wrap:hover #nx-cat-hide,#nx-cat-wrap.talking #nx-cat-hide{opacity:1}',
+    '@keyframes nx-blink{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.08)}}@keyframes nx-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5px) scale(1.008,1.012)}}@keyframes nx-tail-idle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(13deg)}}@keyframes nx-tail-walk{from{transform:rotate(-12deg)}to{transform:rotate(15deg)}}@keyframes nx-tail-air{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}@keyframes nx-tail-sleep{from{transform:rotate(-3deg)}to{transform:rotate(7deg)}}',
+    '@keyframes nx-pickup{0%{transform:translateY(0) rotate(0) scale(1)}22%{transform:translateY(4px) rotate(3deg) scale(.94,.92)}55%{transform:translateY(-18px) rotate(-6deg) scale(1.08,1.04)}78%{transform:translateY(-12px) rotate(3deg) scale(1.03)}100%{transform:translateY(-15px) rotate(0) scale(1.045)}}@keyframes nx-held{0%,100%{transform:translateY(-14px) rotate(-2deg) scale(1.04)}50%{transform:translateY(-18px) rotate(2deg) scale(1.045)}}@keyframes nx-land{0%{transform:translateY(-15px) scale(1.04)}48%{transform:translateY(5px) scale(1.1,.88)}72%{transform:translateY(-3px) scale(.97,1.04)}100%{transform:translateY(0) scale(1)}}',
+    '@keyframes nx-body-air{from{transform:rotate(-2deg) scale(.98,1.02)}to{transform:rotate(2deg) scale(1.02,.98)}}@keyframes nx-legs-dangle{from{transform:rotate(-3deg) translateY(0)}to{transform:rotate(4deg) translateY(2px)}}@keyframes nx-steps{from{transform:translateY(-1px) rotate(-2deg)}to{transform:translateY(2px) rotate(2deg)}}@keyframes nx-walk-bob{from{transform:translateY(-1px)}to{transform:translateY(2px)}}@keyframes nx-sleep{from{transform:rotate(-2deg) translateY(1px)}to{transform:rotate(2deg) translateY(2px)}}@keyframes nx-purr{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-2deg)}75%{transform:translateY(-2px) rotate(2deg)}}@keyframes nx-heart{0%{transform:translateY(5px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translateY(-15px) scale(1);opacity:0}}',
+    '@media(max-width:700px){#nx-cat-wrap{width:92px;height:92px}#nx-cat-character svg{width:92px;height:92px}#nx-cat-bubble{min-width:128px}}',
+    '@media(prefers-reduced-motion:reduce){#nx-cat-wrap,#nx-cat-character,#nx-cat-character svg{transition:none!important;animation:none!important}#nx-cat-character *{animation:none!important}#nx-cursor{display:none!important}body,a,button{cursor:auto!important}}'
   ].join("");
   document.head.appendChild(style);
 
   function initializeCursor() {
+    if (!finePointer || reducedMotion) return;
     const cursor = document.createElement("div");
     cursor.id = "nx-cursor";
     cursor.setAttribute("aria-hidden", "true");
     document.body.appendChild(cursor);
-    if (!window.matchMedia("(hover:hover) and (pointer:fine)").matches || reducedMotion) return;
     document.addEventListener("pointermove", event => {
       cursor.style.transform = "translate3d(" + event.clientX + "px," + event.clientY + "px,0) translate(-50%,-50%)";
       cursor.style.opacity = "1";
@@ -52,128 +59,135 @@
   function initializeCat() {
     const cat = document.createElement("div");
     cat.id = "nx-cat-wrap";
-    cat.innerHTML = '<div id="nx-cat-bubble" role="status">잡았다냥! 원하는 곳으로 옮겨 주세요.</div>' +
-      '<div id="nx-cat-character" aria-hidden="true">' +
-      '<svg viewBox="0 0 110 110"><ellipse cx="55" cy="99" rx="28" ry="5" fill="#202044" opacity=".13"/>' +
-      '<path class="cat-tail" d="M29 76C10 79 8 62 17 52C22 46 31 49 28 57C26 62 21 62 20 58" fill="none" stroke="#8b817d" stroke-width="10" stroke-linecap="round"/>' +
-      '<g class="cat-body"><path d="M31 73C25 59 29 49 37 44C48 37 68 38 78 48C85 56 84 72 78 86L70 94H39L31 84Z" fill="#b8b0aa" stroke="#77716e" stroke-width="2"/>' +
-      '<path d="M40 75C45 67 65 67 72 76L73 94H39Z" fill="#eee6dc"/>' +
-      '<path d="M29 35L27 9Q28 5 33 10L48 24Q55 22 62 24L78 10Q83 7 84 13L81 39" fill="#b8b0aa" stroke="#77716e" stroke-width="2.5" stroke-linejoin="round"/>' +
-      '<path d="M34 29L33 16L45 27Z" fill="#d99a9c"/><path d="M75 28L80 16L80 32Z" fill="#d99a9c"/>' +
-      '<path d="M30 48C32 33 43 27 56 27C70 27 81 36 82 49C83 64 72 73 56 73C40 73 28 63 30 48Z" fill="#d1c9c1" stroke="#77716e" stroke-width="2"/>' +
-      '<path d="M33 43Q43 35 49 39M64 39Q73 35 80 44" fill="none" stroke="#8b817d" stroke-width="3" stroke-linecap="round"/>' +
-      '<g class="cat-blink"><ellipse cx="44" cy="49" rx="3.4" ry="4.5" fill="#292637"/><ellipse cx="68" cy="49" rx="3.4" ry="4.5" fill="#292637"/><circle cx="45" cy="47.5" r="1" fill="#fff"/><circle cx="69" cy="47.5" r="1" fill="#fff"/></g>' +
-      '<path d="M52 57Q56 53 60 57Q58 62 56 62Q53 61 52 57Z" fill="#bd777d"/><path d="M56 62Q52 67 48 64M56 62Q60 67 64 64" fill="none" stroke="#62575a" stroke-width="1.5" stroke-linecap="round"/>' +
-      '<path d="M42 58L24 55M42 62L24 64M70 58L88 55M70 62L88 64" fill="none" stroke="#8a817d" stroke-width="1.4" stroke-linecap="round"/>' +
-      '<path d="M39 87Q34 92 39 96H49Q52 91 47 87M64 87Q59 92 64 96H75Q78 91 72 87" fill="#eee6dc" stroke="#77716e" stroke-width="1.5"/>' +
-      '<path d="M49 93L53 93M69 93L73 93" stroke="#b9aeb0" stroke-width="1.5" stroke-linecap="round"/></g>' +
-      '<path d="M32 72Q55 80 80 72" fill="none" stroke="#6558e8" stroke-width="5" stroke-linecap="round"/><path d="M53 76L56 82L60 76" fill="#f2c96b" stroke="#d5a94e" stroke-width="1"/></svg></div>' +
-      '<button id="nx-cat-button" type="button" aria-label="고양이를 잡아 끌어 이동하기" title="클릭한 채 끌어 이동하세요"></button>' +
+    cat.innerHTML =
+      '<div id="nx-cat-bubble" role="status">꾹 누른 뒤 끌어 올려 보세요.</div>' +
+      '<div id="nx-cat-character" aria-hidden="true"><svg viewBox="0 0 112 112" role="img" aria-label="회색 고양이">' +
+      '<defs><linearGradient id="nx-fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2d9d1"/><stop offset=".55" stop-color="#b9aea6"/><stop offset="1" stop-color="#918780"/></linearGradient><linearGradient id="nx-face" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f1e9e0"/><stop offset="1" stop-color="#c9beb5"/></linearGradient><linearGradient id="nx-belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ee"/><stop offset="1" stop-color="#e8dcd0"/></linearGradient><filter id="nx-soft"><feGaussianBlur stdDeviation="1.8"/></filter></defs>' +
+      '<ellipse class="cat-shadow" cx="56" cy="101" rx="28" ry="5" fill="#24213f" opacity=".16" filter="url(#nx-soft)"/>' +
+      '<path class="cat-tail" d="M34 78C17 84 11 72 16 61C20 52 31 53 31 61C31 66 25 68 23 63" fill="none" stroke="#9c9189" stroke-width="10" stroke-linecap="round"/>' +
+      '<path d="M34 78C17 84 11 72 16 61C20 52 31 53 31 61" fill="none" stroke="#d0c5bc" stroke-width="3" stroke-linecap="round" opacity=".45"/>' +
+      '<g class="cat-body"><path d="M29 69C29 54 39 45 55 45C73 45 83 57 83 74L79 91Q77 97 69 97H39Q31 96 29 87Z" fill="url(#nx-fur)" stroke="#887e77" stroke-width="1.5"/>' +
+      '<path d="M40 68C43 60 66 58 73 70L75 91Q72 96 65 96H44Q38 92 40 68Z" fill="url(#nx-belly)" opacity=".96"/><path d="M35 81Q56 88 78 80" fill="none" stroke="#a79b93" stroke-width="1.4" opacity=".45"/>' +
+      '<g class="cat-legs"><path d="M37 82Q32 91 36 97Q39 100 49 98Q53 96 48 90L47 81Z" fill="#cfc4bb" stroke="#8c817a" stroke-width="1.3"/><path d="M63 81L62 92Q59 98 68 99H77Q82 97 77 91L75 80Z" fill="#cfc4bb" stroke="#8c817a" stroke-width="1.3"/><path d="M37 95Q42 97 49 95M66 96Q72 98 78 95" fill="none" stroke="#a99c93" stroke-width="1.2" stroke-linecap="round"/></g>' +
+      '<path d="M34 40L29 12Q29 7 34 11L51 27Q57 25 63 27L79 11Q84 8 84 14L80 43" fill="url(#nx-fur)" stroke="#887e77" stroke-width="1.8" stroke-linejoin="round"/><path d="M35 29L33 17L46 29Q40 29 35 29ZM76 29L81 17L80 31Q78 29 76 29Z" fill="#d9939c"/><path d="M36 17L38 27M78 17L77 27" stroke="#f5e8df" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>' +
+      '<path d="M30 48C31 34 42 28 56 28C71 28 82 37 82 51C82 66 72 75 56 75C40 75 29 64 30 48Z" fill="url(#nx-face)" stroke="#887e77" stroke-width="1.6"/><path d="M32 43Q39 35 48 37M64 37Q74 34 80 44" fill="none" stroke="#a69a91" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<g class="cat-blink cat-eyes-open"><ellipse cx="44" cy="49" rx="3.7" ry="5" fill="#343044"/><ellipse cx="68" cy="49" rx="3.7" ry="5" fill="#343044"/><ellipse cx="45" cy="47" rx="1.2" ry="1.5" fill="#fff"/><ellipse cx="69" cy="47" rx="1.2" ry="1.5" fill="#fff"/></g>' +
+      '<g class="cat-eyes-sleep" fill="none" stroke="#62575b" stroke-width="2" stroke-linecap="round"><path d="M39 50Q44 54 49 50M63 50Q68 54 73 50"/></g><g class="cat-eyes-happy" fill="none" stroke="#62575b" stroke-width="2" stroke-linecap="round"><path d="M39 50Q44 44 49 50M63 50Q68 44 73 50"/></g>' +
+      '<ellipse cx="35" cy="58" rx="5" ry="2.8" fill="#e9a9aa" opacity=".48"/><ellipse cx="77" cy="58" rx="5" ry="2.8" fill="#e9a9aa" opacity=".48"/><path d="M52 57Q56 53 60 57Q58 62 56 62Q53 61 52 57Z" fill="#c77e87"/><path d="M56 62Q52 67 48 64M56 62Q60 67 64 64" fill="none" stroke="#6e5d60" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<path d="M42 59L25 56M42 63L25 65M70 59L87 56M70 63L87 65" fill="none" stroke="#8f847d" stroke-width="1.15" stroke-linecap="round"/><path d="M31 74Q55 82 81 73" fill="none" stroke="#6558e8" stroke-width="5" stroke-linecap="round"/><path d="M52 77L56 84L61 77" fill="#f2cc76" stroke="#d5a94e" stroke-width="1"/><circle class="cat-heart" cx="84" cy="26" r="5" fill="#ef8caa"/></g></svg></div>' +
+      '<button id="nx-cat-button" type="button" aria-label="고양이를 길게 눌러 들어 올리고 끌어 이동하기" title="길게 누른 뒤 끌어 이동하세요"></button>' +
       '<button id="nx-cat-hide" type="button" aria-label="고양이 숨기기" title="고양이 숨기기">×</button>';
     document.body.appendChild(cat);
 
     const button = cat.querySelector("#nx-cat-button");
     const hide = cat.querySelector("#nx-cat-hide");
     const bubble = cat.querySelector("#nx-cat-bubble");
-    const messages = ["잡았다냥! 원하는 곳으로 옮겨 주세요.","여기가 마음에 든다냥.","웹사이트 구경 중이다냥.","잠깐 쉬었다 갈게요.","마우스로 잡아서 움직여 보세요."];
-    let x = Math.min(window.innerWidth - 65, Math.max(65, window.innerWidth * .76));
-    let y = Math.min(window.innerHeight - 65, Math.max(65, window.innerHeight * .78));
-    let dragging = false;
-    let moved = false;
-    let pointerId = null;
-    let offsetX = 0;
-    let offsetY = 0;
-    let startPointerX = 0;
-    let startPointerY = 0;
-    let roamTimer = null;
-    let messageTimer = null;
+    const character = cat.querySelector("#nx-cat-character");
+    const messages = ["여기가 마음에 든다냥.","쓰다듬어 주셔서 고맙다냥.","잠깐 쉬었다 갈게요.","오늘도 홈페이지 구경 중!","꾹 누르면 나를 옮길 수 있다냥."];
+    let x = Math.min(innerWidth - 66, Math.max(66, innerWidth * .76));
+    let y = Math.min(innerHeight - 66, Math.max(66, innerHeight * .78));
+    let dragging = false, moved = false, lifted = false, pointerId = null;
+    let offsetX = 0, offsetY = 0, startX = 0, startY = 0;
+    let holdTimer = 0, liftTimer = 0, dropTimer = 0, roamTimer = 0, messageTimer = 0, sleepTimer = 0;
+    let lastX = x;
 
-    function place(nextX, nextY) {
+    function place(nx, ny) {
       const half = cat.offsetWidth / 2;
-      x = Math.max(half, Math.min(window.innerWidth - half, nextX));
-      y = Math.max(half, Math.min(window.innerHeight - half, nextY));
+      x = Math.max(half, Math.min(innerWidth - half, nx));
+      y = Math.max(half, Math.min(innerHeight - half, ny));
       cat.style.left = x + "px";
       cat.style.top = y + "px";
+      if (Math.abs(x - lastX) > 1) character.style.transform = "scaleX(" + (x >= lastX ? 1 : -1) + ")";
+      lastX = x;
     }
     function say(message) {
       bubble.textContent = message || messages[Math.floor(Math.random() * messages.length)];
       cat.classList.add("talking");
       clearTimeout(messageTimer);
-      messageTimer = window.setTimeout(() => cat.classList.remove("talking"), 2600);
+      messageTimer = setTimeout(() => cat.classList.remove("talking"), 2500);
     }
     function scheduleRoam(delay) {
       clearTimeout(roamTimer);
+      clearTimeout(sleepTimer);
       if (reducedMotion || dragging || !cat.isConnected) return;
-      roamTimer = window.setTimeout(() => {
-        const bottom = Math.random() < .65;
-        const nextX = bottom ? 65 + Math.random() * Math.max(1, window.innerWidth - 130) : (Math.random() < .5 ? 65 : window.innerWidth - 65);
-        const nextY = bottom ? window.innerHeight - 65 - Math.random() * 30 : Math.max(90, Math.min(window.innerHeight - 90, y + (Math.random() - .5) * 130));
-        cat.style.transition = "left 2.8s cubic-bezier(.2,.7,.25,1),top 2.8s cubic-bezier(.2,.7,.25,1)";
-        place(nextX, nextY);
-        scheduleRoam(16000 + Math.random() * 12000);
+      roamTimer = setTimeout(() => {
+        if (dragging || !cat.isConnected) return;
+        cat.classList.remove("is-sleeping");
+        cat.classList.add("is-walking");
+        cat.style.transition = "left 2.6s cubic-bezier(.22,.65,.25,1),top 2.6s cubic-bezier(.22,.65,.25,1)";
+        place(70 + Math.random() * Math.max(1, innerWidth - 140), Math.max(90, Math.min(innerHeight - 85, innerHeight * (.68 + Math.random() * .17))));
+        setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.remove("is-walking"); }, 2700);
+        sleepTimer = setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.add("is-sleeping"); }, 10000);
+        scheduleRoam(18000 + Math.random() * 14000);
       }, delay);
     }
 
     button.addEventListener("pointerdown", event => {
       if (event.button !== 0 && event.pointerType === "mouse") return;
-      dragging = true;
-      moved = false;
-      pointerId = event.pointerId;
+      clearTimeout(holdTimer); clearTimeout(liftTimer); clearTimeout(dropTimer); clearTimeout(roamTimer);
+      dragging = true; moved = false; lifted = false; pointerId = event.pointerId;
       const rect = cat.getBoundingClientRect();
       offsetX = event.clientX - (rect.left + rect.width / 2);
       offsetY = event.clientY - (rect.top + rect.height / 2);
-      startPointerX = event.clientX;
-      startPointerY = event.clientY;
-      clearTimeout(roamTimer);
-      cat.classList.remove("is-dropping","is-held");
-      cat.classList.add("is-lifting","is-dragging");
+      startX = event.clientX; startY = event.clientY;
+      cat.classList.remove("is-sleeping","is-walking","is-dropping","is-petting","is-held","is-lifting");
+      cat.classList.add("is-dragging");
       cat.style.transition = "none";
-      window.setTimeout(() => {
-        if (dragging && cat.isConnected) {
-          cat.classList.remove("is-lifting");
-          cat.classList.add("is-held");
-        }
-      }, 430);
+      holdTimer = setTimeout(() => {
+        if (!dragging) return;
+        lifted = true;
+        cat.classList.add("is-lifting");
+        liftTimer = setTimeout(() => {
+          if (dragging && lifted) { cat.classList.remove("is-lifting"); cat.classList.add("is-held"); }
+        }, 480);
+      }, 130);
       button.setPointerCapture(pointerId);
       event.preventDefault();
     });
     button.addEventListener("pointermove", event => {
       if (!dragging || event.pointerId !== pointerId) return;
-      const nextX = event.clientX - offsetX;
-      const nextY = event.clientY - offsetY;
-      if (Math.hypot(event.clientX - startPointerX, event.clientY - startPointerY) > 4) moved = true;
-      place(nextX, nextY);
+      if (Math.hypot(event.clientX - startX, event.clientY - startY) > 5) {
+        moved = true;
+        if (!lifted) {
+          lifted = true; clearTimeout(holdTimer);
+          cat.classList.add("is-lifting");
+          liftTimer = setTimeout(() => {
+            if (dragging && lifted) { cat.classList.remove("is-lifting"); cat.classList.add("is-held"); }
+          }, 480);
+        }
+      }
+      if (moved) place(event.clientX - offsetX, event.clientY - offsetY);
     });
     function release(event) {
       if (!dragging || (event && event.pointerId !== pointerId)) return;
-      dragging = false;
+      dragging = false; clearTimeout(holdTimer); clearTimeout(liftTimer);
       cat.classList.remove("is-dragging","is-lifting","is-held");
-      cat.classList.add("is-dropping");
-      cat.style.transition = "left .18s ease-out,top .18s ease-out";
-      window.setTimeout(() => cat.classList.remove("is-dropping"), 400);
-      if (moved) say("좋은 자리다냥!");
+      if (lifted) {
+        cat.classList.add("is-dropping");
+        cat.style.transition = "left .2s ease-out,top .2s ease-out";
+        clearTimeout(dropTimer);
+        dropTimer = setTimeout(() => cat.classList.remove("is-dropping"), 470);
+      } else if (!moved) {
+        cat.classList.add("is-petting");
+        setTimeout(() => cat.classList.remove("is-petting"), 950);
+        say("고르릉… 기분이 좋다냥.");
+      }
       pointerId = null;
-      scheduleRoam(18000 + Math.random() * 10000);
+      if (moved) say("새로운 자리가 마음에 든다냥!");
+      scheduleRoam(16000 + Math.random() * 10000);
     }
     button.addEventListener("pointerup", release);
     button.addEventListener("pointercancel", release);
     button.addEventListener("click", event => {
-      if (moved) {
-        event.preventDefault();
-        event.stopPropagation();
-        moved = false;
-        return;
-      }
-      say();
+      if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; }
     });
     hide.addEventListener("click", () => {
-      clearTimeout(roamTimer);
-      clearTimeout(messageTimer);
-      cat.remove();
+      clearTimeout(roamTimer); clearTimeout(holdTimer); clearTimeout(liftTimer); clearTimeout(dropTimer);
+      clearTimeout(messageTimer); clearTimeout(sleepTimer); cat.remove();
     });
     window.addEventListener("resize", () => place(x, y));
     place(x, y);
-    scheduleRoam(12000 + Math.random() * 8000);
+    scheduleRoam(11000 + Math.random() * 7000);
   }
 
   initializeCursor();
