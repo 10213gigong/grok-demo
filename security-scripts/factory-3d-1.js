@@ -94,7 +94,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   document.querySelectorAll(".equip-btn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));
   const d=descriptions[id];if(!d)return;
   detail.innerHTML='<div class="eyebrow">EQUIPMENT INFORMATION</div><h3>'+d.name+'</h3><p>'+d.role+'</p><dl><dt>설비 유형</dt><dd>'+d.type+'</dd><dt>배치 구역</dt><dd>'+d.location+'</dd><dt>공정 흐름</dt><dd>'+d.process+'</dd></dl>';
-  clickable.forEach(g=>{g.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive)o.material.emissive.set(g.userData.equipmentId===id?"#39306d":"#000000");});});
+  clickable.forEach(g=>{g.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive)o.material.emissive.set(g.userData.equipmentId===id?"#39306d":"#000000");o.material.emissiveIntensity=g.userData.equipmentId===id ? 0.55 : 0;});});
  }
  function animate(){raf=requestAnimationFrame(animate);if(autoRotate&&!dragging){theta+=.0018;updateCamera();}renderer.render(scene,camera);}
  try{
@@ -109,10 +109,25 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  renderer?.domElement.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)pointerMoved=true;theta-=dx*.006;phi=Math.max(.25,Math.min(1.48,phi+dy*.006));lastX=e.clientX;lastY=e.clientY;updateCamera();});
  renderer?.domElement.addEventListener("pointerup",e=>{if(!dragging)return;dragging=false;if(!pointerMoved){const rect=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,true);let node=hits[0]?.object;while(node&&!node.userData.equipmentId)node=node.parent;if(node)select(node.userData.equipmentId);}});
  renderer?.domElement.addEventListener("wheel",e=>{e.preventDefault();radius=Math.max(9,Math.min(32,radius+e.deltaY*.012));updateCamera();},{passive:false});
+ renderer?.domElement.addEventListener("pointercancel",()=>{dragging=false;});
+ renderer?.domElement.addEventListener("keydown",e=>{
+  const step=.12;
+  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","+","=","-","Home"].includes(e.key))e.preventDefault();
+  if(e.key==="ArrowLeft")theta-=step;
+  else if(e.key==="ArrowRight")theta+=step;
+  else if(e.key==="ArrowUp")phi=Math.max(.25,phi-step);
+  else if(e.key==="ArrowDown")phi=Math.min(1.48,phi+step);
+  else if(e.key==="+"||e.key==="=")radius=Math.max(9,radius-1.5);
+  else if(e.key==="-")radius=Math.min(32,radius+1.5);
+  else if(e.key==="Home"){theta=Math.PI/4;phi=1.08;radius=20;target.set(0,1.3,0);}
+  updateCamera();
+ });
  list.addEventListener("click",e=>{const btn=e.target.closest("[data-id]");if(btn)select(btn.dataset.id);});
  document.getElementById("resetView").addEventListener("click",()=>{theta=Math.PI/4;phi=1.08;radius=20;target.set(0,1.3,0);updateCamera();});
  document.getElementById("tourStep").addEventListener("click",e=>{tourIndex=(tourIndex+1)%tourOrder.length;const id=tourOrder[tourIndex],group=clickable.find(g=>g.userData.equipmentId===id);if(group){select(id);target.set(group.position.x,1.2,group.position.z);theta=Math.PI/4;phi=.95;radius=11;updateCamera();}e.currentTarget.textContent="다음 설비 안내 ("+(tourIndex+1)+"/"+tourOrder.length+")";if(tourIndex===tourOrder.length-1)e.currentTarget.textContent="공정 안내 처음부터";});
  document.getElementById("topView").addEventListener("click",()=>{theta=0;phi=.22;radius=22;target.set(0,0,0);updateCamera();});
+ document.getElementById("zoomIn").addEventListener("click",()=>{radius=Math.max(9,radius-2);updateCamera();});
+ document.getElementById("zoomOut").addEventListener("click",()=>{radius=Math.min(32,radius+2);updateCamera();});
  document.getElementById("rotateToggle").addEventListener("click",e=>{autoRotate=!autoRotate;e.currentTarget.textContent=autoRotate?"자동 회전 끄기":"자동 회전 켜기";e.currentTarget.setAttribute("aria-pressed",String(autoRotate));});
  select("robot");
 })();
