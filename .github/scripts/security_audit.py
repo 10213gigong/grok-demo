@@ -21,13 +21,13 @@ for path in html_files:
     text = path.read_text(encoding="utf-8")
     if "http-equiv=\"Content-Security-Policy\"" not in text:
         errors.append(f"{path}: CSP meta tag is missing")
-    if not re.search(r"<html\\b[^>]*\\blang=[\"'][^\"']+[\"']", text, re.I):
+    if not re.search(r"<html\b[^>]*\blang=[\"'][^\"']+[\"']", text, re.I):
         errors.append(f"{path}: document language is missing")
-    if not re.search(r"<title>\\s*[^<]+\\s*</title>", text, re.I):
+    if not re.search(r"<title>\s*[^<]+\s*</title>", text, re.I):
         errors.append(f"{path}: document title is missing")
-    if not re.search(r"<meta\\b[^>]*name=[\"']viewport[\"']", text, re.I):
+    if not re.search(r"<meta\b[^>]*name=[\"']viewport[\"']", text, re.I):
         errors.append(f"{path}: viewport meta tag is missing")
-    if len(re.findall(r"<main\\b", text, re.I)) != 1:
+    if len(re.findall(r"<main\b", text, re.I)) != 1:
         errors.append(f"{path}: exactly one main landmark is required")
     if re.search(r"\son[a-z]+\s*=", text, re.I):
         errors.append(f"{path}: inline event handler detected")
