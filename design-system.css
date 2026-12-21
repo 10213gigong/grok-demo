@@ -149,3 +149,17 @@ p,li{overflow-wrap:anywhere}
   .card:hover,.service-card:hover,.case-card:hover,.feature-card:hover,.metric-card:hover,.executive-card:hover,
   .pill:hover{transform:none}
 }
+
+
+/* Unified global navigation */
+.nx-global-nav{position:sticky!important;top:0;z-index:1000!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important;min-height:74px!important;height:auto!important;padding:12px clamp(18px,4vw,64px)!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #e9e9f2!important;backdrop-filter:blur(14px)}
+.nx-global-logo{flex:0 0 auto!important;font-size:23px!important;font-weight:900!important;letter-spacing:-1.2px!important;white-space:nowrap!important}
+.nx-global-logo span{color:var(--purple,#6558e8)!important}
+.nx-global-links{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(12px,1.55vw,24px)!important;min-width:0!important;flex:1 1 auto!important;overflow:visible!important;white-space:nowrap!important}
+.nx-global-links a{position:relative!important;display:inline-flex!important;align-items:center!important;min-height:42px!important;color:#62687e!important;font-size:clamp(11px,.88vw,13px)!important;font-weight:650!important;white-space:nowrap!important;text-decoration:none!important}
+.nx-global-links a:hover,.nx-global-links a.active{color:var(--purple,#6558e8)!important}
+.nx-global-links a.active{font-weight:850!important}
+.nx-global-links a.active:after{content:""!important;position:absolute!important;left:0!important;right:0!important;bottom:2px!important;height:2px!important;border-radius:2px!important;background:var(--purple,#6558e8)!important}
+.nx-global-cta{flex:0 0 auto!important;white-space:nowrap!important;padding:11px 15px!important}
+@media(max-width:900px){.nx-global-nav{flex-wrap:wrap!important;gap:6px 14px!important;padding:10px 18px!important}.nx-global-links{order:3!important;flex:1 0 100%!important;width:100%!important;justify-content:flex-start!important;gap:22px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 1px 5px!important;scrollbar-width:thin!important;overscroll-behavior-x:contain!important}.nx-global-links a{font-size:12px!important;min-height:38px!important}.nx-global-cta{margin-left:auto!important}}
+@media(max-width:420px){.nx-global-nav{padding:9px 13px!important}.nx-global-logo{font-size:21px!important}.nx-global-cta{font-size:11px!important;padding:9px 10px!important}}
