@@ -12,6 +12,7 @@
       industry: ["industry-map.html"],
       insights: ["dashboard.html","insights.html","events.html"],
       recommend: ["recommend.html"],
+      assistant: ["assistant.html"],
       company: ["about.html","people.html","careers.html","location.html","privacy.html","terms.html","legal.html"],
       contact: ["contact.html"],
       lab: ["innovation-hub.html","pet-settings.html"]
@@ -26,6 +27,7 @@
       ["process","프로세스 설계","process-designer.html"],
       ["industry","산업 지도","industry-map.html"],
       ["insights","인사이트","dashboard.html"],
+      ["assistant","안내 도우미","assistant.html"],
       ["recommend","서비스 추천","recommend.html"],
       ["company","회사 소개","about.html"],
       ["contact","문의","contact.html"],
