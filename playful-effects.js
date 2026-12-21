@@ -72,6 +72,8 @@
     let pointerId = null;
     let offsetX = 0;
     let offsetY = 0;
+    let startPointerX = 0;
+    let startPointerY = 0;
     let roamTimer = null;
     let messageTimer = null;
 
@@ -106,8 +108,11 @@
       dragging = true;
       moved = false;
       pointerId = event.pointerId;
-      offsetX = event.clientX - x;
-      offsetY = event.clientY - y;
+      const rect = cat.getBoundingClientRect();
+      offsetX = event.clientX - (rect.left + rect.width / 2);
+      offsetY = event.clientY - (rect.top + rect.height / 2);
+      startPointerX = event.clientX;
+      startPointerY = event.clientY;
       clearTimeout(roamTimer);
       cat.classList.add("is-dragging");
       cat.style.transition = "none";
@@ -118,7 +123,7 @@
       if (!dragging || event.pointerId !== pointerId) return;
       const nextX = event.clientX - offsetX;
       const nextY = event.clientY - offsetY;
-      if (Math.hypot(nextX - x, nextY - y) > 3) moved = true;
+      if (Math.hypot(event.clientX - startPointerX, event.clientY - startPointerY) > 4) moved = true;
       place(nextX, nextY);
     });
     function release(event) {
