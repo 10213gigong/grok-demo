@@ -148,6 +148,25 @@
       return '<svg viewBox="0 0 112 112" role="img" aria-label="'+(animalNames[id]||"동물")+' 캐릭터"><ellipse cx="56" cy="101" rx="27" ry="5" fill="#24213f" opacity=".13"/><g class="pet-special-motion '+actionClass+'">'+extra+'</g>'+body+face+'</svg>';
     }
     const movementType = ["rabbit","frog"].includes(species) ? "hop" : ["penguin","parrot","cockatiel","budgie","canary","owl"].includes(species) ? "fly" : ["goldfish","betta","clownfish","axolotl","octopus"].includes(species) ? "swim" : ["turtle","snail","hermit-crab","chameleon","gecko","bearded-dragon"].includes(species) ? "crawl" : "run";
+    const petBehavior = (() => {
+      const groups = {
+        energetic:["dog","rabbit","squirrel","parrot","budgie","frog"],
+        curious:["ferret","fox","raccoon","red-panda","chameleon","gecko","octopus","hermit-crab"],
+        calm:["turtle","snail","owl","penguin","goldfish","axolotl"],
+        social:["guinea-pig","cockatiel","canary","clownfish"],
+        shy:["hamster","chinchilla","hedgehog","bearded-dragon","betta"]
+      };
+      const type = Object.keys(groups).find(key => groups[key].includes(species)) || "calm";
+      const profiles = {
+        energetic:{pauseMin:11000,pauseMax:19000,sleepAfter:19000,travel:.82,messages:["움직이고 싶어요!","저쪽도 살펴볼까요?","잠깐 놀다 올게요."]},
+        curious:{pauseMin:14000,pauseMax:23000,sleepAfter:22000,travel:1,messages:["주변에 재미있는 게 있네요.","여기는 어떤 곳일까요?","천천히 둘러보는 중이에요."]},
+        calm:{pauseMin:25000,pauseMax:39000,sleepAfter:12000,travel:1.18,messages:["조금 쉬고 있을게요.","서두르지 않아도 괜찮아요.","조용한 곳이 좋네요."]},
+        social:{pauseMin:13000,pauseMax:21000,sleepAfter:20000,travel:.94,messages:["같이 있어요!","여기 있는 게 좋아요.","관심 가져줘서 고마워요."]},
+        shy:{pauseMin:23000,pauseMax:36000,sleepAfter:15000,travel:1.12,messages:["살짝 둘러보고 올게요.","조금 낯설지만 괜찮아요.","조용히 쉬고 있을게요."]}
+      };
+      return profiles[type];
+    })();
+    const nextRoamDelay = () => petBehavior.pauseMin + Math.random() * (petBehavior.pauseMax - petBehavior.pauseMin);
     cat.classList.add("nx-species-" + species, "nx-move-" + movementType);
     cat.innerHTML =
       '<div id="nx-cat-bubble" role="status">꾹 누른 뒤 끌어 올려 보세요.</div>' +
@@ -173,7 +192,7 @@
     const hide = cat.querySelector("#nx-cat-hide");
     const bubble = cat.querySelector("#nx-cat-bubble");
     const character = cat.querySelector("#nx-cat-character");
-    const messages = ["여기가 마음에 들어요.","쓰다듬어 주셔서 고마워요.","잠깐 쉬었다 갈게요.","오늘도 홈페이지 구경 중!","꾹 누르면 저를 옮길 수 있어요."];
+    const messages = petBehavior.messages;
     let x = Math.min(innerWidth - 66, Math.max(66, innerWidth * .76));
     let y = Math.min(innerHeight - 66, Math.max(66, innerHeight * .78));
     let dragging = false, moved = false, lifted = false, pettingGesture = false, petCandidate = false, pointerId = null;
@@ -204,7 +223,7 @@
       let vx = Math.max(-0.55, Math.min(0.55, velocityX)) * 12;
       let vy = Math.max(-0.55, Math.min(0.55, velocityY)) * 12;
       if (Math.hypot(vx, vy) < 3.2) {
-        scheduleRoam(16000 + Math.random() * 10000);
+        scheduleRoam(nextRoamDelay());
         return;
       }
       cat.classList.add("is-tossed");
@@ -226,7 +245,7 @@
           inertiaFrame = requestAnimationFrame(step);
         } else {
           cat.classList.remove("is-tossed");
-          scheduleRoam(14000 + Math.random() * 9000);
+          scheduleRoam(nextRoamDelay());
         }
       };
       inertiaFrame = requestAnimationFrame(step);
@@ -241,7 +260,7 @@
         cat.classList.remove("is-sleeping");
         cat.classList.add("is-walking");
         const travelFactor = movementType === "crawl" ? 1.8 : movementType === "fly" ? .85 : movementType === "swim" ? 1.35 : movementType === "hop" ? 1.15 : 1;
-        const travelMs = 3300 * petSpeed * travelFactor;
+        const travelMs = 3300 * petSpeed * travelFactor * petBehavior.travel;
         const yMin = movementType === "fly" ? .2 : movementType === "swim" ? .34 : movementType === "crawl" ? .76 : .62;
         const yMax = movementType === "fly" ? .68 : movementType === "swim" ? .76 : movementType === "crawl" ? .88 : .85;
         cat.style.transition = "left " + (travelMs / 1000) + "s cubic-bezier(.22,.65,.25,1),top " + (travelMs / 1000) + "s cubic-bezier(.22,.65,.25,1)";
