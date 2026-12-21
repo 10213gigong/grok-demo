@@ -94,7 +94,7 @@ import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(
   document.querySelectorAll(".equip-btn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));
   const d=descriptions[id];if(!d)return;
   detail.innerHTML='<div class="eyebrow">EQUIPMENT INFORMATION</div><h3>'+d.name+'</h3><p>'+d.role+'</p><dl><dt>설비 유형</dt><dd>'+d.type+'</dd><dt>배치 구역</dt><dd>'+d.location+'</dd><dt>공정 흐름</dt><dd>'+d.process+'</dd></dl>';
-  clickable.forEach(g=>{g.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive)o.material.emissive.set(g.userData.equipmentId===id?"#39306d":"#000000");o.material.emissiveIntensity=g.userData.equipmentId===id ? 0.55 : 0;});});
+  clickable.forEach(g=>{g.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive){const active=g.userData.equipmentId===id;o.material.emissive.set(active?"#39306d":"#000000");o.material.emissiveIntensity=active?0.55:0;}});});
  }
  function animate(){raf=requestAnimationFrame(animate);if(autoRotate&&!dragging){theta+=.0018;updateCamera();}renderer.render(scene,camera);}
  try{
