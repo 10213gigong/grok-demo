@@ -19,6 +19,8 @@
     '#nx-cat-wrap.is-walking #nx-cat-character{animation:nx-walk-bob .34s ease-in-out infinite alternate}',
     '#nx-cat-wrap.is-sleeping #nx-cat-character{animation:nx-sleep .8s ease-in-out infinite alternate;transform-origin:50% 85%}',
     '#nx-cat-wrap.is-petting #nx-cat-character{animation:nx-purr .22s ease-in-out 4}',
+    '#nx-cat-wrap.is-tossed #nx-cat-character{animation:nx-toss .32s ease-in-out infinite alternate}',
+    '@keyframes nx-toss{from{transform:rotate(-3deg) scale(1.015,.99)}to{transform:rotate(3deg) scale(.99,1.015)}}',
     '#nx-cat-wrap.is-lifting .cat-legs,#nx-cat-wrap.is-held .cat-legs{animation:nx-legs-dangle .55s ease-in-out infinite alternate;transform-origin:55px 75px}',
     '#nx-cat-wrap.is-lifting .cat-tail,#nx-cat-wrap.is-held .cat-tail{animation:nx-tail-air .8s ease-in-out infinite alternate}',
     '#nx-cat-wrap.is-lifting .cat-body,#nx-cat-wrap.is-held .cat-body{animation:nx-body-air .8s ease-in-out infinite alternate;transform-origin:55px 68px}',
@@ -90,6 +92,8 @@
     let offsetX = 0, offsetY = 0, startX = 0, startY = 0;
     let holdTimer = 0, liftTimer = 0, dropTimer = 0, roamTimer = 0, messageTimer = 0, sleepTimer = 0;
     let lastX = x;
+    let previousPointerX = 0, previousPointerY = 0, previousPointerTime = 0;
+    let velocityX = 0, velocityY = 0, inertiaFrame = 0;
 
     function place(nx, ny) {
       const half = cat.offsetWidth / 2;
@@ -106,6 +110,39 @@
       clearTimeout(messageTimer);
       messageTimer = setTimeout(() => cat.classList.remove("talking"), 2500);
     }
+    function throwGlide() {
+      cancelAnimationFrame(inertiaFrame);
+      let vx = Math.max(-1.25, Math.min(1.25, velocityX)) * 16;
+      let vy = Math.max(-1.25, Math.min(1.25, velocityY)) * 16;
+      if (Math.hypot(vx, vy) < 3.2) {
+        scheduleRoam(16000 + Math.random() * 10000);
+        return;
+      }
+      cat.classList.add("is-tossed");
+      cat.style.transition = "none";
+      const half = cat.offsetWidth / 2;
+      const step = () => {
+        x += vx;
+        y += vy;
+        const minX = half, maxX = innerWidth - half;
+        const minY = half, maxY = innerHeight - half;
+        if (x < minX) { x = minX; vx = Math.abs(vx) * .48; }
+        if (x > maxX) { x = maxX; vx = -Math.abs(vx) * .48; }
+        if (y < minY) { y = minY; vy = Math.abs(vy) * .42; }
+        if (y > maxY) { y = maxY; vy = -Math.abs(vy) * .38; }
+        place(x, y);
+        vx *= .94;
+        vy = vy * .94 + .12;
+        if (Math.hypot(vx, vy) > .65 && cat.isConnected) {
+          inertiaFrame = requestAnimationFrame(step);
+        } else {
+          cat.classList.remove("is-tossed");
+          scheduleRoam(14000 + Math.random() * 9000);
+        }
+      };
+      inertiaFrame = requestAnimationFrame(step);
+    }
+
     function scheduleRoam(delay) {
       clearTimeout(roamTimer);
       clearTimeout(sleepTimer);
@@ -130,6 +167,10 @@
       offsetX = event.clientX - (rect.left + rect.width / 2);
       offsetY = event.clientY - (rect.top + rect.height / 2);
       startX = event.clientX; startY = event.clientY;
+      previousPointerX = event.clientX; previousPointerY = event.clientY; previousPointerTime = performance.now();
+      velocityX = 0; velocityY = 0;
+      cancelAnimationFrame(inertiaFrame);
+      cat.classList.remove("is-tossed");
       cat.classList.remove("is-sleeping","is-walking","is-dropping","is-petting","is-held","is-lifting");
       cat.classList.add("is-dragging");
       cat.style.transition = "none";
@@ -146,6 +187,11 @@
     });
     button.addEventListener("pointermove", event => {
       if (!dragging || event.pointerId !== pointerId) return;
+      const now = performance.now();
+      const elapsed = Math.max(1, now - previousPointerTime);
+      velocityX = (event.clientX - previousPointerX) / elapsed;
+      velocityY = (event.clientY - previousPointerY) / elapsed;
+      previousPointerX = event.clientX; previousPointerY = event.clientY; previousPointerTime = now;
       if (Math.hypot(event.clientX - startX, event.clientY - startY) > 5) {
         moved = true;
         if (!lifted) {
@@ -173,8 +219,12 @@
         say("고르릉… 기분이 좋다냥.");
       }
       pointerId = null;
-      if (moved) say("새로운 자리가 마음에 든다냥!");
-      scheduleRoam(16000 + Math.random() * 10000);
+      if (moved) {
+        say("새로운 자리가 마음에 든다냥!");
+        throwGlide();
+      } else {
+        scheduleRoam(16000 + Math.random() * 10000);
+      }
     }
     button.addEventListener("pointerup", release);
     button.addEventListener("pointercancel", release);
@@ -182,7 +232,7 @@
       if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; }
     });
     hide.addEventListener("click", () => {
-      clearTimeout(roamTimer); clearTimeout(holdTimer); clearTimeout(liftTimer); clearTimeout(dropTimer);
+      clearTimeout(roamTimer); clearTimeout(holdTimer); clearTimeout(liftTimer); clearTimeout(dropTimer); cancelAnimationFrame(inertiaFrame);
       clearTimeout(messageTimer); clearTimeout(sleepTimer); cat.remove();
     });
     window.addEventListener("resize", () => place(x, y));
