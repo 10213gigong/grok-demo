@@ -3,7 +3,7 @@
   window.__nexoraPlayfulLoaded = true;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
-  const defaultPetSettings = { enabled:true, roam:true, speed:"normal", size:"normal", bubble:true };
+  const defaultPetSettings = { enabled:true, roam:true, speed:"normal", size:"normal", bubble:true, species:"cat" };
   let petSettings = { ...defaultPetSettings };
   try {
     const saved = JSON.parse(localStorage.getItem("nexora-pet-settings") || "{}");
@@ -73,9 +73,13 @@
     const petSize = ({small:88,normal:116,large:142})[petSettings.size] || 116;
     cat.style.setProperty("--nx-pet-size", petSize + "px");
     if (!petSettings.bubble) cat.classList.add("nx-pet-no-bubble");
+    const animalGlyphs = {dog:"🐕",rabbit:"🐇",hamster:"🐹","guinea-pig":"🐹",chinchilla:"🐭",ferret:"🦦",squirrel:"🐿️",hedgehog:"🦔",fox:"🦊",raccoon:"🦝","red-panda":"🐼",penguin:"🐧",parrot:"🦜",cockatiel:"🐦",budgie:"🐦",canary:"🐤",owl:"🦉",turtle:"🐢",chameleon:"🦎",gecko:"🦎","bearded-dragon":"🦎",frog:"🐸",axolotl:"🦎",goldfish:"🐠",betta:"🐟",clownfish:"🐠",octopus:"🐙",snail:"🐌","hermit-crab":"🦀"};
+    const animalNames = {cat:"고양이",dog:"강아지",rabbit:"토끼",hamster:"햄스터","guinea-pig":"기니피그",chinchilla:"친칠라",ferret:"페럿",squirrel:"다람쥐",hedgehog:"고슴도치",fox:"여우",raccoon:"라쿤","red-panda":"레서판다",penguin:"펭귄",parrot:"앵무새",cockatiel:"왕관앵무",budgie:"잉꼬",canary:"카나리아",owl:"올빼미",turtle:"거북이",chameleon:"카멜레온",gecko:"도마뱀붙이","bearded-dragon":"비어디드래곤",frog:"개구리",axolotl:"아홀로틀",goldfish:"금붕어",betta:"베타",clownfish:"흰동가리",octopus:"문어",snail:"달팽이","hermit-crab":"소라게"};
+    const species = petSettings.species || "cat";
+    const glyph = animalGlyphs[species];
     cat.innerHTML =
       '<div id="nx-cat-bubble" role="status">꾹 누른 뒤 끌어 올려 보세요.</div>' +
-      '<div id="nx-cat-character" aria-hidden="true"><svg viewBox="0 0 112 112" role="img" aria-label="회색 고양이">' +
+      '<div id="nx-cat-character" aria-hidden="true">' + (glyph ? '<div class="nx-pet-glyph" style="font-size:78px;line-height:1;filter:drop-shadow(0 7px 5px #24213f22)">' + glyph + '</div>' : '<svg viewBox="0 0 112 112' role="img" aria-label="회색 고양이">' +
       '<defs><linearGradient id="nx-fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2d9d1"/><stop offset=".55" stop-color="#b9aea6"/><stop offset="1" stop-color="#918780"/></linearGradient><linearGradient id="nx-face" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f1e9e0"/><stop offset="1" stop-color="#c9beb5"/></linearGradient><linearGradient id="nx-belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ee"/><stop offset="1" stop-color="#e8dcd0"/></linearGradient><filter id="nx-soft"><feGaussianBlur stdDeviation="1.8"/></filter></defs>' +
       '<ellipse class="cat-shadow" cx="56" cy="101" rx="28" ry="5" fill="#24213f" opacity=".16" filter="url(#nx-soft)"/>' +
       '<path class="cat-tail" d="M34 78C17 84 11 72 16 61C20 52 31 53 31 61C31 66 25 68 23 63" fill="none" stroke="#9c9189" stroke-width="10" stroke-linecap="round"/>' +
@@ -88,8 +92,8 @@
       '<g class="cat-blink cat-eyes-open"><ellipse cx="44" cy="49" rx="3.7" ry="5" fill="#343044"/><ellipse cx="68" cy="49" rx="3.7" ry="5" fill="#343044"/><ellipse cx="45" cy="47" rx="1.2" ry="1.5" fill="#fff"/><ellipse cx="69" cy="47" rx="1.2" ry="1.5" fill="#fff"/></g>' +
       '<g class="cat-eyes-sleep" fill="none" stroke="#62575b" stroke-width="2" stroke-linecap="round"><path d="M39 50Q44 54 49 50M63 50Q68 54 73 50"/></g><g class="cat-eyes-happy" fill="none" stroke="#62575b" stroke-width="2" stroke-linecap="round"><path d="M39 50Q44 44 49 50M63 50Q68 44 73 50"/></g>' +
       '<ellipse cx="35" cy="58" rx="5" ry="2.8" fill="#e9a9aa" opacity=".48"/><ellipse cx="77" cy="58" rx="5" ry="2.8" fill="#e9a9aa" opacity=".48"/><path d="M52 57Q56 53 60 57Q58 62 56 62Q53 61 52 57Z" fill="#c77e87"/><path d="M56 62Q52 67 48 64M56 62Q60 67 64 64" fill="none" stroke="#6e5d60" stroke-width="1.5" stroke-linecap="round"/>' +
-      '<path d="M42 59L25 56M42 63L25 65M70 59L87 56M70 63L87 65" fill="none" stroke="#8f847d" stroke-width="1.15" stroke-linecap="round"/><path d="M31 74Q55 82 81 73" fill="none" stroke="#6558e8" stroke-width="5" stroke-linecap="round"/><path d="M52 77L56 84L61 77" fill="#f2cc76" stroke="#d5a94e" stroke-width="1"/><circle class="cat-heart" cx="84" cy="26" r="5" fill="#ef8caa"/></g></svg></div>' +
-      '<button id="nx-cat-button" type="button" aria-label="고양이를 길게 눌러 들어 올리고 끌어 이동하기" title="길게 누른 뒤 끌어 이동하세요"></button>' +
+      '<path d="M42 59L25 56M42 63L25 65M70 59L87 56M70 63L87 65" fill="none" stroke="#8f847d" stroke-width="1.15" stroke-linecap="round"/><path d="M31 74Q55 82 81 73" fill="none" stroke="#6558e8" stroke-width="5" stroke-linecap="round"/><path d="M52 77L56 84L61 77" fill="#f2cc76" stroke="#d5a94e" stroke-width="1"/><circle class="cat-heart" cx="84" cy="26" r="5" fill="#ef8caa"/></g></svg>') + '</div>' +
+      '<button id="nx-cat-button" type="button" aria-label="' + (animalNames[species] || "고양이") + '을(를) 길게 눌러 이동하기" title="길게 누른 뒤 끌어 이동하세요"></button>' +
       '<button id="nx-cat-hide" type="button" aria-label="고양이 숨기기" title="고양이 숨기기">×</button>';
     document.body.appendChild(cat);
 
@@ -252,7 +256,7 @@
       } else if (!moved) {
         cat.classList.add("is-petting");
         setTimeout(() => cat.classList.remove("is-petting"), 950);
-        say("고르릉… 기분이 좋다냥.");
+        say("기분이 좋다냥.");
       }
       pointerId = null;
       if (moved) {
