@@ -13,7 +13,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  };
  let renderer,scene,camera,raycaster,pointer,root,selected=null,autoRotate=false,raf=0;
  let theta=Math.PI/4,phi=1.08,radius=20,target=new THREE.Vector3(0,1.3,0);
- let dragging=false,lastX=0,lastY=0,pointerMoved=false;
+ let dragging=false,lastX=0,lastY=0,pointerMoved=false;\n const tourOrder=["storage","press","robot","conveyor","inspection","control"];let tourIndex=-1;
  const clickable=[];
  const mat=(color,roughness=.75,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
  const materials={floor:mat("#cbd2d8"),wall:mat("#e7ebef"),dark:mat("#3d4754"),blue:mat("#537da8"),blue2:mat("#83a8c9"),orange:mat("#e4a04c"),yellow:mat("#e5c45d"),green:mat("#5b9a82"),white:mat("#f4f5f6"),belt:mat("#343c47"),glass: new THREE.MeshStandardMaterial({color:"#8fb8cb",transparent:true,opacity:.38,roughness:.2})};
@@ -109,7 +109,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  renderer?.domElement.addEventListener("pointerup",e=>{if(!dragging)return;dragging=false;if(!pointerMoved){const rect=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,true);let node=hits[0]?.object;while(node&&!node.userData.equipmentId)node=node.parent;if(node)select(node.userData.equipmentId);}});
  renderer?.domElement.addEventListener("wheel",e=>{e.preventDefault();radius=Math.max(9,Math.min(32,radius+e.deltaY*.012));updateCamera();},{passive:false});
  list.addEventListener("click",e=>{const btn=e.target.closest("[data-id]");if(btn)select(btn.dataset.id);});
- document.getElementById("resetView").addEventListener("click",()=>{theta=Math.PI/4;phi=1.08;radius=20;target.set(0,1.3,0);updateCamera();});
+ document.getElementById("resetView").addEventListener("click",()=>{theta=Math.PI/4;phi=1.08;radius=20;target.set(0,1.3,0);updateCamera();});\n document.getElementById("tourStep").addEventListener("click",e=>{tourIndex=(tourIndex+1)%tourOrder.length;const id=tourOrder[tourIndex],group=clickable.find(g=>g.userData.equipmentId===id);if(group){select(id);target.set(group.position.x,1.2,group.position.z);theta=Math.PI/4;phi=.95;radius=11;updateCamera();}e.currentTarget.textContent="다음 설비 안내 ("+(tourIndex+1)+"/"+tourOrder.length+")";if(tourIndex===tourOrder.length-1)e.currentTarget.textContent="공정 안내 처음부터";});
  document.getElementById("topView").addEventListener("click",()=>{theta=0;phi=.22;radius=22;target.set(0,0,0);updateCamera();});
  document.getElementById("rotateToggle").addEventListener("click",e=>{autoRotate=!autoRotate;e.currentTarget.textContent=autoRotate?"자동 회전 끄기":"자동 회전 켜기";e.currentTarget.setAttribute("aria-pressed",String(autoRotate));});
  select("robot");
