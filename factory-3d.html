@@ -16,6 +16,7 @@ main{padding:24px 0 70px}.toolbar{display:flex;justify-content:space-between;ali
 footer{background:#17182f;color:#aeb0c5;padding:25px 6vw;font-size:11px}footer a{color:#fff}
 @media(max-width:850px){.below{grid-template-columns:1fr}.equipment-list{grid-template-columns:repeat(2,1fr)}.stage{height:58vh;min-height:360px}}
 @media(max-width:600px){.nav{flex-wrap:wrap;padding:10px 15px}.links{order:3;flex:1 0 100%;gap:15px}.nav>.pill{margin-left:auto}.hero{padding:34px 18px 25px}.wrap{width:calc(100% - 28px)}.stage{height:55vh;min-height:330px}.equipment-list{grid-template-columns:1fr 1fr}.equip-btn{padding:8px}.equip-btn strong{font-size:10px}.toolbar{align-items:flex-start}}
+ .model-note{max-width:1180px;margin:14px auto;padding:12px 15px;border:1px solid #e7e6f2;border-radius:10px;background:#fafaff;color:#74798e;font-size:11px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -23,7 +24,7 @@ footer{background:#17182f;color:#aeb0c5;padding:25px 6vw;font-size:11px}footer a
 <header class="hero"><div class="wrap"><div class="kicker">INTERACTIVE FACTORY TOUR</div><h1>공장 공간을 3차원으로 탐색합니다.</h1><p>생산 라인과 주요 설비를 둘러보고 각 설비의 역할과 공정 내 위치를 확인할 수 있습니다. 설비를 선택하거나 화면을 드래그해 시점을 바꿔보십시오.</p><div class="notice">3D 모델을 통해 생산 라인과 주요 설비의 배치, 공정 간 관계를 확인할 수 있습니다. 실제 사업장의 설비 구성과 운영 데이터는 현장별로 다릅니다.</div></div></header>
 <main><div class="wrap">
 <div class="toolbar"><h2>생산동 A · 조립 및 검사 라인</h2><div class="controls"><button class="btn" id="topView" type="button">위에서 보기</button><button class="btn" id="zoomIn" type="button" aria-label="확대">확대 +</button><button class="btn" id="zoomOut" type="button" aria-label="축소">축소 −</button><button class="btn" id="tourStep" type="button">공정 순서 안내 시작</button><button class="btn" id="resetView" type="button">시점 초기화</button><button class="btn primary" id="rotateToggle" type="button" aria-pressed="false">자동 회전 켜기</button></div></div>
-<section class="stage" id="stage" aria-label="마우스로 조작하는 3차원 공장 모델"><div class="loading" id="loading">3D 공장 모델을 불러오는 중입니다…</div><div class="stage-tag">MODEL VIEW</div><div class="stage-hint">드래그: 회전 · 휠: 확대/축소 · 설비 클릭: 상세 정보 · 키보드: 방향키 / +/- / Home</div></section>
+<p class="model-note">이 3D 모델은 공정과 설비 역할을 설명하기 위한 단순화된 예시입니다. 실제 공장 배치도, 설비 사양 또는 안전 검토 자료로 사용할 수 없습니다.</p><section class="stage" id="stage" aria-label="마우스로 조작하는 3차원 공장 모델"><div class="loading" id="loading">3D 공장 모델을 불러오는 중입니다…</div><div class="stage-tag">MODEL VIEW</div><div class="stage-hint">드래그: 회전 · 휠: 확대/축소 · 설비 클릭: 상세 정보 · 키보드: 방향키 / +/- / Home</div></section>
 <div class="below"><section class="equipment"><h3>설비 목록</h3><div class="equipment-list" id="equipmentList">
 <button class="equip-btn" data-id="robot" type="button"><span class="equip-icon">⚙</span><span><strong>산업용 로봇</strong><small>자동화 · 이송</small></span></button>
 <button class="equip-btn" data-id="conveyor" type="button"><span class="equip-icon">⇢</span><span><strong>컨베이어</strong><small>공정 간 이송</small></span></button>
