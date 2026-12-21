@@ -35,6 +35,18 @@ jobs:
       - name: Security audit
         run: python3 .github/scripts/security_audit.py
 
+      - name: JavaScript syntax check
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            if grep -Eq '^[[:space:]]*(import|export)[[:space:]]' "$file"; then
+              node --input-type=module --check < "$file"
+            else
+              node --check "$file"
+            fi
+          done < <(find . -type f -name '*.js' -not -path './.git/*' -print0)
+
       - name: Upload website files
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
