@@ -23,6 +23,7 @@
     ["경영 진단","diagnosis.html","진단 자가진단 경영 수준"],
     ["업무 프로세스 설계","process-designer.html","프로세스 업무 흐름도 단계 설계 병목 분석"],
     ["보고서 자동 생성","report-builder.html","보고서 경영 분석 제안 실행 계획 PDF 작성"],
+    ["3D 공장 탐색","factory-3d.html","3차원 공장 생산 설비 탐색 제조 라인"],
     ["ROI 계산기","roi.html","투자 수익 비용 절감 자동화 계산"],
     ["산업 지도","industry-map.html","산업 분야 지도"],
     ["추천 서비스","recommend.html","서비스 추천 맞춤 추천"],
