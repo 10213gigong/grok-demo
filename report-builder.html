@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="기업 현황과 경영 과제를 입력해 개선 제안 및 실행 계획이 포함된 보고서 초안을 작성하고 PDF로 출력하는 Nexora 보고서 생성기.">
+<title>보고서 자동 생성 | Nexora Consulting</title>
+<link rel="stylesheet" href="design-system.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#191b35;font-family:Inter,Pretendard,"Noto Sans KR",sans-serif;background:#fff}a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:100;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,20px);border-bottom:1px solid #eff0f5;background:rgba(255,255,255,.96)}.logo{font-size:23px;font-weight:900;letter-spacing:-1px}.logo span{color:#6558e8}.links{display:flex;gap:18px;overflow:auto;white-space:nowrap;font-size:12px;color:#62687e}.links a.active{color:#6558e8;font-weight:800}.pill{padding:12px 16px;background:#6558e8;color:white;border-radius:9px;font-size:12px;font-weight:800}
+.hero{padding:58px 24px;background:linear-gradient(120deg,#fafaff,#f0efff)}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.kicker{color:#6558e8;font-size:11px;font-weight:850;letter-spacing:.14em}.hero h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.06em;margin:14px 0}.hero p{max-width:760px;color:#626981;font-size:14px;line-height:1.9;margin:0}.notice{margin-top:17px;padding:13px 16px;border:1px solid #e4e1ff;border-radius:10px;background:#fff;color:#666d82;font-size:12px;line-height:1.8}
+main{padding:34px 0 75px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.toolbar h2{font-size:19px;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #dedfeb;background:#fff;color:#454a61;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:750;cursor:pointer}.btn.primary{background:#6558e8;border-color:#6558e8;color:#fff}
+.layout{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(420px,1.1fr);gap:18px;align-items:start}.editor,.preview{border:1px solid #e8e8f1;border-radius:15px;background:#fff;box-shadow:0 5px 20px #23205308;overflow:hidden}.panel-head{padding:17px 19px;border-bottom:1px solid #eeeef4;display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-head strong{font-size:13px}.panel-head span{font-size:10px;color:#85899a}.form-body{padding:18px}.group-title{font-size:12px;font-weight:850;color:#5145d5;margin:18px 0 10px;padding-bottom:8px;border-bottom:1px solid #eeeef5}.group-title:first-child{margin-top:0}.field{margin:12px 0}.field label{display:block;font-size:11px;color:#626981;font-weight:750;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe0eb;border-radius:8px;padding:10px 11px;font-size:13px;color:#242640;background:#fff}.field textarea{min-height:82px;resize:vertical;line-height:1.65}.field small{display:block;color:#85899a;font-size:10px;line-height:1.6;margin-top:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.preview{position:sticky;top:92px}.paper{padding:32px 34px;min-height:780px;color:#272942}.report-brand{font-size:12px;font-weight:900;letter-spacing:.04em;color:#6558e8}.report-title{font-size:29px;letter-spacing:-.05em;line-height:1.3;margin:30px 0 8px}.report-subtitle{font-size:13px;color:#747a8c;line-height:1.7}.report-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0;padding:15px 0;border-top:1px solid #e8e8f1;border-bottom:1px solid #e8e8f1}.meta-item small{display:block;font-size:9px;color:#9296a6;margin-bottom:4px}.meta-item strong{font-size:11px;font-weight:700}.report-section{margin:22px 0}.report-section h3{font-size:13px;margin:0 0 8px;padding-left:9px;border-left:3px solid #6558e8}.report-section p{white-space:pre-wrap;font-size:11px;line-height:1.85;color:#555b70;margin:0}.report-section ol{padding-left:18px;margin:0}.report-section li{font-size:11px;line-height:1.8;color:#555b70;margin:4px 0}.report-footer{margin-top:38px;padding-top:12px;border-top:1px solid #e8e8f1;display:flex;justify-content:space-between;font-size:9px;color:#999daf}.placeholder{color:#a1a5b4;font-style:italic}.help{font-size:11px;color:#85899a;line-height:1.8;margin:15px 0}
+footer{background:#17182f;color:#aeb0c5;padding:28px 6vw;font-size:11px}footer a{color:#fff}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.preview{position:static}.paper{min-height:0}}
+@media(max-width:600px){.nav{flex-wrap:wrap;padding:10px 16px}.links{order:3;flex:1 0 100%;gap:17px}.nav>.pill{margin-left:auto}.hero{padding:45px 18px}.wrap{width:calc(100% - 32px)}.two{grid-template-columns:1fr}.paper{padding:24px 20px}.report-title{font-size:25px}.report-meta{grid-template-columns:1fr 1fr}.toolbar{align-items:flex-start}}
+@media print{
+ @page{size:A4;margin:16mm}
+ body{background:#fff!important;color:#222!important}
+ .nav,.hero,.toolbar,.editor,.preview>.panel-head,footer,.no-print,#nx-tools-dock,#nx-back-to-top,#nx-reading-progress{display:none!important}
+ main{padding:0!important}.wrap{width:100%!important;max-width:none!important}.layout{display:block!important}.preview{position:static!important;border:0!important;box-shadow:none!important;overflow:visible!important}.paper{padding:0!important;min-height:0!important}.report-title{font-size:25pt}.report-section{break-inside:avoid}.report-section p,.report-section li{font-size:10pt}.report-footer{margin-top:25mm}
+}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="logo" href="concept-a.html">nexora<span>.</span></a><div class="links"><a href="concept-a.html">홈</a><a href="services.html">서비스</a><a href="diagnosis.html">경영 진단</a><a href="process-designer.html">프로세스 설계</a><a href="report-builder.html" class="active" aria-current="page">보고서 생성</a><a href="roi.html">ROI 계산기</a><a href="contact.html">문의</a></div><a class="pill" href="contact.html">프로젝트 문의 ↗</a></nav>
+<header class="hero"><div class="wrap"><div class="kicker">REPORT BUILDER</div><h1>분석 내용을 실행 가능한<br>보고서 초안으로 정리합니다.</h1><p>기업 현황, 주요 과제, 확인된 근거, 개선 제안과 실행 계획을 입력하면 보고서 형태로 정리됩니다. 내용을 검토한 뒤 인쇄 메뉴에서 PDF로 저장할 수 있습니다.</p><div class="notice">이 도구는 입력 내용을 편집 가능한 보고서 형식으로 구성하는 기능입니다. 외부 자료를 자동 조사하거나 사실 여부를 검증하지 않습니다. 입력한 정보와 제안은 반드시 담당자가 확인해야 하며, 데이터는 이 브라우저에만 저장됩니다.</div></div></header>
+<main><div class="wrap">
+<div class="toolbar"><h2>보고서 작성</h2><div class="actions"><button class="btn" id="sampleBtn" type="button">예시 입력</button><button class="btn" id="resetBtn" type="button">초기화</button><button class="btn" id="exportBtn" type="button">JSON 내보내기</button><button class="btn" id="importBtn" type="button">JSON 가져오기</button><button class="btn primary" id="printBtn" type="button">PDF로 저장 / 인쇄</button></div></div>
+<div class="layout"><section class="editor"><div class="panel-head"><strong>보고서 정보 및 내용</strong><span>입력 즉시 미리보기 반영</span></div><div class="form-body">
+<div class="group-title">01 / 기본 정보</div>
+<div class="field"><label for="title">보고서 제목</label><input id="title" data-field="title" value="경영 현황 및 개선 제안 보고서"></div>
+<div class="two"><div class="field"><label for="company">기업명 / 조직명</label><input id="company" data-field="company" placeholder="예: 넥소라 제조사업부"></div><div class="field"><label for="author">작성 부서 / 작성자</label><input id="author" data-field="author" placeholder="예: 경영혁신팀"></div></div>
+<div class="two"><div class="field"><label for="date">작성일</label><input id="date" data-field="date" type="date"></div><div class="field"><label for="period">분석 기간</label><input id="period" data-field="period" placeholder="예: 2026년 10~12월"></div></div>
+<div class="group-title">02 / 분석 개요</div>
+<div class="field"><label for="objective">분석 목적</label><textarea id="objective" data-field="objective" placeholder="이번 분석을 통해 확인하려는 목표와 범위를 입력하십시오."></textarea></div>
+<div class="field"><label for="current">기업 및 업무 현황</label><textarea id="current" data-field="current" placeholder="조직, 업무 방식, 운영 현황 등 확인된 사실을 입력하십시오."></textarea></div>
+<div class="field"><label for="issue">핵심 문제 및 개선 과제</label><textarea id="issue" data-field="issue" placeholder="관찰된 문제와 업무에 미치는 영향을 구분해 입력하십시오."></textarea></div>
+<div class="field"><label for="evidence">확인된 근거 / 데이터</label><textarea id="evidence" data-field="evidence" placeholder="수치, 관찰 기록, 인터뷰, 자료 출처 등 확인 가능한 근거를 입력하십시오."></textarea><small>근거가 없는 추정은 사실처럼 작성하지 마십시오.</small></div>
+<div class="group-title">03 / 개선 제안</div>
+<div class="field"><label for="recommendation">개선 방향 및 제안</label><textarea id="recommendation" data-field="recommendation" placeholder="문제별 개선 방향, 기대 효과, 적용 조건을 입력하십시오."></textarea></div>
+<div class="field"><label for="action">실행 계획</label><textarea id="action" data-field="action" placeholder="1단계: 담당 부서 및 일정&#10;2단계: 실행 항목&#10;3단계: 결과 점검"></textarea></div>
+<div class="field"><label for="risk">위험 요소 및 추가 확인 사항</label><textarea id="risk" data-field="risk" placeholder="예산, 인력, 시스템, 데이터 품질, 법규 등 검토할 사항을 입력하십시오."></textarea></div>
+<div class="field"><label for="conclusion">종합 의견</label><textarea id="conclusion" data-field="conclusion" placeholder="핵심 결론과 우선적으로 추진할 과제를 정리하십시오."></textarea></div>
+<p class="help">작성 내용은 자동 저장됩니다. 브라우저 저장 데이터가 삭제되면 복구할 수 없으므로 중요한 보고서는 JSON 파일로 별도 보관하십시오.</p>
+</div></section>
+<section class="preview"><div class="panel-head"><strong>보고서 미리보기</strong><span>PRINT PREVIEW</span></div><article class="paper" id="paper">
+<div class="report-brand">NEXORA CONSULTING</div><h1 class="report-title" id="pv-title"></h1><div class="report-subtitle" id="pv-subtitle"></div>
+<div class="report-meta"><div class="meta-item"><small>기업 / 조직</small><strong id="pv-company"></strong></div><div class="meta-item"><small>작성 부서 / 작성자</small><strong id="pv-author"></strong></div><div class="meta-item"><small>작성일</small><strong id="pv-date"></strong></div><div class="meta-item"><small>분석 기간</small><strong id="pv-period"></strong></div></div>
+<div class="report-section"><h3>1. 분석 목적</h3><p id="pv-objective"></p></div>
+<div class="report-section"><h3>2. 기업 및 업무 현황</h3><p id="pv-current"></p></div>
+<div class="report-section"><h3>3. 핵심 문제 및 개선 과제</h3><p id="pv-issue"></p></div>
+<div class="report-section"><h3>4. 확인된 근거 및 데이터</h3><p id="pv-evidence"></p></div>
+<div class="report-section"><h3>5. 개선 방향 및 제안</h3><p id="pv-recommendation"></p></div>
+<div class="report-section"><h3>6. 실행 계획</h3><p id="pv-action"></p></div>
+<div class="report-section"><h3>7. 위험 요소 및 추가 확인 사항</h3><p id="pv-risk"></p></div>
+<div class="report-section"><h3>8. 종합 의견</h3><p id="pv-conclusion"></p></div>
+<div class="report-footer"><span>NEXORA CONSULTING · INTERNAL DRAFT</span><span>입력 내용 검토 후 활용</span></div>
+</article></section></div>
+<p class="help no-print">PDF 저장 방법: ‘PDF로 저장 / 인쇄’를 누른 뒤 인쇄 대상에서 ‘PDF로 저장’을 선택하십시오. 브라우저와 운영체제에 따라 메뉴 명칭이 다를 수 있습니다.</p>
+</div></main>
+<footer><div class="wrap">© 2026 Nexora Consulting. <a href="privacy.html">개인정보 처리방침</a> · <a href="terms.html">이용약관</a> · <a href="legal.html">법적 고지</a></div></footer>
+<script>
+(() => {
+ const KEY="nexora-report-builder-v1";
+ const fields=["title","company","author","date","period","objective","current","issue","evidence","recommendation","action","risk","conclusion"];
+ const defaults={title:"경영 현황 및 개선 제안 보고서",company:"",author:"",date:new Date().toISOString().slice(0,10),period:"",objective:"",current:"",issue:"",evidence:"",recommendation:"",action:"",risk:"",conclusion:""};
+ const form={...defaults};
+ const el=id=>document.getElementById(id);
+ function read(){fields.forEach(k=>{const node=el(k);form[k]=node?node.value:"";});}
+ function write(){fields.forEach(k=>{if(el(k))el(k).value=form[k]??"";});render();}
+ function render(){
+  fields.forEach(k=>{const target=el("pv-"+k);if(!target)return;const value=(form[k]||"").trim();target.textContent=value||"내용을 입력하면 이 영역에 표시됩니다.";target.classList.toggle("placeholder",!value);});
+  el("pv-subtitle").textContent=form.period?"분석 기간: "+form.period:"경영 현황을 검토하고 개선 방향을 제안합니다.";
+  try{localStorage.setItem(KEY,JSON.stringify(form));}catch(e){}
+ }
+ document.querySelectorAll("[data-field]").forEach(node=>node.addEventListener("input",()=>{read();render();}));
+ el("sampleBtn").addEventListener("click",()=>{Object.assign(form,{...defaults,company:"가온 제조 주식회사 (예시)",author:"경영혁신팀 (예시)",period:"2026년 10~12월 (예시)",objective:"생산 운영 과정의 업무 흐름을 점검하고 개선 우선순위를 도출하기 위한 예시 자료입니다.",current:"생산 요청 접수부터 작업 계획, 실행, 품질 확인까지 여러 부서가 순차적으로 업무를 수행하는 것으로 가정합니다.",issue:"작업 계획 수립 단계에 업무가 집중되고 부서 간 진행 상황 공유가 지연되는 상황을 가정합니다.",evidence:"예시 데이터: 작업 계획 수립 5시간, 실행 3시간, 품질 확인 2시간. 실제 기업 측정값이 아닌 기능 설명용 가정값입니다.",recommendation:"작업 계획 업무를 세부 단계로 분리하고, 담당자와 완료 기준을 명확히 합니다. 진행 현황을 공통 양식으로 공유하는 방안을 검토합니다.",action:"1단계: 현행 업무와 대기시간 측정\n2단계: 개선 프로세스 시범 적용\n3단계: 처리시간과 오류 건수 비교\n4단계: 결과 검토 후 표준 절차 반영",risk:"업무량의 변동, 시스템 연계 비용, 담당자 교육 시간 등을 추가 확인해야 합니다.",conclusion:"실제 데이터 수집을 통해 병목 원인을 확인한 후 개선안을 우선순위에 따라 적용하는 것이 필요합니다."});write();});
+ el("resetBtn").addEventListener("click",()=>{if(!confirm("작성 내용을 초기화하시겠습니까?"))return;Object.assign(form,defaults);write();});
+ el("printBtn").addEventListener("click",()=>{read();render();window.print();});
+ el("exportBtn").addEventListener("click",()=>{read();const blob=new Blob([JSON.stringify({format:"nexora-report-v1",report:form},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="nexora-report.json";a.click();URL.revokeObjectURL(url);});
+ el("importBtn").addEventListener("click",()=>{const input=document.createElement("input");input.type="file";input.accept=".json,application/json";input.addEventListener("change",async()=>{const file=input.files&&input.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const source=data.report||data;if(!source||typeof source!=="object")throw new Error("invalid");fields.forEach(k=>form[k]=String(source[k]??defaults[k]??""));write();}catch(e){alert("보고서 JSON 파일을 읽지 못했습니다.");}});input.click();});
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object")fields.forEach(k=>form[k]=String(saved[k]??defaults[k]??""));}catch(e){}
+ write();
+})();
+</script>
+<script src="playful-effects.js" defer></script><script src="weather-theme.js" defer></script><script src="site-tools.js" defer></script>
+</body></html>
