@@ -12,14 +12,14 @@
 <div class="field"><label for="reduction">자동화 후 절감 비율 <output id="reduction-out">40%</output></label><input id="reduction" type="number" min="0" max="100" step="5" value="40"></div>
 <div class="field"><label for="days">월간 근무일 <output id="days-out">20일</output></label><input id="days" type="number" min="1" max="31" value="20"></div>
 <div class="field"><label for="wage">시간당 인건비 환산액 <output id="wage-out">20,000원</output></label><input id="wage" type="number" min="0" step="1000" value="20000"><div class="unit">급여·간접비 등을 고려해 직접 입력하는 가정값</div></div>
-<div class="field"><label for="cost">초기 도입 비용 <output id="cost-out">10,000,000원</output></label><input id="cost" type="number" min="0" step="100000" value="10000000"><div class="unit">선택 입력 항목. 도입 비용 회수 기간 계산에 사용합니다.</div></div>
+<div class="field"><label for="monthlyCost">월간 운영·유지 비용 <output id="monthlyCost-out">500,000원</output></label><input id="monthlyCost" type="number" min="0" max="100000000000" step="100000" value="500000"><div class="unit">월별 라이선스·유지보수·운영 인력 등 추가 비용</div></div>\n<div class="field"><label for="cost">초기 도입 비용 <output id="cost-out">10,000,000원</output></label><input id="cost" type="number" min="0" step="100000" value="10000000"><div class="unit">선택 입력 항목. 도입 비용 회수 기간 계산에 사용합니다.</div></div>
 <div class="btn-row"><button class="btn secondary" id="reset" type="button">예시값으로 초기화</button></div></section>
 <aside class="result" aria-live="polite"><div class="kicker">ESTIMATED BUSINESS IMPACT</div><h2>입력 조건 기준 예상 효과</h2>
 <div class="metric primary"><span>월간 절감 시간</span><strong id="saved-hours">480시간</strong></div>
 <div class="metric"><span>월간 인건비 환산액</span><strong id="monthly">9,600,000원</strong></div>
-<div class="metric"><span>연간 인건비 환산액</span><strong id="annual">115,200,000원</strong></div>
+<div class="metric"><span>연간 인건비 환산액(총액)</span><strong id="annual">115,200,000원</strong></div><div class="metric"><span>월간 순효과 추정액(운영비 차감)</span><strong id="net-monthly">9,100,000원</strong></div><div class="metric"><span>연간 순효과 추정액(운영비 차감)</span><strong id="net-annual">109,200,000원</strong></div>
 <div class="metric"><span>초기 도입 비용 회수 예상 기간</span><strong id="payback">1.0개월</strong></div>
-<p class="result-note">계산식: 인원 × 1인당 일일 반복 업무 시간 × 절감 비율 × 월간 근무일. 절감 시간에 입력한 시간당 인건비를 곱해 비용 환산액을 산출합니다.</p></aside></div>
+<p class="result-note">계산식: 인원 × 1인당 일일 반복 업무 시간 × 절감 비율 × 월간 근무일. 총 인건비 환산액에서 입력한 월간 운영·유지 비용을 차감해 순효과 추정액을 표시합니다. 실제 현금 절감액과는 다를 수 있습니다.</p></aside></div>
 <div class="disclaimer">주의: 본 계산기는 사용자가 입력한 가정값으로 단순 추정한 참고 도구입니다. 실제 절감 효과는 업무 적합성, 시스템 구축·유지 비용, 교육, 오류 검토, 도입 후 운영 방식 등에 따라 달라집니다. 인건비 환산액은 실제 현금 절감이나 투자수익을 보장하지 않습니다. 초기 도입 비용 회수 기간은 월간 인건비 환산액만으로 계산한 단순 추정치입니다.</div></div></main>
 <footer><div class="footer-inner"><span>© 2026 Nexora Consulting. All rights reserved.<br>대구광역시 달서구 월곡로 260, 7층 · 053-247-2017 · 10213gigong@dge.go.kr</span><span><a href="privacy.html">개인정보 처리방침</a> · <a href="terms.html">이용약관</a> · <a href="legal.html">법적 고지</a></span></div></footer>
 <script src="security-scripts/roi-1.js"></script><script src="playful-effects.js" defer></script>
