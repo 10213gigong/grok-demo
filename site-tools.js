@@ -38,6 +38,18 @@
   dock.id = "nx-tools-dock";
   dock.innerHTML = '<button class="nx-tool-button" id="nx-open-search" type="button" aria-label="사이트 검색" title="사이트 검색 (Ctrl+K)">⌕</button><button class="nx-tool-button" id="nx-open-settings" type="button" aria-label="화면 설정" title="화면 설정">⚙</button>';
   document.body.appendChild(dock);
+
+  // 키보드 사용자가 탐색 메뉴를 건너뛰도록 본문 바로가기 제공
+  const contentTarget = document.querySelector("main") || document.querySelector(".hero") || document.querySelector("h1")?.parentElement;
+  if (contentTarget) {
+    if (!contentTarget.id) contentTarget.id = "nx-main-content";
+    contentTarget.setAttribute("tabindex", "-1");
+    const skipLink = document.createElement("a");
+    skipLink.id = "nx-skip-link";
+    skipLink.href = "#" + contentTarget.id;
+    skipLink.textContent = "본문 바로가기";
+    document.body.insertBefore(skipLink, document.body.firstChild);
+  }
   const overlay = document.createElement("div");
   overlay.id = "nx-search-overlay";
   overlay.setAttribute("aria-hidden", "true");
