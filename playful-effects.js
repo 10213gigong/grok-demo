@@ -27,6 +27,9 @@
     '#nx-cat-wrap.is-walking #nx-cat-character{animation:nx-walk-bob .34s ease-in-out infinite alternate}',
     '#nx-cat-wrap.is-sleeping #nx-cat-character{animation:nx-sleep .8s ease-in-out infinite alternate;transform-origin:50% 85%}',
     '#nx-cat-wrap.is-petting #nx-cat-character{animation:nx-purr .22s ease-in-out 4}',
+    '#nx-cat-wrap.is-petting .pet-eyes-open{opacity:0}#nx-cat-wrap.is-petting .pet-eyes-happy{opacity:1}#nx-cat-wrap:not(.is-petting) .pet-eyes-happy{opacity:0}#nx-cat-wrap .pet-cheeks{opacity:0}#nx-cat-wrap.is-petting .pet-cheeks{opacity:1}',
+    '#nx-cat-wrap.is-petting #nx-cat-character svg{filter:drop-shadow(0 0 5px rgba(244,166,190,.45))}',
+    '#nx-cat-wrap.is-talking #nx-cat-character{filter:drop-shadow(0 0 3px rgba(101,88,232,.25))}',
     '#nx-cat-wrap.is-tossed #nx-cat-character{animation:nx-toss .32s ease-in-out infinite alternate}',
     '#nx-cat-wrap.nx-move-hop.is-walking #nx-cat-character{animation:nx-hop .48s cubic-bezier(.3,.1,.5,1) infinite}',
     '#nx-cat-wrap.nx-move-fly.is-walking #nx-cat-character{animation:nx-fly .72s ease-in-out infinite}',
@@ -131,7 +134,9 @@
       if (tail === "round") extra += '<circle cx="82" cy="75" r="9" fill="'+coat+'"/>';
       if (tail === "stalk") extra += '<path d="M42 35Q37 18 31 20M69 35Q74 18 80 20" stroke="'+coat+'" stroke-width="4" fill="none"/><circle cx="31" cy="19" r="5" fill="'+light+'"/><circle cx="80" cy="19" r="5" fill="'+light+'"/>';
       const body = family === "aquatic" ? '<ellipse cx="56" cy="62" rx="29" ry="22" fill="'+coat+'" stroke="#514c62" stroke-width="2"/>' : family === "bird" ? '<ellipse cx="56" cy="66" rx="24" ry="29" fill="'+coat+'" stroke="#514c62" stroke-width="2"/>' : '<ellipse cx="56" cy="68" rx="29" ry="25" fill="'+coat+'" stroke="#514c62" stroke-width="2"/>';
-      const face = '<ellipse cx="56" cy="48" rx="24" ry="22" fill="'+light+'" stroke="'+coat+'" stroke-width="2"/><ellipse cx="47" cy="48" rx="3.2" ry="4.2" fill="#29283a"/><ellipse cx="65" cy="48" rx="3.2" ry="4.2" fill="#29283a"/><circle cx="48" cy="46" r="1.2" fill="#fff"/><circle cx="66" cy="46" r="1.2" fill="#fff"/><path d="M53 57Q56 60 59 57" fill="none" stroke="#594b4b" stroke-width="2" stroke-linecap="round"/>';
+      const eyeShape = family === "aquatic" ? '<circle cx="47" cy="48" r="4" fill="#29283a"/><circle cx="65" cy="48" r="4" fill="#29283a"/>' : family === "bird" ? '<ellipse cx="47" cy="48" rx="3.5" ry="4.5" fill="#29283a"/><ellipse cx="65" cy="48" rx="3.5" ry="4.5" fill="#29283a"/>' : '<ellipse cx="47" cy="48" rx="3.2" ry="4.2" fill="#29283a"/><ellipse cx="65" cy="48" rx="3.2" ry="4.2" fill="#29283a"/>';
+      const nose = family === "bird" ? '<path d="M52 53L60 53L56 61Z" fill="#e5a33d"/>' : family === "aquatic" ? '<path d="M53 57Q56 60 59 57" fill="none" stroke="#594b4b" stroke-width="2"/>' : '<path d="M53 56Q56 59 59 56" fill="none" stroke="#594b4b" stroke-width="2" stroke-linecap="round"/>';
+      const face = '<ellipse cx="56" cy="48" rx="24" ry="22" fill="'+light+'" stroke="'+coat+'" stroke-width="2"/><g class="pet-eyes-open">'+eyeShape+'<circle cx="48" cy="46" r="1.2" fill="#fff"/><circle cx="66" cy="46" r="1.2" fill="#fff"/></g><g class="pet-eyes-happy" fill="none" stroke="#29283a" stroke-width="2.5" stroke-linecap="round"><path d="M42 49Q47 43 52 49M60 49Q65 43 70 49"/></g>'+nose+'<g class="pet-cheeks"><ellipse cx="36" cy="58" rx="5" ry="2.8" fill="#e99da9" opacity=".65"/><ellipse cx="76" cy="58" rx="5" ry="2.8" fill="#e99da9" opacity=".65"/></g>';
       return '<svg viewBox="0 0 112 112" role="img" aria-label="'+(animalNames[id]||"동물")+' 캐릭터"><ellipse cx="56" cy="101" rx="27" ry="5" fill="#24213f" opacity=".13"/>'+extra+body+face+'</svg>';
     }
     const movementType = ["rabbit","frog"].includes(species) ? "hop" : ["penguin","parrot","cockatiel","budgie","canary","owl"].includes(species) ? "fly" : ["goldfish","betta","clownfish","axolotl","octopus"].includes(species) ? "swim" : ["turtle","snail","hermit-crab","chameleon","gecko","bearded-dragon"].includes(species) ? "crawl" : "run";
@@ -160,7 +165,7 @@
     const hide = cat.querySelector("#nx-cat-hide");
     const bubble = cat.querySelector("#nx-cat-bubble");
     const character = cat.querySelector("#nx-cat-character");
-    const messages = ["여기가 마음에 든다냥.","쓰다듬어 주셔서 고맙다냥.","잠깐 쉬었다 갈게요.","오늘도 홈페이지 구경 중!","꾹 누르면 나를 옮길 수 있다냥."];
+    const messages = ["여기가 마음에 들어요.","쓰다듬어 주셔서 고마워요.","잠깐 쉬었다 갈게요.","오늘도 홈페이지 구경 중!","꾹 누르면 저를 옮길 수 있어요."];
     let x = Math.min(innerWidth - 66, Math.max(66, innerWidth * .76));
     let y = Math.min(innerHeight - 66, Math.max(66, innerHeight * .78));
     let dragging = false, moved = false, lifted = false, pettingGesture = false, petCandidate = false, pointerId = null;
@@ -304,7 +309,7 @@
         cat.classList.add("is-petting");
         clearTimeout(dropTimer);
         dropTimer = setTimeout(() => cat.classList.remove("is-petting"), 1050);
-        say("쓰담쓰담… 더 해줘도 좋다냥.");
+        say("쓰담쓰담… 기분이 좋아요.");
         petCandidate = false;
         pettingGesture = false;
         pointerId = null;
