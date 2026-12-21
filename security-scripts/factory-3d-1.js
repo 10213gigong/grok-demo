@@ -13,7 +13,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  };
  let renderer,scene,camera,raycaster,pointer,root,selected=null,autoRotate=false,raf=0;
  let theta=Math.PI/4,phi=1.08,radius=20,target=new THREE.Vector3(0,1.3,0);
- let dragging=false,lastX=0,lastY=0,pointerMoved=false;\n const tourOrder=["storage","press","robot","conveyor","inspection","control"];let tourIndex=-1;
+ let dragging=false,lastX=0,lastY=0,pointerMoved=false;
+ const tourOrder=["storage","press","robot","conveyor","inspection","control"];let tourIndex=-1;
  const clickable=[];
  const mat=(color,roughness=.75,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
  const materials={floor:mat("#cbd2d8"),wall:mat("#e7ebef"),dark:mat("#3d4754"),blue:mat("#537da8"),blue2:mat("#83a8c9"),orange:mat("#e4a04c"),yellow:mat("#e5c45d"),green:mat("#5b9a82"),white:mat("#f4f5f6"),belt:mat("#343c47"),glass: new THREE.MeshStandardMaterial({color:"#8fb8cb",transparent:true,opacity:.38,roughness:.2})};
