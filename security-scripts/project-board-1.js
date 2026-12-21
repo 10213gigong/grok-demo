@@ -9,7 +9,8 @@ const samples=[
 {id:"p4",name:"업무 자동화 후보 발굴",owner:"디지털혁신팀",priority:"낮음",due:"2027-01-30",progress:0,status:"계획",desc:"반복 업무를 조사하고 자동화 적용 가능성을 분류합니다."},
 {id:"p5",name:"현장 품질 데이터 정비",owner:"품질혁신팀",priority:"보통",due:"2026-12-15",progress:100,status:"완료",desc:"품질 데이터 항목과 입력 기준을 정리했습니다."}
 ];
-let tasks=load(),editing=null;\nfunction localDate(date=new Date()){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
+let tasks=load(),editing=null;
+function localDate(date=new Date()){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
 const $=id=>document.getElementById(id);
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)&&v.length<=500?v:samples.map(x=>({...x}));}catch{return samples.map(x=>({...x}));}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(tasks));}catch{alert("브라우저 저장 공간이 부족합니다. 데이터를 내보낸 뒤 불필요한 항목을 정리하십시오.");}}
