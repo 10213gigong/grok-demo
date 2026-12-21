@@ -3,13 +3,21 @@
   window.__nexoraPlayfulLoaded = true;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const defaultPetSettings = { enabled:true, roam:true, speed:"normal", size:"normal", bubble:true };
+  let petSettings = { ...defaultPetSettings };
+  try {
+    const saved = JSON.parse(localStorage.getItem("nexora-pet-settings") || "{}");
+    petSettings = { ...defaultPetSettings, ...saved };
+  } catch (_) {}
+  const petSpeed = ({slow:1.45,normal:1,fast:.72})[petSettings.speed] || 1;
+
   const style = document.createElement("style");
   style.id = "nexora-playful-effects";
   style.textContent = [
     '@media (hover:hover) and (pointer:fine){body,a,button{cursor:none!important}input,textarea,select,[contenteditable="true"]{cursor:auto!important}#nx-cursor{position:fixed;left:0;top:0;width:30px;height:30px;border:1px solid rgba(101,88,232,.7);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(151,139,255,.22) 50%,rgba(101,88,232,.08));box-shadow:0 0 15px rgba(101,88,232,.16);pointer-events:none;z-index:10060;transform:translate3d(-100px,-100px,0) translate(-50%,-50%);will-change:transform;transition:width .14s,height .14s,border-radius .14s,background .14s;opacity:0}#nx-cursor:after{content:"";position:absolute;width:5px;height:5px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#6558e8}#nx-cursor.is-hover{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,rgba(130,117,255,.24),rgba(75,214,194,.18))}#nx-cursor.is-down{width:22px;height:22px}}',
-    '#nx-cat-wrap{position:fixed;left:76vw;top:78vh;width:116px;height:116px;z-index:10055;pointer-events:none;transform:translate(-50%,-50%);user-select:none;-webkit-user-select:none;touch-action:none}',
+    '#nx-cat-wrap{position:fixed;left:76vw;top:78vh;width:var(--nx-pet-size,116px);height:var(--nx-pet-size,116px);z-index:10055;pointer-events:none;transform:translate(-50%,-50%);user-select:none;-webkit-user-select:none;touch-action:none}',
     '#nx-cat-character{position:absolute;inset:0;display:grid;place-items:center;transform-origin:50% 78%;filter:drop-shadow(0 8px 7px rgba(31,28,57,.15));pointer-events:none}',
-    '#nx-cat-character svg{width:116px;height:116px;overflow:visible;display:block}',
+    '#nx-cat-character svg{width:100%;height:100%;overflow:visible;display:block}',
     '#nx-cat-button{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;pointer-events:auto;cursor:grab!important;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}',
     '#nx-cat-button:focus-visible{outline:2px solid #8175ef;outline-offset:2px;border-radius:50%}',
     '#nx-cat-wrap.is-dragging{z-index:10070}#nx-cat-wrap.is-dragging #nx-cat-button{cursor:grabbing!important}',
@@ -59,8 +67,12 @@
   }
 
   function initializeCat() {
+    if (!petSettings.enabled) return;
     const cat = document.createElement("div");
     cat.id = "nx-cat-wrap";
+    const petSize = ({small:88,normal:116,large:142})[petSettings.size] || 116;
+    cat.style.setProperty("--nx-pet-size", petSize + "px");
+    if (!petSettings.bubble) cat.classList.add("nx-pet-no-bubble");
     cat.innerHTML =
       '<div id="nx-cat-bubble" role="status">꾹 누른 뒤 끌어 올려 보세요.</div>' +
       '<div id="nx-cat-character" aria-hidden="true"><svg viewBox="0 0 112 112" role="img" aria-label="회색 고양이">' +
@@ -105,6 +117,7 @@
       lastX = x;
     }
     function say(message) {
+      if (!petSettings.bubble) return;
       bubble.textContent = message || messages[Math.floor(Math.random() * messages.length)];
       cat.classList.add("talking");
       clearTimeout(messageTimer);
@@ -146,14 +159,14 @@
     function scheduleRoam(delay) {
       clearTimeout(roamTimer);
       clearTimeout(sleepTimer);
-      if (reducedMotion || dragging || !cat.isConnected) return;
+      if (reducedMotion || !petSettings.roam || dragging || !cat.isConnected) return;
       roamTimer = setTimeout(() => {
         if (dragging || !cat.isConnected) return;
         cat.classList.remove("is-sleeping");
         cat.classList.add("is-walking");
-        cat.style.transition = "left 3.3s cubic-bezier(.22,.65,.25,1),top 3.3s cubic-bezier(.22,.65,.25,1)";
+        cat.style.transition = "left " + (3.3 * petSpeed) + "s cubic-bezier(.22,.65,.25,1),top " + (3.3 * petSpeed) + "s cubic-bezier(.22,.65,.25,1)";
         place(70 + Math.random() * Math.max(1, innerWidth - 140), Math.max(90, Math.min(innerHeight - 85, innerHeight * (.68 + Math.random() * .17))));
-        setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.remove("is-walking"); }, 3400);
+        setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.remove("is-walking"); }, 3400 * petSpeed);
         sleepTimer = setTimeout(() => { if (!dragging && cat.isConnected) cat.classList.add("is-sleeping"); }, 10000);
         scheduleRoam(18000 + Math.random() * 14000);
       }, delay);
