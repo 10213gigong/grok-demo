@@ -276,6 +276,13 @@
     scheduleRoam(11000 + Math.random() * 7000);
   }
 
+  window.addEventListener("nexora-pet-settings-change", event => {
+    petSettings = { ...defaultPetSettings, ...(event.detail || {}) };
+    const currentPet = document.getElementById("nx-cat-wrap");
+    if (currentPet) currentPet.remove();
+    const currentPage = (window.location.pathname.split("/").pop() || "concept-a.html").toLowerCase();
+    if (!new Set(["privacy.html","terms.html","legal.html"]).has(currentPage)) initializeCat();
+  });
   initializeCursor();
   const pageName = (window.location.pathname.split("/").pop() || "concept-a.html").toLowerCase();
   const quietPages = new Set(["privacy.html", "terms.html", "legal.html"]);
