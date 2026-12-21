@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="업무 단계를 구성하고 담당자와 소요 시간을 지정해 프로세스 흐름과 병목 구간을 점검하는 Nexora 업무 프로세스 설계 도구.">
+<title>업무 프로세스 설계 | Nexora Consulting</title>
+<link rel="stylesheet" href="design-system.css">
+<style>
+:root{--pd-ink:#191b35;--pd-muted:#73798d;--pd-purple:#6558e8;--pd-line:#e8e8f1}
+*{box-sizing:border-box}body{margin:0;color:var(--pd-ink);font-family:Inter,Pretendard,"Noto Sans KR",sans-serif;background:#fff}a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:100;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,20px);border-bottom:1px solid #eff0f5;background:rgba(255,255,255,.96)}.logo{font-size:23px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--pd-purple)}.links{display:flex;gap:18px;overflow:auto;white-space:nowrap;font-size:12px;color:#62687e}.links a.active{color:var(--pd-purple);font-weight:800}.pill{padding:12px 16px;background:var(--pd-purple);color:white;border-radius:9px;font-size:12px;font-weight:800}
+.hero{padding:62px 24px;background:linear-gradient(120deg,#fafaff,#f0efff)}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.kicker{color:var(--pd-purple);font-size:11px;font-weight:850;letter-spacing:.14em}.hero h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.06em;margin:14px 0}.hero p{max-width:720px;color:#626981;font-size:14px;line-height:1.9;margin:0}.notice{margin-top:18px;padding:13px 16px;border:1px solid #e4e1ff;border-radius:10px;background:#fff;color:#666d82;font-size:12px;line-height:1.8}
+main{padding:36px 0 80px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.toolbar h2{font-size:19px;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #dedfeb;background:#fff;color:#454a61;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:750;cursor:pointer}.btn.primary{background:var(--pd-purple);border-color:var(--pd-purple);color:#fff}.btn.danger{color:#b34b5c}.btn:disabled{opacity:.4;cursor:not-allowed}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}.board-panel,.side-panel{border:1px solid var(--pd-line);border-radius:15px;background:#fff;box-shadow:0 5px 20px #23205308}.board-head{padding:17px 19px;border-bottom:1px solid #eeeef4;display:flex;justify-content:space-between;gap:12px;align-items:center}.board-head strong{font-size:13px}.board-head span{font-size:11px;color:var(--pd-muted)}.board{padding:24px;min-height:260px;display:flex;align-items:stretch;gap:0;overflow-x:auto;background:linear-gradient(#fff,#fdfdff)}.step-wrap{display:flex;align-items:center;flex:0 0 auto}.step-card{width:190px;min-height:154px;border:1px solid #e3e3ef;border-radius:12px;padding:14px;background:#fff;cursor:pointer;position:relative;transition:border-color .15s,box-shadow .15s}.step-card:hover{border-color:#b9b2ff}.step-card.selected{border:2px solid var(--pd-purple);padding:13px;box-shadow:0 7px 20px #6558e81c}.step-card.bottleneck{border-color:#e4a34a;background:#fffaf1}.step-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.step-index{font-size:10px;color:#8b8fa2;font-weight:800;letter-spacing:.08em}.step-tag{font-size:9px;border-radius:20px;padding:5px 7px;background:#f0efff;color:#5a4fd2;font-weight:800}.step-card.bottleneck .step-tag{background:#fff0d7;color:#9a5b12}.step-card h3{font-size:14px;line-height:1.45;margin:14px 0 8px;overflow-wrap:anywhere}.step-meta{font-size:10px;color:#777d90;line-height:1.7}.connector{width:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;color:#a6a2ca;font-size:20px}.empty{margin:auto;text-align:center;color:#8a8fa1;font-size:13px;line-height:1.8}.legend{display:flex;gap:15px;flex-wrap:wrap;padding:0 19px 17px;color:#777d90;font-size:10px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:#aaa}.dot.purple{background:#6558e8}.dot.amber{background:#e4a34a}
+.side-panel{padding:18px;position:sticky;top:100px}.side-panel h2{font-size:15px;margin:0 0 16px}.field{margin:13px 0}.field label{display:block;font-size:11px;color:#626981;font-weight:750;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe0eb;border-radius:8px;padding:10px;font-size:13px;color:#242640;background:#fff}.field textarea{min-height:70px;resize:vertical;line-height:1.6}.field small{display:block;color:#8b8fa0;font-size:10px;line-height:1.6;margin-top:5px}.edit-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}.side-empty{font-size:12px;color:#85899a;line-height:1.8}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.metric{border:1px solid var(--pd-line);border-radius:12px;padding:15px;background:#fff}.metric span{display:block;font-size:10px;color:#7a8093}.metric strong{display:block;font-size:23px;margin-top:7px;letter-spacing:-.04em}.metric small{font-size:10px;color:#85899a}
+.analysis{border:1px solid var(--pd-line);border-radius:14px;padding:19px;margin-top:18px}.analysis h2{font-size:15px;margin:0 0 12px}.analysis ul{padding-left:18px;margin:0}.analysis li{font-size:12px;line-height:1.8;color:#626981;margin:5px 0}.analysis .good{color:#378064}.analysis .warn{color:#a76518}
+.hint{font-size:11px;color:#85899a;line-height:1.8;margin-top:14px}
+footer{background:#17182f;color:#aeb0c5;padding:28px 6vw;font-size:11px}footer a{color:#fff}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.side-panel{position:static}.board{padding:18px}.metrics{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.nav{flex-wrap:wrap;padding:10px 16px}.links{order:3;flex:1 0 100%;gap:17px}.nav>.pill{margin-left:auto}.hero{padding:48px 18px}.wrap{width:calc(100% - 32px)}main{padding-top:25px}.metrics{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:1/-1}.toolbar{align-items:flex-start}.board{min-height:220px}.step-card{width:168px}.connector{width:27px;flex-basis:27px}}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="logo" href="concept-a.html">nexora<span>.</span></a><div class="links"><a href="concept-a.html">홈</a><a href="services.html">서비스</a><a href="cases.html">프로젝트 사례</a><a href="diagnosis.html">경영 진단</a><a href="process-designer.html" class="active" aria-current="page">프로세스 설계</a><a href="roi.html">ROI 계산기</a><a href="about.html">회사 소개</a><a href="contact.html">문의</a></div><a class="pill" href="contact.html">프로젝트 문의 ↗</a></nav>
+<header class="hero"><div class="wrap"><div class="kicker">PROCESS DESIGN WORKSPACE</div><h1>업무의 흐름을 그리고,<br>개선 지점을 찾아보세요.</h1><p>업무 단계를 구성하고 담당 부서와 소요 시간을 입력하면 전체 흐름과 예상 병목 구간을 확인할 수 있습니다. 작성한 내용은 현재 브라우저에 저장하거나 JSON 파일로 내보낼 수 있습니다.</p><div class="notice">이 도구는 프로세스 초안 작성을 위한 참고용 도구입니다. 병목 표시는 입력한 단계별 소요 시간을 기준으로 한 단순 비교이며, 실제 업무량·대기시간·품질·자원 제약을 반영한 분석 결과는 아닙니다. 데이터는 이 브라우저의 로컬 저장소에만 보관됩니다.</div></div></header>
+<main><div class="wrap">
+<div class="toolbar"><h2>프로세스 흐름도</h2><div class="actions"><button class="btn" id="sampleBtn" type="button">예시 불러오기</button><button class="btn" id="importBtn" type="button">JSON 가져오기</button><button class="btn" id="exportBtn" type="button">JSON 내보내기</button><button class="btn primary" id="addBtn" type="button">＋ 단계 추가</button></div></div>
+<div class="workspace"><section class="board-panel" aria-label="업무 프로세스 흐름도"><div class="board-head"><strong id="processName">신규 업무 프로세스</strong><span id="stepCount">0개 단계</span></div><div class="board" id="board" aria-live="polite"></div><div class="legend"><span><i class="dot purple"></i>일반 단계</span><span><i class="dot amber"></i>소요 시간 주의</span><span>카드를 선택해 세부 정보 수정</span></div></section>
+<aside class="side-panel"><h2>단계 상세 설정</h2><div id="editor" class="side-empty">흐름도에서 단계를 선택하거나 ‘단계 추가’를 눌러 시작하세요.</div></aside></div>
+<div class="metrics"><div class="metric"><span>전체 단계</span><strong id="metricSteps">0</strong><small>등록된 업무 단계</small></div><div class="metric"><span>총 소요 시간</span><strong id="metricTime">0시간</strong><small>단계별 입력값 합계</small></div><div class="metric"><span>주의 단계</span><strong id="metricBottlenecks">0</strong><small>기준 시간 초과 단계</small></div></div>
+<section class="analysis"><h2>프로세스 점검 결과</h2><ul id="analysisList"><li>단계를 추가하면 입력한 값을 기준으로 점검 결과가 표시됩니다.</li></ul><p class="hint">주의 기준은 단계별 소요 시간 4시간 초과로 설정되어 있습니다. 실제 병목 여부는 대기시간, 처리량, 불량률, 담당자 가용성 등 추가 데이터를 함께 확인해야 합니다.</p></section>
+<p class="hint">저장: 자동 저장은 이 기기의 브라우저에만 적용됩니다. 다른 기기와 공유하려면 JSON 내보내기 기능을 사용하십시오. 브라우저 데이터 삭제 시 저장 내용도 사라질 수 있습니다.</p>
+</div></main>
+<footer><div class="wrap">© 2026 Nexora Consulting. <a href="privacy.html">개인정보 처리방침</a> · <a href="terms.html">이용약관</a> · <a href="legal.html">법적 고지</a></div></footer>
+<script>
+(() => {
+  const STORAGE_KEY = "nexora-process-designer-v1";
+  const LIMIT_HOURS = 4;
+  const board = document.getElementById("board");
+  const editor = document.getElementById("editor");
+  let steps = [];
+  let selectedId = null;
+  let nextId = 1;
+  const sample = [
+    {name:"고객 요청 접수",owner:"영업팀",hours:1,category:"접수",note:"요청 내용과 납기 확인"},
+    {name:"요구사항 검토",owner:"기획팀",hours:2,category:"검토",note:"범위와 우선순위 정의"},
+    {name:"작업 계획 수립",owner:"운영팀",hours:5,category:"계획",note:"인력·설비·일정 배정"},
+    {name:"실행 및 처리",owner:"실행 부서",hours:3,category:"실행",note:"작업 표준에 따라 처리"},
+    {name:"품질 확인",owner:"품질팀",hours:2,category:"검수",note:"결과 검증 후 완료 처리"}
+  ];
+  const makeStep = data => ({id:nextId++,name:data.name||"새 업무 단계",owner:data.owner||"",hours:Math.max(0,Number(data.hours)||0),category:data.category||"일반",note:data.note||""});
+  const esc = value => String(value??"").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const totalHours = () => steps.reduce((sum,s)=>sum+s.hours,0);
+  function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({name:document.getElementById("processName").textContent,steps}));}catch(e){}}
+  function render(){
+    board.innerHTML = "";
+    document.getElementById("stepCount").textContent = steps.length+"개 단계";
+    if(!steps.length){board.innerHTML='<div class="empty">아직 등록된 단계가 없습니다.<br>‘단계 추가’ 또는 ‘예시 불러오기’를 선택하세요.</div>';}
+    steps.forEach((step,index)=>{
+      const wrap=document.createElement("div");wrap.className="step-wrap";
+      const card=document.createElement("button");card.type="button";card.className="step-card"+(selectedId===step.id?" selected":"")+(step.hours>LIMIT_HOURS?" bottleneck":"");
+      card.setAttribute("aria-label",step.name+" 단계 선택");
+      card.innerHTML='<div class="step-top"><span class="step-index">STEP '+String(index+1).padStart(2,"0")+'</span><span class="step-tag">'+(step.hours>LIMIT_HOURS?"시간 주의":esc(step.category))+'</span></div><h3>'+esc(step.name)+'</h3><div class="step-meta">'+esc(step.owner||"담당자 미지정")+'<br>예상 '+step.hours+'시간</div>';
+      card.addEventListener("click",()=>{selectedId=step.id;render();});
+      wrap.appendChild(card);board.appendChild(wrap);
+      if(index<steps.length-1){const arrow=document.createElement("div");arrow.className="connector";arrow.setAttribute("aria-hidden","true");arrow.textContent="→";board.appendChild(arrow);}
+    });
+    document.getElementById("metricSteps").textContent=steps.length;
+    document.getElementById("metricTime").textContent=totalHours()+"시간";
+    const bottlenecks=steps.filter(s=>s.hours>LIMIT_HOURS);
+    document.getElementById("metricBottlenecks").textContent=bottlenecks.length;
+    const analysis=document.getElementById("analysisList");
+    if(!steps.length){analysis.innerHTML="<li>단계를 추가하면 입력한 값을 기준으로 점검 결과가 표시됩니다.</li>";}
+    else{
+      const items=[];
+      items.push("<li>등록된 "+steps.length+"개 단계의 입력 소요 시간 합계는 <strong>"+totalHours()+"시간</strong>입니다.</li>");
+      if(bottlenecks.length){bottlenecks.forEach(s=>items.push('<li class="warn">‘'+esc(s.name)+'’ 단계가 '+s.hours+'시간으로 주의 기준('+LIMIT_HOURS+'시간)을 초과합니다. 세부 작업 분리 또는 자원 배분을 검토하십시오.</li>'));}
+      else items.push('<li class="good">입력된 단계 중 주의 기준('+LIMIT_HOURS+'시간)을 초과한 단계는 없습니다.</li>');
+      if(steps.some(s=>!s.owner.trim()))items.push('<li class="warn">담당자가 지정되지 않은 단계가 있습니다. 책임 주체를 명확히 하십시오.</li>');
+      if(steps.length===1)items.push('<li>현재 단계가 1개뿐입니다. 선행·후행 업무가 있는지 확인하십시오.</li>');
+      analysis.innerHTML=items.join("");
+    }
+    renderEditor();save();
+  }
+  function renderEditor(){
+    const s=steps.find(x=>x.id===selectedId);
+    if(!s){editor.className="side-empty";editor.textContent="흐름도에서 단계를 선택하거나 ‘단계 추가’를 눌러 시작하세요.";return;}
+    editor.className="";
+    editor.innerHTML='<div class="field"><label for="stepName">단계명</label><input id="stepName" maxlength="60" value="'+esc(s.name)+'"></div><div class="field"><label for="stepOwner">담당 부서 / 역할</label><input id="stepOwner" maxlength="50" value="'+esc(s.owner)+'" placeholder="예: 생산관리팀"></div><div class="field"><label for="stepHours">예상 소요 시간 (시간)</label><input id="stepHours" type="number" min="0" max="10000" step="0.5" value="'+s.hours+'"><small>'+LIMIT_HOURS+'시간을 초과하면 주의 단계로 표시됩니다.</small></div><div class="field"><label for="stepCategory">업무 유형</label><select id="stepCategory">'+["일반","접수","검토","승인","계획","실행","검수","완료","대기"].map(v=>'<option'+(s.category===v?' selected':'')+'>'+v+'</option>').join("")+'</select></div><div class="field"><label for="stepNote">업무 설명 / 개선 메모</label><textarea id="stepNote" maxlength="500" placeholder="이 단계에서 수행하는 업무를 입력하세요.">'+esc(s.note)+'</textarea></div><div class="edit-actions"><button class="btn" id="upBtn" type="button">← 앞 이동</button><button class="btn" id="downBtn" type="button">뒤 이동 →</button><button class="btn danger" id="deleteBtn" type="button">단계 삭제</button></div>';
+    const bind=(id,key,convert=v=>v)=>document.getElementById(id).addEventListener("input",e=>{s[key]=convert(e.target.value);renderBoardAndMetrics();save();});
+    bind("stepName","name");bind("stepOwner","owner");bind("stepHours","hours",v=>Math.max(0,Number(v)||0));bind("stepCategory","category");bind("stepNote","note");
+    document.getElementById("upBtn").disabled=steps.indexOf(s)===0;
+    document.getElementById("downBtn").disabled=steps.indexOf(s)===steps.length-1;
+    document.getElementById("upBtn").addEventListener("click",()=>move(-1));
+    document.getElementById("downBtn").addEventListener("click",()=>move(1));
+    document.getElementById("deleteBtn").addEventListener("click",()=>{steps=steps.filter(x=>x.id!==selectedId);selectedId=null;render();});
+  }
+  function renderBoardAndMetrics(){const keep=selectedId;render();selectedId=keep;const cards=board.querySelectorAll(".step-card");cards.forEach((c,i)=>{if(steps[i]?.id===keep)c.classList.add("selected");});}
+  function move(delta){const i=steps.findIndex(s=>s.id===selectedId),j=i+delta;if(j<0||j>=steps.length)return;[steps[i],steps[j]]=[steps[j],steps[i]];render();}
+  document.getElementById("addBtn").addEventListener("click",()=>{const s=makeStep({});steps.push(s);selectedId=s.id;render();document.getElementById("stepName")?.focus();});
+  document.getElementById("sampleBtn").addEventListener("click",()=>{steps=sample.map(makeStep);selectedId=steps[0]?.id??null;document.getElementById("processName").textContent="고객 요청 처리 프로세스";render();});
+  document.getElementById("exportBtn").addEventListener("click",()=>{const data={name:document.getElementById("processName").textContent,steps:steps.map(({name,owner,hours,category,note})=>({name,owner,hours,category,note}))};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="nexora-process.json";a.click();URL.revokeObjectURL(url);});
+  document.getElementById("importBtn").addEventListener("click",()=>{const input=document.createElement("input");input.type="file";input.accept=".json,application/json";input.addEventListener("change",async()=>{const file=input.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.steps)||data.steps.length>100)throw new Error("형식 오류");steps=data.steps.map(makeStep);selectedId=steps[0]?.id??null;document.getElementById("processName").textContent=String(data.name||"가져온 업무 프로세스").slice(0,80);render();}catch(e){alert("JSON 파일을 읽지 못했습니다. Nexora 프로세스 설계 도구에서 내보낸 파일인지 확인하십시오.");}});input.click();});
+  try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(saved&&Array.isArray(saved.steps)){steps=saved.steps.map(makeStep);document.getElementById("processName").textContent=String(saved.name||"저장된 업무 프로세스");selectedId=steps[0]?.id??null;}}catch(e){}
+  render();
+})();
+</script>
+<script src="playful-effects.js" defer></script><script src="weather-theme.js" defer></script><script src="site-tools.js" defer></script>
+</body></html>
