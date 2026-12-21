@@ -30,7 +30,7 @@ dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 28px));
 </section>
 <section class="progress-panel"><div class="panel-head"><div><h2>전체 진행률</h2><p>전체 진행률은 등록된 프로젝트의 진행률을 단순 평균해 표시합니다.</p></div><div class="overall"><div class="bar"><span id="overallBar" style="width:0%"></span></div><strong id="overallPct">0%</strong></div></div></section>
 <section class="board-panel"><div class="panel-head"><div><h2>프로젝트 보드</h2><p>프로젝트 카드를 수정해 현재 단계와 진행률을 업데이트하십시오.</p></div></div>
-<div class="filters"><input type="search" id="search" placeholder="프로젝트명·담당자 검색"><select id="priorityFilter"><option value="">전체 우선순위</option><option value="높음">높음</option><option value="보통">보통</option><option value="낮음">낮음</option></select><select id="ownerFilter"><option value="">전체 담당자</option></select></div>
+<div class="filters"><input type="search" id="search" aria-label="프로젝트명 또는 담당자 검색" placeholder="프로젝트명·담당자 검색"><select id="priorityFilter" aria-label="우선순위 필터"><option value="">전체 우선순위</option><option value="높음">높음</option><option value="보통">보통</option><option value="낮음">낮음</option></select><select id="ownerFilter" aria-label="담당자 필터"><option value="">전체 담당자</option></select></div>
 <div class="board" id="board"></div>
 <p class="note">데이터는 현재 브라우저의 localStorage에 저장됩니다. 다른 기기나 브라우저와 자동 동기화되지 않습니다. JSON 내보내기로 백업할 수 있습니다. 예시 프로젝트는 기능 확인을 위한 가상 데이터입니다.</p></section>
 </main>
