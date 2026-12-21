@@ -25,7 +25,7 @@
     ["보고서 자동 생성","report-builder.html","보고서 경영 분석 제안 실행 계획 PDF 작성"],
     ["3D 공장 탐색","factory-3d.html","3차원 공장 생산 설비 탐색 제조 라인"],
     ["프로젝트 진행 현황판","project-board.html","프로젝트 진행률 업무 상태 담당자 마감일 우선순위 칸반"],
-    ["Nexora Lab","innovation-hub.html","프로젝트 타임라인 산업 분석 조직도 자료실 거점 지도 고급 검색 실험실"],
+    ["Nexora Lab","innovation-hub.html","프로젝트 타임라인 산업 분석 조직도 자료실 거점 지도 고급 검색 환경 설정"],
     ["펫 설정","pet-settings.html","고양이 펫 캐릭터 설정 이동 속도 크기 말풍선 표시 숨김"],
     ["ROI 계산기","roi.html","투자 수익 비용 절감 자동화 계산"],
     ["산업 지도","industry-map.html","산업 분야 지도"],
