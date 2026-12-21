@@ -156,7 +156,7 @@
         social:["guinea-pig","cockatiel","canary","clownfish"],
         shy:["hamster","chinchilla","hedgehog","bearded-dragon","betta"]
       };
-      const type = Object.keys(groups).find(key => groups[key].includes(species)) || "calm";
+      const selectedPersonality = ["energetic","curious","calm","social","shy"].includes(petSettings.personality) ? petSettings.personality : null;\n      const type = selectedPersonality || Object.keys(groups).find(key => groups[key].includes(species)) || "calm";
       const profiles = {
         energetic:{pauseMin:11000,pauseMax:19000,sleepAfter:19000,travel:.82,messages:["움직이고 싶어요!","저쪽도 살펴볼까요?","잠깐 놀다 올게요."]},
         curious:{pauseMin:14000,pauseMax:23000,sleepAfter:22000,travel:1,messages:["주변에 재미있는 게 있네요.","여기는 어떤 곳일까요?","천천히 둘러보는 중이에요."]},
@@ -166,7 +166,7 @@
       };
       return profiles[type];
     })();
-    const nextRoamDelay = () => petBehavior.pauseMin + Math.random() * (petBehavior.pauseMax - petBehavior.pauseMin);
+    const frequencyFactor = ({low:1.65,normal:1,high:.58})[petSettings.frequency] || 1;\n    const nextRoamDelay = () => (petBehavior.pauseMin + Math.random() * (petBehavior.pauseMax - petBehavior.pauseMin)) * frequencyFactor;
     cat.classList.add("nx-species-" + species, "nx-move-" + movementType);
     cat.innerHTML =
       '<div id="nx-cat-bubble" role="status">꾹 누른 뒤 끌어 올려 보세요.</div>' +
