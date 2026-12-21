@@ -3,11 +3,11 @@
 "use strict";
 const KEY="nexora-project-board-v1", statuses=["계획","진행 중","검토","완료"];
 const samples=[
-{id:"p1",name:"생산 공정 효율화",owner:"운영혁신팀",priority:"높음",due:"2026-12-28",progress:65,status:"진행 중",desc:"공정별 대기 시간과 설비 가동 데이터를 분석하고 개선안을 정리합니다."},
-{id:"p2",name:"데이터 기반 KPI 체계",owner:"데이터전략팀",priority:"보통",due:"2027-01-12",progress:35,status:"진행 중",desc:"핵심 지표 정의와 대시보드 구성 항목을 확정합니다."},
-{id:"p3",name:"공급망 리스크 점검",owner:"전략기획팀",priority:"높음",due:"2026-12-19",progress:20,status:"검토",desc:"주요 공급 항목의 리스크 요인과 대응 시나리오를 검토합니다."},
-{id:"p4",name:"업무 자동화 후보 발굴",owner:"디지털혁신팀",priority:"낮음",due:"2027-01-30",progress:0,status:"계획",desc:"반복 업무를 조사하고 자동화 적용 가능성을 분류합니다."},
-{id:"p5",name:"현장 품질 데이터 정비",owner:"품질혁신팀",priority:"보통",due:"2026-12-15",progress:100,status:"완료",desc:"품질 데이터 항목과 입력 기준을 정리했습니다."}
+{id:"p1",name:"생산 공정 효율화",owner:"운영혁신팀",priority:"높음",due:localDate(new Date(Date.now()+7*86400000)),progress:65,status:"진행 중",desc:"공정별 대기 시간과 설비 가동 데이터를 분석하고 개선안을 정리합니다."},
+{id:"p2",name:"데이터 기반 KPI 체계",owner:"데이터전략팀",priority:"보통",due:localDate(new Date(Date.now()+22*86400000)),progress:35,status:"진행 중",desc:"핵심 지표 정의와 대시보드 구성 항목을 확정합니다."},
+{id:"p3",name:"공급망 리스크 점검",owner:"전략기획팀",priority:"높음",due:localDate(new Date(Date.now()-2*86400000)),progress:20,status:"검토",desc:"주요 공급 항목의 리스크 요인과 대응 시나리오를 검토합니다."},
+{id:"p4",name:"업무 자동화 후보 발굴",owner:"디지털혁신팀",priority:"낮음",due:localDate(new Date(Date.now()+40*86400000)),progress:0,status:"계획",desc:"반복 업무를 조사하고 자동화 적용 가능성을 분류합니다."},
+{id:"p5",name:"현장 품질 데이터 정비",owner:"품질혁신팀",priority:"보통",due:localDate(new Date(Date.now()-6*86400000)),progress:100,status:"완료",desc:"품질 데이터 항목과 입력 기준을 정리했습니다."}
 ];
 let tasks=load(),editing=null;
 function localDate(date=new Date()){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
