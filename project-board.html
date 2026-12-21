@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="프로젝트별 진행률과 담당자, 마감일, 우선순위 및 업무 상태를 관리하는 프로젝트 현황판.">
 <title>프로젝트 진행 현황판 | Nexora Consulting</title>
 <link rel="stylesheet" href="design-system.css">
@@ -43,47 +44,6 @@ dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 28px));
 <div class="field"><label for="taskStatus">상태</label><select id="taskStatus"><option>계획</option><option>진행 중</option><option>검토</option><option>완료</option></select></div>
 <div class="field full"><label for="taskDesc">설명 / 주요 과제</label><textarea id="taskDesc" maxlength="400" placeholder="프로젝트의 목적과 현재 과제를 입력하십시오."></textarea></div>
 </div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelDialog">취소</button><button type="submit" class="btn">저장</button></div></form></dialog>
-<script>
-(()=>{
-"use strict";
-const KEY="nexora-project-board-v1", statuses=["계획","진행 중","검토","완료"];
-const samples=[
-{id:"p1",name:"생산 공정 효율화",owner:"운영혁신팀",priority:"높음",due:"2026-12-28",progress:65,status:"진행 중",desc:"공정별 대기 시간과 설비 가동 데이터를 분석하고 개선안을 정리합니다."},
-{id:"p2",name:"데이터 기반 KPI 체계",owner:"데이터전략팀",priority:"보통",due:"2027-01-12",progress:35,status:"진행 중",desc:"핵심 지표 정의와 대시보드 구성 항목을 확정합니다."},
-{id:"p3",name:"공급망 리스크 점검",owner:"전략기획팀",priority:"높음",due:"2026-12-19",progress:20,status:"검토",desc:"주요 공급 항목의 리스크 요인과 대응 시나리오를 검토합니다."},
-{id:"p4",name:"업무 자동화 후보 발굴",owner:"디지털혁신팀",priority:"낮음",due:"2027-01-30",progress:0,status:"계획",desc:"반복 업무를 조사하고 자동화 적용 가능성을 분류합니다."},
-{id:"p5",name:"현장 품질 데이터 정비",owner:"품질혁신팀",priority:"보통",due:"2026-12-15",progress:100,status:"완료",desc:"품질 데이터 항목과 입력 기준을 정리했습니다."}
-];
-let tasks=load(),editing=null;
-const $=id=>document.getElementById(id);
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:samples.map(x=>({...x}));}catch{return samples.map(x=>({...x}));}}
-function save(){localStorage.setItem(KEY,JSON.stringify(tasks));}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function late(t){return !!t.due&&t.status!=="완료"&&t.due<new Date().toISOString().slice(0,10);}
-function render(){
- const total=tasks.length,done=tasks.filter(t=>t.status==="완료").length,active=tasks.filter(t=>t.status==="진행 중"||t.status==="검토").length,lateN=tasks.filter(late).length;
- const avg=total?Math.round(tasks.reduce((a,t)=>a+(Number(t.progress)||0),0)/total):0;
- $("mTotal").textContent=total;$("mActive").textContent=active;$("mDone").textContent=done;$("mLate").textContent=lateN;$("overallPct").textContent=avg+"%";$("overallBar").style.width=avg+"%";
- const owner=$("ownerFilter"),current=owner.value,owners=[...new Set(tasks.map(t=>t.owner).filter(Boolean))].sort();
- owner.innerHTML='<option value="">전체 담당자</option>'+owners.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");owner.value=owners.includes(current)?current:"";
- const q=$("search").value.trim().toLocaleLowerCase("ko"),priority=$("priorityFilter").value,selectedOwner=owner.value;
- $("board").innerHTML=statuses.map(status=>{
- const items=tasks.filter(t=>t.status===status&&(!q||(t.name+" "+t.owner+" "+t.desc).toLocaleLowerCase("ko").includes(q))&&(!priority||t.priority===priority)&&(!selectedOwner||t.owner===selectedOwner));
- return '<section class="lane"><div class="lane-head"><span>'+status+'</span><span class="count">'+items.length+'</span></div>'+ (items.length?items.map(card).join(""):'<div class="empty">표시할 프로젝트가 없습니다.</div>')+'</section>';
- }).join("");
-}
-function card(t){return '<article class="task"><h3>'+esc(t.name)+'</h3><p>'+esc(t.desc||"설명 없음")+'</p><div class="task-meta"><span class="chip '+(t.priority==="높음"?"high":t.priority==="낮음"?"low":"")+'">'+esc(t.priority)+'</span><span class="chip">'+Number(t.progress)||0+'%</span>'+(late(t)?'<span class="chip high">기한 초과</span>':"")+'</div><div class="bar"><span style="width:'+Math.max(0,Math.min(100,Number(t.progress)||0))+'%"></span></div><div class="task-foot"><small>'+esc(t.owner||"담당자 미지정")+' · '+(t.due||"마감일 미정")+'</small><div class="task-actions"><button class="mini" data-edit="'+esc(t.id)+'">편집</button><button class="mini" data-next="'+esc(t.id)+'">다음 단계</button></div></div></article>';}
-function openEdit(t){editing=t?.id||null;$("dialogTitle").textContent=t?"프로젝트 편집":"프로젝트 추가";$("taskName").value=t?.name||"";$("taskOwner").value=t?.owner||"";$("taskPriority").value=t?.priority||"보통";$("taskDue").value=t?.due||"";$("taskProgress").value=t?.progress??0;$("taskStatus").value=t?.status||"계획";$("taskDesc").value=t?.desc||"";$("taskDialog").showModal();}
-$("addTask").addEventListener("click",()=>openEdit());$("cancelDialog").addEventListener("click",()=>$("taskDialog").close());
-$("taskForm").addEventListener("submit",e=>{e.preventDefault();const item={id:editing||"p"+Date.now(),name:$("taskName").value.trim(),owner:$("taskOwner").value.trim(),priority:$("taskPriority").value,due:$("taskDue").value,progress:Math.max(0,Math.min(100,Number($("taskProgress").value)||0)),status:$("taskStatus").value,desc:$("taskDesc").value.trim()};if(item.status==="완료")item.progress=100;if(editing)tasks=tasks.map(t=>t.id===editing?item:t);else tasks.push(item);save();$("taskDialog").close();render();});
-$("board").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),next=e.target.closest("[data-next]");if(edit){const t=tasks.find(x=>x.id===edit.dataset.edit);if(t)openEdit(t);}if(next){const t=tasks.find(x=>x.id===next.dataset.next);if(t){const i=statuses.indexOf(t.status);t.status=statuses[Math.min(i+1,statuses.length-1)];if(t.status==="완료")t.progress=100;else if(t.progress===100)t.progress=90;save();render();}}});
-$("search").addEventListener("input",render);$("priorityFilter").addEventListener("change",render);$("ownerFilter").addEventListener("change",render);
-$("exportData").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),projects:tasks},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nexora-projects.json";a.click();URL.revokeObjectURL(a.href);});
-$("importData").addEventListener("click",()=>$("fileInput").click());
-$("fileInput").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text()),arr=Array.isArray(data)?data:data.projects;if(!Array.isArray(arr)||arr.some(t=>!t||typeof t.name!=="string"||!statuses.includes(t.status)))throw Error("형식");tasks=arr.map((t,i)=>({id:String(t.id||"import"+i),name:t.name.slice(0,70),owner:String(t.owner||"").slice(0,30),priority:["높음","보통","낮음"].includes(t.priority)?t.priority:"보통",due:/^\d{4}-\d{2}-\d{2}$/.test(t.due||"")?t.due:"",progress:Math.max(0,Math.min(100,Number(t.progress)||0)),status:t.status,desc:String(t.desc||"").slice(0,400)}));save();render();alert("프로젝트 데이터를 가져왔습니다.");}catch{alert("파일 형식이 올바르지 않습니다.");}e.target.value="";});
-$("resetData").addEventListener("click",()=>{if(confirm("현재 데이터를 예시 데이터로 바꾸시겠습니까?")){tasks=samples.map(x=>({...x}));save();render();}});
-render();
-})();
-</script>
+<script src="security-scripts/project-board-1.js"></script>
 <script src="playful-effects.js" defer></script><script src="weather-theme.js" defer></script><script src="site-tools.js" defer></script>
 </body></html>

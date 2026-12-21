@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Lightweight security checks for the static Nexora website."""
+from pathlib import Path
+from urllib.parse import urlparse
+import re
+import sys
+
+ROOT = Path(".")
+errors = []
+html_files = sorted(ROOT.glob("*.html"))
+js_files = sorted(ROOT.rglob("*.js"))
+allowed_script_hosts = {"cdn.jsdelivr.net"}
+secret_patterns = [
+    re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}\b"),
+    re.compile(r"\bgithub_pat_[A-Za-z0-9_]{30,}\b"),
+    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+    re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+]
+
+for path in html_files:
+    text = path.read_text(encoding="utf-8")
+    if "http-equiv=\"Content-Security-Policy\"" not in text:
+        errors.append(f"{path}: CSP meta tag is missing")
+    if re.search(r"\son[a-z]+\s*=", text, re.I):
+        errors.append(f"{path}: inline event handler detected")
+    if re.search(r"(?:src|href)=[\"']http://", text, re.I):
+        errors.append(f"{path}: insecure HTTP resource URL detected")
+    for attrs, body in re.findall(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", text, re.I):
+        src = re.search(r"\bsrc=[\"']([^\"']+)", attrs, re.I)
+        script_type = re.search(r"\btype=[\"']([^\"']+)", attrs, re.I)
+        if not src and body.strip() and not (script_type and script_type.group(1).lower() in {"application/ld+json"}):
+            errors.append(f"{path}: inline executable script detected")
+        if src:
+            url = urlparse(src.group(1))
+            if url.scheme in {"http", "https"} and url.hostname not in allowed_script_hosts:
+                errors.append(f"{path}: unapproved external script host: {url.hostname}")
+    if re.search(r"href=[\"']\s*javascript:", text, re.I):
+        errors.append(f"{path}: javascript: URL detected")
+
+for path in js_files:
+    text = path.read_text(encoding="utf-8")
+    if re.search(r"\beval\s*\(|\bnew\s+Function\s*\(|document\.write\s*\(", text):
+        errors.append(f"{path}: unsafe dynamic code execution API detected")
+    for pattern in secret_patterns:
+        if pattern.search(text):
+            errors.append(f"{path}: possible credential or private key detected")
+            break
+
+if errors:
+    print("SECURITY AUDIT FAILED")
+    for error in errors:
+        print(f"- {error}")
+    sys.exit(1)
+
+print(f"SECURITY AUDIT PASSED: {len(html_files)} HTML files, {len(js_files)} JavaScript files checked.")
