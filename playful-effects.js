@@ -340,7 +340,7 @@
         petCandidate = false;
         pettingGesture = false;
         pointerId = null;
-        scheduleRoam(18000 + Math.random() * 9000);
+        scheduleRoam(nextRoamDelay());
         return;
       }
       if (lifted) {
@@ -355,7 +355,7 @@
       }
       pointerId = null;
       if (moved) {
-        say("새로운 자리가 마음에 든다냥!");
+        say("새로운 자리가 마음에 들어요.");
         throwGlide();
       } else {
         scheduleRoam(nextRoamDelay());
@@ -372,7 +372,7 @@
     });
     window.addEventListener("resize", () => place(x, y));
     place(x, y);
-    scheduleRoam(11000 + Math.random() * 7000);
+    scheduleRoam(nextRoamDelay());
   }
 
   window.addEventListener("nexora-pet-settings-change", event => {
